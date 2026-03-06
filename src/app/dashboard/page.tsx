@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -21,14 +22,17 @@ import {
   Wallet, 
   User as UserIcon,
   ShoppingBag,
+  GraduationCap,
   Users,
   LogOut,
-  Bell
+  Bell,
+  Briefcase
 } from "lucide-react";
 import { useMockAuth } from "@/components/providers/AuthProvider";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function DashboardPage() {
   const { user, logout, updateUserRole, loading } = useMockAuth();
@@ -57,47 +61,54 @@ export default function DashboardPage() {
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-muted/20 text-foreground" dir={dir}>
-        {/* Sidebar configured for RTL/LTR */}
         <Sidebar side={dir === "rtl" ? "right" : "left"} className="border-border">
           <SidebarHeader className="p-6">
-            <div className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center text-white">
                 <LayoutDashboard size={18} />
               </div>
               <span className="font-headline text-xl font-bold text-primary tracking-tight">SIDRA HUB</span>
-            </div>
+            </Link>
           </SidebarHeader>
           <SidebarContent className="px-2">
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton isActive className="py-6">
                   <LayoutDashboard className="h-5 w-5" />
-                  <span className="font-medium">Overview</span>
+                  <span className="font-medium">{t("nav.dashboard")}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton className="py-6">
-                  <CheckSquare className="h-5 w-5" />
-                  <span className="font-medium">Tasks</span>
-                </SidebarMenuButton>
+                <Link href="/freelance">
+                  <SidebarMenuButton className="py-6">
+                    <Briefcase className="h-5 w-5" />
+                    <span className="font-medium">{t("nav.freelance")}</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton className="py-6">
-                  <Wallet className="h-5 w-5" />
-                  <span className="font-medium">Wallet</span>
-                </SidebarMenuButton>
+                <Link href="/academy">
+                  <SidebarMenuButton className="py-6">
+                    <GraduationCap className="h-5 w-5" />
+                    <span className="font-medium">{t("nav.academy")}</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton className="py-6">
-                  <ShoppingBag className="h-5 w-5" />
-                  <span className="font-medium">Marketplace</span>
-                </SidebarMenuButton>
+                <Link href="/marketplace">
+                  <SidebarMenuButton className="py-6">
+                    <ShoppingBag className="h-5 w-5" />
+                    <span className="font-medium">{t("nav.marketplace")}</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton className="py-6">
-                  <Users className="h-5 w-5" />
-                  <span className="font-medium">Community</span>
-                </SidebarMenuButton>
+                <Link href="/profile">
+                  <SidebarMenuButton className="py-6">
+                    <UserIcon className="h-5 w-5" />
+                    <span className="font-medium">{t("nav.profile")}</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
@@ -116,7 +127,7 @@ export default function DashboardPage() {
         <SidebarInset className="flex flex-col min-w-0">
           <header className="h-16 border-b bg-background/80 backdrop-blur-md sticky top-0 z-10 flex items-center justify-between px-4 md:px-8">
             <div className="flex items-center gap-4">
-              <SidebarTrigger className="md:hidden" />
+              <SidebarTrigger className="lg:hidden" />
               <h2 className="text-xl font-headline font-semibold hidden sm:block">Dashboard</h2>
             </div>
             
@@ -126,7 +137,7 @@ export default function DashboardPage() {
                 <span className="absolute top-2.5 right-2.5 h-2 w-2 bg-destructive rounded-full border-2 border-background" />
               </Button>
               
-              <div className="flex items-center gap-3 border-l rtl:border-r rtl:border-l-0 pl-3 md:pl-6 rtl:pr-3 rtl:md:pr-6">
+              <Link href="/profile" className="flex items-center gap-3 border-l rtl:border-r rtl:border-l-0 pl-3 md:pl-6 rtl:pr-3 rtl:md:pr-6">
                 <div className="text-right hidden md:block">
                   <p className="text-sm font-bold leading-none">{user.name || user.email}</p>
                   <p className="text-[10px] uppercase tracking-wider text-primary font-bold mt-1">{currentRole}</p>
@@ -134,12 +145,11 @@ export default function DashboardPage() {
                 <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shadow-sm">
                   <UserIcon className="h-5 w-5" />
                 </div>
-              </div>
+              </Link>
             </div>
           </header>
 
           <main className="p-4 md:p-8 space-y-6 md:space-y-8 max-w-7xl mx-auto w-full overflow-x-hidden">
-            {/* Stats Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               <Card className="bg-primary border-none shadow-lg">
                 <CardHeader className="pb-2">
@@ -171,7 +181,6 @@ export default function DashboardPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
-              {/* Main Content Column */}
               <div className="lg:col-span-8 space-y-6 md:space-y-8">
                 <AIContentTool userRole={currentRole} />
                 
@@ -184,11 +193,13 @@ export default function DashboardPage() {
                       {[1, 2, 3].map(i => (
                         <div key={i} className="flex gap-4 items-center p-3 rounded-lg bg-background border border-border/50 shadow-sm transition-transform hover:translate-x-1 rtl:hover:-translate-x-1">
                           <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                            <CheckSquare className="h-5 w-5 text-primary" />
+                            {i === 2 ? <GraduationCap className="h-5 w-5 text-primary" /> : <CheckSquare className="h-5 w-5 text-primary" />}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium truncate">Task "{i === 1 ? 'Design Revamp' : i === 2 ? 'Audit' : 'Marketing Plan'}" marked as completed.</p>
-                            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter mt-0.5">2 hours ago</p>
+                            <p className="text-sm font-medium truncate">
+                              {i === 1 ? 'Task "Design Revamp" completed.' : i === 2 ? 'Enrolled in "Ethics in Digital Governance".' : 'New offer received on Marketplace.'}
+                            </p>
+                            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter mt-0.5">{i} hour{i > 1 ? 's' : ''} ago</p>
                           </div>
                         </div>
                       ))}
@@ -197,7 +208,6 @@ export default function DashboardPage() {
                 </Card>
               </div>
 
-              {/* Sidebar Content Column */}
               <div className="lg:col-span-4 space-y-6">
                 <Card className="shadow-md border-primary/10">
                   <CardHeader>

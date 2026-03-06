@@ -8,7 +8,11 @@ export const translations: any = {
       contact: "Contact",
       login: "Login",
       register: "Get Started",
-      dashboard: "Dashboard"
+      dashboard: "Dashboard",
+      marketplace: "Marketplace",
+      academy: "Academy",
+      freelance: "Freelance",
+      profile: "Profile"
     },
     hero: {
       title: "Rooted in Tradition, Growing into the Future",
@@ -30,6 +34,34 @@ export const translations: any = {
       market_desc: "Trade goods and services within a secure and trusted community.",
       council: "Sidra Council",
       council_desc: "Participate in governance and shape the future of the ecosystem."
+    },
+    marketplace: {
+      title: "Marketplace",
+      subtitle: "Discover unique products and services from our community.",
+      search: "Search products...",
+      categories: "Categories",
+      featured: "Featured Items"
+    },
+    academy: {
+      title: "Sidra Academy",
+      subtitle: "Empowering you with knowledge for the digital future.",
+      courses: "Available Courses",
+      enroll: "Enroll Now",
+      my_learning: "My Learning"
+    },
+    freelance: {
+      title: "Freelance Hub",
+      subtitle: "Find your next big project or hire top talent.",
+      find_work: "Find Work",
+      post_job: "Post a Job",
+      active_projects: "Active Projects"
+    },
+    profile: {
+      title: "My Profile",
+      edit: "Edit Profile",
+      save: "Save Changes",
+      bio: "Biography",
+      location: "Location"
     },
     philosophy: {
       title: "Our Philosophy",
@@ -65,7 +97,11 @@ export const translations: any = {
       contact: "اتصل بنا",
       login: "تسجيل الدخول",
       register: "ابدأ الآن",
-      dashboard: "لوحة التحكم"
+      dashboard: "لوحة التحكم",
+      marketplace: "السوق",
+      academy: "الأكاديمية",
+      freelance: "العمل الحر",
+      profile: "الملف الشخصي"
     },
     hero: {
       title: "متجذرة في التقاليد، تنمو نحو المستقبل",
@@ -87,6 +123,34 @@ export const translations: any = {
       market_desc: "تداول السلع والخدمات داخل مجتمع آمن وموثوق.",
       council: "مجلس سدرة",
       council_desc: "شارك في الحوكمة وساهم في تشكيل مستقبل المنظومة."
+    },
+    marketplace: {
+      title: "السوق الرقمي",
+      subtitle: "اكتشف منتجات وخدمات فريدة من مجتمعنا.",
+      search: "بحث عن منتجات...",
+      categories: "التصنيفات",
+      featured: "منتجات مميزة"
+    },
+    academy: {
+      title: "أكاديمية سدرة",
+      subtitle: "تمكينك بالمعرفة من أجل المستقبل الرقمي.",
+      courses: "الدورات المتاحة",
+      enroll: "سجل الآن",
+      my_learning: "تعليمي"
+    },
+    freelance: {
+      title: "مركز العمل الحر",
+      subtitle: "ابحث عن مشروعك القادم أو وظف أفضل المواهب.",
+      find_work: "ابحث عن عمل",
+      post_job: "انشر وظيفة",
+      active_projects: "المشاريع النشطة"
+    },
+    profile: {
+      title: "ملفي الشخصي",
+      edit: "تعديل الملف",
+      save: "حفظ التغييرات",
+      bio: "السيرة الذاتية",
+      location: "الموقع"
     },
     philosophy: {
       title: "فلسفتنا",
@@ -122,7 +186,11 @@ export const translations: any = {
       contact: "Contacto",
       login: "Iniciar sesión",
       register: "Empezar",
-      dashboard: "Panel"
+      dashboard: "Panel",
+      marketplace: "Mercado",
+      academy: "Academia",
+      freelance: "Freelance",
+      profile: "Perfil"
     },
     hero: {
       title: "Arraigados en la Tradición, Creciendo hacia el Futuro",
@@ -144,6 +212,34 @@ export const translations: any = {
       market_desc: "Intercambia bienes y servicios dentro de una comunidad segura y de confianza.",
       council: "Consejo Sidra",
       council_desc: "Participa en la gobernanza y da forma al futuro del ecosistema."
+    },
+    marketplace: {
+      title: "Mercado",
+      subtitle: "Descubra productos y servicios únicos de nuestra comunidad.",
+      search: "Buscar productos...",
+      categories: "Categorías",
+      featured: "Artículos destacados"
+    },
+    academy: {
+      title: "Academia Sidra",
+      subtitle: "Empoderándote con conocimiento para el futuro digital.",
+      courses: "Cursos disponibles",
+      enroll: "Inscribirse ahora",
+      my_learning: "Mi aprendizaje"
+    },
+    freelance: {
+      title: "Centro Freelance",
+      subtitle: "Encuentra tu próximo gran proyecto o contrata a los mejores talentos.",
+      find_work: "Buscar trabajo",
+      post_job: "Publicar un trabajo",
+      active_projects: "Proyectos activos"
+    },
+    profile: {
+      title: "Mi Perfil",
+      edit: "Editar Perfil",
+      save: "Guardar Cambios",
+      bio: "Biografía",
+      location: "Ubicación"
     },
     philosophy: {
       title: "Nuestra Filosofía",
@@ -179,7 +275,11 @@ export const translations: any = {
       contact: "Contact",
       login: "Connexion",
       register: "Commencer",
-      dashboard: "Tableau de bord"
+      dashboard: "Tableau de bord",
+      marketplace: "Marché",
+      academy: "Académie",
+      freelance: "Freelance",
+      profile: "Profil"
     },
     hero: {
       title: "Enraciné dans la Tradition, Grandissant vers l'Avenir",
@@ -201,6 +301,34 @@ export const translations: any = {
       market_desc: "Échangez des biens et des services au sein d'une communauté sécurisée et de confiance.",
       council: "Conseil Sidra",
       council_desc: "Participez à la gouvernance et façonnez l'avenir de l'écosystème."
+    },
+    marketplace: {
+      title: "Marché",
+      subtitle: "Découvrez des produits et services uniques de notre communauté.",
+      search: "Rechercher des produits...",
+      categories: "Catégories",
+      featured: "Articles en vedette"
+    },
+    academy: {
+      title: "Académie Sidra",
+      subtitle: "Vous donner les connaissances nécessaires pour l'avenir numérique.",
+      courses: "Cours disponibles",
+      enroll: "S'inscrire maintenant",
+      my_learning: "Mon apprentissage"
+    },
+    freelance: {
+      title: "Hub Freelance",
+      subtitle: "Trouvez votre prochain grand projet ou recrutez les meilleurs talents.",
+      find_work: "Trouver du travail",
+      post_job: "Publier une offre",
+      active_projects: "Projets actifs"
+    },
+    profile: {
+      title: "Mon Profil",
+      edit: "Modifier le Profil",
+      save: "Enregistrer les Modifications",
+      bio: "Biographie",
+      location: "Emplacement"
     },
     philosophy: {
       title: "Notre Philosophie",
@@ -236,7 +364,11 @@ export const translations: any = {
       contact: "Kontakt",
       login: "Anmelden",
       register: "Loslegen",
-      dashboard: "Dashboard"
+      dashboard: "Dashboard",
+      marketplace: "Marktplatz",
+      academy: "Akademie",
+      freelance: "Freelance",
+      profile: "Profil"
     },
     hero: {
       title: "In Tradition verwurzelt, in die Zukunft wachsend",
@@ -258,6 +390,34 @@ export const translations: any = {
       market_desc: "Handeln Sie mit Waren und Dienstleistungen in einer sicheren und vertrauenswürdigen Gemeinschaft.",
       council: "Sidra-Rat",
       council_desc: "Nehmen Sie an der Governance teil und gestalten Sie die Zukunft des Ökosystems."
+    },
+    marketplace: {
+      title: "Marktplatz",
+      subtitle: "Entdecken Sie einzigartige Produkte und Dienstleistungen unserer Community.",
+      search: "Produkte suchen...",
+      categories: "Kategorien",
+      featured: "Empfohlene Artikel"
+    },
+    academy: {
+      title: "Sidra Akademie",
+      subtitle: "Wissen für die digitale Zukunft.",
+      courses: "Verfügbare Kurse",
+      enroll: "Jetzt einschreiben",
+      my_learning: "Mein Lernen"
+    },
+    freelance: {
+      title: "Freelance Hub",
+      subtitle: "Finden Sie Ihr nächstes großes Projekt oder stellen Sie Top-Talente ein.",
+      find_work: "Arbeit finden",
+      post_job: "Job posten",
+      active_projects: "Aktive Projekte"
+    },
+    profile: {
+      title: "Mein Profil",
+      edit: "Profil bearbeiten",
+      save: "Änderungen speichern",
+      bio: "Biografie",
+      location: "Standort"
     },
     philosophy: {
       title: "Unsere Philosophie",
@@ -293,7 +453,11 @@ export const translations: any = {
       contact: "联系我们",
       login: "登录",
       register: "立即开始",
-      dashboard: "仪表板"
+      dashboard: "仪表板",
+      marketplace: "市场",
+      academy: "学院",
+      freelance: "自由职业",
+      profile: "个人资料"
     },
     hero: {
       title: "扎根传统，迈向未来",
@@ -315,6 +479,34 @@ export const translations: any = {
       market_desc: "在一个安全且值得信赖的社区内交易商品和服务。",
       council: "西德拉理事会",
       council_desc: "参与治理并塑造生态系统的未来。"
+    },
+    marketplace: {
+      title: "市场",
+      subtitle: "发现我们社区的独特产品和服务。",
+      search: "搜索产品...",
+      categories: "类别",
+      featured: "精选项目"
+    },
+    academy: {
+      title: "西德拉学院",
+      subtitle: "为数字未来赋予您知识。",
+      courses: "可用课程",
+      enroll: "立即报名",
+      my_learning: "我的学习"
+    },
+    freelance: {
+      title: "自由职业中心",
+      subtitle: "寻找您的下一个大项目或招聘顶尖人才。",
+      find_work: "寻找工作",
+      post_job: "发布职位",
+      active_projects: "活跃项目"
+    },
+    profile: {
+      title: "个人资料",
+      edit: "编辑个人资料",
+      save: "保存更改",
+      bio: "个人简介",
+      location: "地点"
     },
     philosophy: {
       title: "我们的哲学",
