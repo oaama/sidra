@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useMockAuth } from "@/components/providers/AuthProvider";
@@ -11,11 +11,23 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
-import { Bell, Shield, Eye, Globe, Moon } from "lucide-react";
+import { Bell, Shield, Globe } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function SettingsPage() {
-  const { user } = useMockAuth();
+  const { user, loading } = useMockAuth();
   const { t, dir } = useLanguage();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return <div className="min-h-screen flex items-center justify-center">Loading Settings...</div>;
+  }
 
   return (
     <SidebarProvider>

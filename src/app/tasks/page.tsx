@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useMockAuth } from "@/components/providers/AuthProvider";
@@ -11,10 +11,18 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Clock, AlertCircle, Plus } from "lucide-react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { useRouter } from "next/navigation";
 
 export default function TasksPage() {
-  const { user } = useMockAuth();
+  const { user, loading } = useMockAuth();
   const { t, dir } = useLanguage();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
 
   const [tasks] = useState([
     { id: 1, title: "Design Landing Page", status: "IN_PROGRESS", priority: "HIGH", deadline: "2024-05-20" },
@@ -22,6 +30,10 @@ export default function TasksPage() {
     { id: 3, title: "Code AI Integration", status: "COMPLETED", priority: "HIGH", deadline: "2024-05-15" },
     { id: 4, title: "Review Marketplace UI", status: "TODO", priority: "LOW", deadline: "2024-06-01" },
   ]);
+
+  if (loading || !user) {
+    return <div className="min-h-screen flex items-center justify-center">Loading Tasks...</div>;
+  }
 
   const getStatusIcon = (status: string) => {
     switch (status) {

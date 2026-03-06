@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { GlobalRole } from "@/lib/types";
 import { AIContentTool } from "@/components/dashboard/AIContentTool";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -39,21 +39,22 @@ export default function DashboardPage() {
   const { dir, t } = useLanguage();
   const router = useRouter();
 
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
   const handleRoleChange = (newRole: GlobalRole) => {
     updateUserRole(newRole);
   };
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-primary font-headline text-xl">Loading...</div>
       </div>
     );
-  }
-
-  if (!user) {
-    if (typeof window !== "undefined") router.push("/login");
-    return null;
   }
 
   const currentRole = user.role || GlobalRole.FREELANCER;

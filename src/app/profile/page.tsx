@@ -30,6 +30,12 @@ export default function ProfilePage() {
   });
 
   useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  useEffect(() => {
     if (user) {
       setFormData({
         name: user.name || "",
@@ -40,10 +46,12 @@ export default function ProfilePage() {
     }
   }, [user]);
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  if (!user) {
-    if (typeof window !== "undefined") router.push("/login");
-    return null;
+  if (loading || !user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-primary font-headline text-xl">Loading Profile...</div>
+      </div>
+    );
   }
 
   const handleUpdate = (e: React.FormEvent) => {
