@@ -4,14 +4,15 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { translations } from "@/lib/translations";
 
-export type Language = "en" | "ar" | "es" | "fr" | "de";
+export type Language = "en" | "ar" | "es" | "fr" | "de" | "zh";
 
 export const languages: { key: Language; name: string; flag: string }[] = [
   { key: "en", name: "English", flag: "🇺🇸" },
   { key: "ar", name: "العربية", flag: "🇸🇦" },
-  { key: "es", name: "Español", flag: "ES" },
-  { key: "fr", name: "Français", flag: "FR" },
-  { key: "de", name: "Deutsch", flag: "DE" },
+  { key: "es", name: "Español", flag: "🇪🇸" },
+  { key: "fr", name: "Français", flag: "🇫🇷" },
+  { key: "de", name: "Deutsch", flag: "🇩🇪" },
+  { key: "zh", name: "中文", flag: "🇨🇳" },
 ];
 
 interface LanguageContextType {
@@ -63,7 +64,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t, dir }}>
-      {children}
+      <div dir={dir}>
+        {children}
+      </div>
     </LanguageContext.Provider>
   );
 };

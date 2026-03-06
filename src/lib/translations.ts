@@ -284,5 +284,62 @@ export const translations: any = {
     footer: {
       rights: "© 2024 SIDRA Connect. Alle Rechte vorbehalten."
     }
+  },
+  zh: {
+    nav: {
+      home: "首页",
+      services: "服务",
+      philosophy: "哲学",
+      contact: "联系我们",
+      login: "登录",
+      register: "立即开始",
+      dashboard: "仪表板"
+    },
+    hero: {
+      title: "扎根传统，迈向未来",
+      subtitle: "SIDRA 是一个为专业人士、创作者和远见者设计的全球生态系统。",
+      cta: "加入理事会"
+    },
+    manifesto: {
+      title: "我们的宣言",
+      content: "我们相信互联增长的力量。像西德拉树一样，我们提供阴凉、养分，以及社区聚集和繁荣的场所。"
+    },
+    services: {
+      title: "我们的服务",
+      subtitle: "支持您职业生涯每个阶段的全面生态系统。",
+      freelance: "自由职业中心",
+      freelance_desc: "与全球客户联系，轻松管理您的项目。",
+      academy: "西德拉学院",
+      academy_desc: "通过我们的专业课程学习新技能并发展您的事业。",
+      market: "市场",
+      market_desc: "在一个安全且值得信赖的社区内交易商品和服务。",
+      council: "西德拉理事会",
+      council_desc: "参与治理并塑造生态系统的未来。"
+    },
+    philosophy: {
+      title: "我们的哲学",
+      subtitle: "扎根于大自然的智慧，为数字时代而建。",
+      tree_metaphor: "西德拉树的比喻",
+      tree_desc: "在许多文化中，西德拉树是韧性和热情的象征。它在恶劣的环境中生长，却能提供深厚的阴凉和甜美的果实。",
+      pillars: "我们的三大支柱",
+      p1_title: "可持续性",
+      p1_desc: "建立持久且尊重我们的环境和传统的系统。",
+      p2_title: "去中心化",
+      p2_desc: "权力属于社区，而非中央权威。",
+      p3_title: "知识",
+      p3_desc: "持续学习是集体进步的关键。"
+    },
+    contact: {
+      title: "联系我们",
+      subtitle: "有问题吗？我们在这里帮助您加入 SIDRA 生态系统。",
+      name: "您的姓名",
+      email: "电子邮件地址",
+      message: "我们能如何帮助您？",
+      send: "发送信息",
+      success: "信息发送成功！"
+    },
+    footer: {
+      rights: "© 2024 SIDRA Connect. 版权所有。"
+    }
   }
 };
