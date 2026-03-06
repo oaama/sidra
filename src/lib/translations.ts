@@ -9,138 +9,81 @@ export const translations: any = {
       login: "Login",
       register: "Get Started",
       dashboard: "Dashboard",
-      marketplace: "Marketplace",
-      academy: "Academy",
-      freelance: "Freelance",
+      marketplace: "Asset Store",
+      academy: "AI Lab",
+      freelance: "Talent Network",
       profile: "Profile",
-      tasks: "Tasks",
+      tasks: "Campaigns",
       settings: "Settings",
       logout: "Logout",
       admin: "Admin Panel",
       notifications: "Notifications"
     },
     hero: {
-      title: "Rooted in Tradition, Growing into the Future",
-      subtitle: "SIDRA is a global ecosystem designed for professionals, creators, and visionaries.",
-      cta: "Join the Council"
+      title: "Algorithmic Roots, Transcendent Growth",
+      subtitle: "SIDRA is an AI-driven marketing consciousness where ancient wisdom meets neural precision to redefine human-brand connection.",
+      cta: "Initialize Partnership"
     },
     manifesto: {
-      title: "Our Manifesto",
-      content: "We believe in the power of interconnected growth. Like the Sidra tree, we provide shade, sustenance, and a place for the community to gather and flourish."
+      title: "The Silicon Sidra Manifesto",
+      content: "We believe marketing is not a factory, but an ecosystem. Like the Sidra tree, our algorithms provide a protective canopy for brands to flourish amidst the entropy of digital noise."
     },
     services: {
-      title: "Our Services",
-      subtitle: "A comprehensive ecosystem supporting every stage of your professional journey.",
-      freelance: "Freelance Hub",
-      freelance_desc: "Connect with global clients and manage your projects with ease.",
-      academy: "Sidra Academy",
-      academy_desc: "Learn new skills and grow your career with our specialized courses.",
-      market: "Marketplace",
-      market_desc: "Trade goods and services within a secure and trusted community.",
-      council: "Sidra Council",
-      council_desc: "Participate in governance and shape the future of the ecosystem."
-    },
-    marketplace: {
-      title: "Marketplace",
-      subtitle: "Discover unique products and services from our community.",
-      search: "Search products...",
-      categories: "Categories",
-      featured: "Featured Items",
-      details: "View Details"
-    },
-    academy: {
-      title: "Sidra Academy",
-      subtitle: "Empowering you with knowledge for the digital future.",
-      courses: "Available Courses",
-      enroll: "Enroll Now",
-      my_learning: "My Learning"
-    },
-    freelance: {
-      title: "Freelance Hub",
-      subtitle: "Find your next big project or hire top talent.",
-      find_work: "Find Work",
-      post_job: "Post a Job",
-      active_projects: "Active Projects",
-      job_title: "Job Title",
-      budget: "Budget",
-      description: "Description",
-      location: "Location",
-      submit_job: "Post Job Now",
-      apply: "Apply Now"
-    },
-    tasks: {
-      title: "My Tasks",
-      add: "Add Task",
-      todo: "To Do",
-      in_progress: "In Progress",
-      completed: "Completed",
-      priority: "Priority",
-      low: "Low",
-      medium: "Medium",
-      high: "High",
-      deadline: "Deadline",
-      no_tasks: "No tasks found."
-    },
-    settings: {
-      title: "Settings",
-      account: "Account Info",
-      notifications: "Notifications",
-      security: "Security",
-      theme: "Theme Preferences",
-      language: "Interface Language",
-      save: "Save Changes"
-    },
-    profile: {
-      title: "My Profile",
-      edit: "Edit Profile",
-      save: "Save Changes",
-      bio: "Biography",
-      location: "Location"
+      title: "Neural Architectures",
+      subtitle: "A comprehensive cognitive ecosystem supporting every stage of your brand's evolution.",
+      freelance: "Growth Hackers",
+      freelance_desc: "Connect with elite strategists who speak the language of both humans and machines.",
+      academy: "AI Training Lab",
+      academy_desc: "Master the convergence of creativity and computation through specialized courses.",
+      market: "Digital Assets",
+      market_desc: "Acquire high-performance AI-generated marketing assets for immediate deployment.",
+      council: "The Oracle",
+      council_desc: "Governance models designed for the post-human economy."
     },
     philosophy: {
-      title: "Our Philosophy",
-      subtitle: "Rooted in the wisdom of nature, built for the digital age.",
-      tree_metaphor: "The Sidra Tree Metaphor",
-      tree_desc: "In many cultures, the Sidra tree is a symbol of resilience and hospitality. It grows in harsh environments but provides deep shade and sweet fruit.",
-      pillars: "Our Three Pillars",
-      p1_title: "Sustainability",
-      p1_desc: "Building systems that last and respect our environment and traditions.",
-      p2_title: "Decentralization",
-      p2_desc: "Power belongs to the community, not a central authority.",
-      p3_title: "Knowledge",
-      p3_desc: "Continuous learning is the key to collective progress."
+      title: "The Alchemy of Intelligence",
+      subtitle: "Where the chaos of markets meets the order of neural engineering.",
+      tree_metaphor: "Biological Blueprints for AI",
+      tree_desc: "The Sidra tree is our geometric template. Its roots represent 'Deep Data', its trunk is the 'Robust Infrastructure', and its fruit is the 'Optimized ROI'. We mirror nature's resilience in our silicon frameworks.",
+      pillars: "Our Scientific Axioms",
+      p1_title: "Recursive Resilience",
+      p1_desc: "Building self-optimizing systems that thrive in the heat of competition, much like the desert-born Sidra.",
+      p2_title: "Neural Decentralization",
+      p2_desc: "Distributing intelligence across the network to avoid the entropy of central authority.",
+      p3_title: "Transcendent Knowledge",
+      p3_desc: "Synthesizing human intuition with algorithmic velocity for absolute clarity."
     },
     contact: {
-      title: "Contact Us",
-      subtitle: "Have questions? We're here to help you join the SIDRA ecosystem.",
-      name: "Your Name",
-      email: "Email Address",
-      message: "How can we help?",
-      send: "Send Message",
-      success: "Message sent successfully!"
+      title: "Sync with SIDRA",
+      subtitle: "Ready to accelerate your brand's evolution? Let's bridge the gap between data and destiny.",
+      name: "Human Identity",
+      email: "Digital Address",
+      message: "Input Query",
+      send: "Transmit",
+      success: "Data transmission successful!"
     },
     footer: {
-      rights: "© 2024 SIDRA Connect. All rights reserved."
+      rights: "© 2024 SIDRA Neural Marketing. Rooted in Silicon, Growing in Light."
     },
     dashboard: {
-      welcome: "Welcome back",
-      summary: "Overview",
+      welcome: "Welcome back, Operator",
+      summary: "Neural Overview",
       stats: {
-        tasks: "Completed Tasks",
-        wallet: "Wallet Balance",
-        projects: "Active Projects"
+        tasks: "Active Campaigns",
+        wallet: "Compute Credits",
+        projects: "Neural Nodes"
       },
-      activity: "Recent Activity"
+      activity: "Recent Pulses"
     },
     notifications: {
-      title: "Notifications",
-      mark_all_read: "Mark all as read",
-      empty: "You have no new notifications.",
+      title: "Signals",
+      mark_all_read: "Acknowledge All",
+      empty: "The frequency is clear.",
       types: {
-        task: "Task Update",
-        message: "New Message",
-        system: "System Alert",
-        payment: "Payment Received"
+        task: "Campaign Pulse",
+        message: "Neural Link",
+        system: "System Synthesis",
+        payment: "Credit Influx"
       }
     }
   },
@@ -153,138 +96,82 @@ export const translations: any = {
       login: "تسجيل الدخول",
       register: "ابدأ الآن",
       dashboard: "لوحة التحكم",
-      marketplace: "السوق",
-      academy: "الأكاديمية",
-      freelance: "العمل الحر",
+      marketplace: "مخزن الأصول",
+      academy: "مختبر الذكاء",
+      freelance: "شبكة المواهب",
       profile: "الملف الشخصي",
-      tasks: "المهام",
+      tasks: "الحملات",
       settings: "الإعدادات",
       logout: "تسجيل الخروج",
       admin: "لوحة الإدارة",
-      notifications: "الإشعارات"
+      notifications: "الإشارات"
     },
     hero: {
-      title: "متجذرة في التقاليد، تنمو نحو المستقبل",
-      subtitle: "سدرة هي منظومة عالمية مصممة للمحترفين والمبدعين والمستشرفين للمستقبل.",
-      cta: "انضم إلى المجلس"
+      title: "جذور خوارزمية، نمو متجاوز للمألوف",
+      subtitle: "سدرة هي وعي تسويقي مدفوع بالذكاء الاصطناعي، حيث تلتقي الحكمة العتيقة بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة التجارية.",
+      cta: "بدء التزامن"
     },
     manifesto: {
-      title: "بياننا",
-      content: "نحن نؤمن بقوة النمو المترابط. تماماً مثل شجرة السدرة، نوفر الظل والقوت ومكاناً للمجتمع للالتقاء والازدهار."
+      title: "بيان السدرة السيليكونية",
+      content: "نؤمن أن التسويق ليس مصنعاً، بل منظومة حيوية. تماماً كشجرة السدرة، توفر خوارزمياتنا مظلة واقية للعلامات التجارية لتزدهر وسط فوضى الضجيج الرقمي."
     },
     services: {
-      title: "خدماتنا",
-      subtitle: "منظومة متكاملة تدعم كل مرحلة من مراحل رحلتك المهنية.",
-      freelance: "منصة العمل الحر",
-      freelance_desc: "تواصل مع عملاء عالميين وأدر مشاريعك بكل سهولة.",
-      academy: "أكاديمية سدرة",
-      academy_desc: "تعلم مهارات جديدة وطور مسيرتك المهنية مع دوراتنا المتخصصة.",
-      market: "السوق الرقمي",
-      market_desc: "تداول السلع والخدمات داخل مجتمع آمن وموثوق.",
-      council: "مجلس سدرة",
-      council_desc: "شارك في الحوكمة وساهم في تشكيل مستقبل المنظومة."
-    },
-    marketplace: {
-      title: "السوق الرقمي",
-      subtitle: "اكتشف منتجات وخدمات فريدة من مجتمعنا.",
-      search: "بحث عن منتجات...",
-      categories: "التصنيفات",
-      featured: "منتجات مميزة",
-      details: "تفاصيل المنتج"
-    },
-    academy: {
-      title: "أكاديمية سدرة",
-      subtitle: "تمكينك بالمعرفة من أجل المستقبل الرقمي.",
-      courses: "الدورات المتاحة",
-      enroll: "سجل الآن",
-      my_learning: "تعليمي"
-    },
-    freelance: {
-      title: "مركز العمل الحر",
-      subtitle: "ابحث عن مشروعك القادم أو وظف أفضل المواهب.",
-      find_work: "ابحث عن عمل",
-      post_job: "انشر وظيفة",
-      active_projects: "المشاريع النشطة",
-      job_title: "عنوان الوظيفة",
-      budget: "الميزانية",
-      description: "الوصف",
-      location: "الموقع",
-      submit_job: "انشر الوظيفة الآن",
-      apply: "قدم الآن"
-    },
-    tasks: {
-      title: "مهامي",
-      add: "إضافة مهمة",
-      todo: "للقيام بها",
-      in_progress: "قيد التنفيذ",
-      completed: "مكتملة",
-      priority: "الأولوية",
-      low: "منخفضة",
-      medium: "متوسطة",
-      high: "عالية",
-      deadline: "الموعد النهائي",
-      no_tasks: "لا توجد مهام حالياً."
-    },
-    settings: {
-      title: "الإعدادات",
-      account: "بيانات الحساب",
-      notifications: "الإشعارات",
-      security: "الأمان",
-      theme: "تفضيلات المظهر",
-      language: "لغة الواجهة",
-      save: "حفظ التغييرات"
-    },
-    profile: {
-      title: "ملفي الشخصي",
-      edit: "تعديل الملف",
-      save: "حفظ التغييرات",
-      bio: "السيرة الذاتية",
-      location: "الموقع"
+      title: "المعماريات العصبية",
+      subtitle: "منظومة إدراكية شاملة تدعم كل مرحلة من مراحل تطور علامتك التجارية.",
+      freelance: "مخترقو النمو",
+      freelance_desc: "تواصل مع نخبة من الاستراتيجيين الذين يتحدثون لغة البشر والآلات بطلاقة.",
+      academy: "مختبر التدريب",
+      academy_desc: "أتقن نقطة التقاء الإبداع بالحوسبة من خلال دورات متخصصة وعميقة.",
+      market: "الأصول الرقمية",
+      market_desc: "احصل على أصول تسويقية عالية الأداء مولدة بالذكاء الاصطناعي وجاهزة للنشر.",
+      council: "الأوراكل",
+      council_desc: "نماذج حوكمة مصممة لاقتصاد ما بعد الإنسان."
     },
     philosophy: {
-      title: "فلسفتنا",
-      subtitle: "متجذرة في حكمة الطبيعة، ومبنية للعصر الرقمي.",
-      tree_metaphor: "رمزية شجرة السدرة",
-      tree_desc: "في العديد من الثقافات، تعتبر شجرة السدرة رمزاً للصمود والكرم. تنمو في البيئات القاسية لكنها توفر ظلاً وارفاً وثماراً طيبة.",
-      pillars: "ركائزنا الثلاث",
-      p1_title: "الاستدامة",
-      p1_desc: "بناء أنظمة تدوم وتحترم بيئتنا وتقاليدنا.",
-      p2_title: "اللامركزية",
-      p2_desc: "السلطة تنتمي للمجتمع، وليس لجهة مركزية.",
-      p3_title: "المعرفة",
-      p3_desc: "التعلم المستمر هو المفتاح للتقدم الجماعي."
+      title: "خيمياء الذكاء",
+      subtitle: "حيث تلتقي فوضى الأسواق بنظام الهندسة العصبية.",
+      tree_metaphor: "المخططات البيولوجية للذكاء الاصطناعي",
+      tree_desc: "شجرة السدرة هي قالبنا الهندسي. جذورها تمثل 'البيانات العميقة'، جذعها هو 'البنية التحتية الصلبة'، وثمارها هي 'العائد الأمثل'. نحن نحاكي صمود الطبيعة في هياكلنا السيليكونية.",
+      pillars: "مسلماتنا العلمية",
+      p1_title: "الصمود العودي",
+      p1_desc: "بناء أنظمة ذاتية التحسين تزدهر في حرارة المنافسة، تماماً مثل سدرة الصحراء.",
+      p2_title: "اللامركزية العصبية",
+      p2_desc: "توزيع الذكاء عبر الشبكة لتجنب انحلال السلطة المركزية وفوضاها.",
+      p3_title: "المعرفة المتجاوزة",
+      p3_desc: "توليف الحدس البشري مع السرعة الخوارزمية للوصول إلى الوضوح المطلق.",
+      pillars_desc: "نحن نؤمن أن 'النظام ينبثق من الفوضى' (Order out of Chaos)، وأن التسويق هو العلم الذي يوجه هذا الانبثاق."
     },
     contact: {
-      title: "اتصل بنا",
-      subtitle: "لديك استفسارات؟ نحن هنا لمساعدتك في الانضمام إلى سدرة.",
-      name: "اسمك",
-      email: "البريد الإلكتروني",
-      message: "كيف يمكننا مساعدتك؟",
-      send: "إرسال الرسالة",
-      success: "تم إرسال الرسالة بنجاح!"
+      title: "مزامنة مع سدرة",
+      subtitle: "هل أنت مستعد لتسريع تطور علامتك التجارية؟ لنبني الجسر بين البيانات والمصير.",
+      name: "الهوية البشرية",
+      email: "العنوان الرقمي",
+      message: "مدخلات الاستعلام",
+      send: "إرسال الإشارة",
+      success: "تم نقل البيانات بنجاح!"
     },
     footer: {
-      rights: "© 2024 سدرة كونيكت. جميع الحقوق محفوظة."
+      rights: "© 2024 سدرة للتسويق العصبي. متجذرة في السيليكون، تنمو في الضوء."
     },
     dashboard: {
-      welcome: "مرحباً بك مجدداً",
-      summary: "نظرة عامة",
+      welcome: "مرحباً بك مجدداً أيها المشغل",
+      summary: "نظرة عامة عصبية",
       stats: {
-        tasks: "المهام المكتملة",
-        wallet: "رصيد المحفظة",
-        projects: "المشاريع النشطة"
+        tasks: "الحملات النشطة",
+        wallet: "رصيد الحوسبة",
+        projects: "العقد العصبية"
       },
-      activity: "النشاط الأخير"
+      activity: "النبضات الأخيرة"
     },
     notifications: {
-      title: "الإشعارات",
-      mark_all_read: "تحديد الكل كمقروء",
-      empty: "ليس لديك إشعارات جديدة حالياً.",
+      title: "الإشارات",
+      mark_all_read: "تأكيد القراءة",
+      empty: "الترددات هادئة حالياً.",
       types: {
-        task: "تحديث مهمة",
-        message: "رسالة جديدة",
-        system: "تنبيه النظام",
-        payment: "تم استلام دفعة"
+        task: "نبض الحملة",
+        message: "رابط عصبي",
+        system: "تخليق النظام",
+        payment: "تدفق الائتمان"
       }
     }
   },
@@ -297,19 +184,18 @@ export const translations: any = {
       login: "Acceso",
       register: "Empezar",
       dashboard: "Panel",
-      marketplace: "Mercado",
-      academy: "Academia",
-      freelance: "Freelance",
+      marketplace: "Activos",
+      academy: "Laboratorio AI",
+      freelance: "Red de Talento",
       profile: "Perfil",
-      tasks: "Tareas",
+      tasks: "Campañas",
       settings: "Ajustes",
       logout: "Cerrar sesión",
-      notifications: "Notificaciones"
+      notifications: "Señales"
     },
-    notifications: {
-      title: "Notificaciones",
-      mark_all_read: "Marcar todo como leído",
-      empty: "No tienes notificaciones nuevas."
+    philosophy: {
+      title: "La Alquimia de la Inteligencia",
+      subtitle: "Donde el caos de los mercados se encuentra con el orden de la ingeniería neural."
     }
   },
   fr: {
@@ -321,19 +207,18 @@ export const translations: any = {
       login: "Connexion",
       register: "Commencer",
       dashboard: "Tableau de bord",
-      marketplace: "Marché",
-      academy: "Académie",
-      freelance: "Freelance",
+      marketplace: "Actifs",
+      academy: "Laboratoire IA",
+      freelance: "Réseau de Talents",
       profile: "Profil",
-      tasks: "Tâches",
+      tasks: "Campagnes",
       settings: "Paramètres",
       logout: "Déconnexion",
-      notifications: "Notifications"
+      notifications: "Signaux"
     },
-    notifications: {
-      title: "Notifications",
-      mark_all_read: "Tout marquer comme lu",
-      empty: "Vous n'avez pas de nouvelles notifications."
+    philosophy: {
+      title: "L'Alchimie de l'Intelligence",
+      subtitle: "Où le chaos des marchés rencontre l'ordre de l'ingénierie neuronale."
     }
   },
   de: {
@@ -345,19 +230,18 @@ export const translations: any = {
       login: "Anmelden",
       register: "Loslegen",
       dashboard: "Dashboard",
-      marketplace: "Marktplatz",
-      academy: "Akademie",
-      freelance: "Freelance",
+      marketplace: "Assets",
+      academy: "KI-Labor",
+      freelance: "Talent-Netzwerk",
       profile: "Profil",
-      tasks: "Aufgaben",
+      tasks: "Kampagnen",
       settings: "Einstellungen",
       logout: "Abmelden",
-      notifications: "Benachrichtigungen"
+      notifications: "Signale"
     },
-    notifications: {
-      title: "Benachrichtigungen",
-      mark_all_read: "Alle als gelesen markieren",
-      empty: "Sie haben keine neuen Benachrichtigungen."
+    philosophy: {
+      title: "Die Alchemie der Intelligenz",
+      subtitle: "Wo das Chaos der Märkte auf die Ordnung der neuronalen Technik trifft."
     }
   },
   zh: {
@@ -369,19 +253,18 @@ export const translations: any = {
       login: "登录",
       register: "立即开始",
       dashboard: "仪表板",
-      marketplace: "市场",
-      academy: "学院",
-      freelance: "自由职业",
+      marketplace: "资产库",
+      academy: "AI实验室",
+      freelance: "人才网络",
       profile: "个人资料",
-      tasks: "任务",
+      tasks: "营销活动",
       settings: "设置",
       logout: "登出",
-      notifications: "通知"
+      notifications: "信号"
     },
-    notifications: {
-      title: "通知",
-      mark_all_read: "标记为已读",
-      empty: "您没有新通知。"
+    philosophy: {
+      title: "智能炼金术",
+      subtitle: "当市场的混乱遇上神经工程的秩序。"
     }
   }
 };
