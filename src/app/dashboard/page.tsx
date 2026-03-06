@@ -1,11 +1,20 @@
-
 "use client";
 
 import React from "react";
 import { GlobalRole } from "@/lib/types";
 import { AIContentTool } from "@/components/dashboard/AIContentTool";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
+import { 
+  SidebarProvider, 
+  Sidebar, 
+  SidebarContent, 
+  SidebarHeader, 
+  SidebarMenu, 
+  SidebarMenuItem, 
+  SidebarMenuButton,
+  SidebarTrigger,
+  SidebarInset
+} from "@/components/ui/sidebar";
 import { 
   LayoutDashboard, 
   CheckSquare, 
@@ -13,134 +22,200 @@ import {
   User as UserIcon,
   ShoppingBag,
   Users,
-  LogOut
+  LogOut,
+  Bell
 } from "lucide-react";
 import { useMockAuth } from "@/components/providers/AuthProvider";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export default function DashboardPage() {
   const { user, logout, updateUserRole, loading } = useMockAuth();
+  const { dir, t } = useLanguage();
+  const router = useRouter();
 
   const handleRoleChange = (newRole: GlobalRole) => {
     updateUserRole(newRole);
   };
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-primary font-headline text-xl">Loading...</div>
+      </div>
+    );
   }
 
   if (!user) {
-    return <div className="min-h-screen flex items-center justify-center">Redirecting to login...</div>;
+    if (typeof window !== "undefined") router.push("/login");
+    return null;
   }
 
   const currentRole = user.role || GlobalRole.FREELANCER;
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-muted/10 text-foreground">
-        <Sidebar className="border-r">
+      <div className="flex min-h-screen w-full bg-muted/20 text-foreground" dir={dir}>
+        {/* Sidebar configured for RTL/LTR */}
+        <Sidebar side={dir === "rtl" ? "right" : "left"} className="border-border">
           <SidebarHeader className="p-6">
-            <span className="font-headline text-2xl font-bold text-primary">SIDRA HUB</span>
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                <LayoutDashboard size={18} />
+              </div>
+              <span className="font-headline text-xl font-bold text-primary tracking-tight">SIDRA HUB</span>
+            </div>
           </SidebarHeader>
-          <SidebarContent>
+          <SidebarContent className="px-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton isActive>
+                <SidebarMenuButton isActive className="py-6">
                   <LayoutDashboard className="h-5 w-5" />
-                  <span>Overview</span>
+                  <span className="font-medium">Overview</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton>
+                <SidebarMenuButton className="py-6">
                   <CheckSquare className="h-5 w-5" />
-                  <span>Tasks</span>
+                  <span className="font-medium">Tasks</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton>
+                <SidebarMenuButton className="py-6">
                   <Wallet className="h-5 w-5" />
-                  <span>Wallet</span>
+                  <span className="font-medium">Wallet</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton>
+                <SidebarMenuButton className="py-6">
                   <ShoppingBag className="h-5 w-5" />
-                  <span>Marketplace</span>
+                  <span className="font-medium">Marketplace</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton>
+                <SidebarMenuButton className="py-6">
                   <Users className="h-5 w-5" />
-                  <span>Community</span>
+                  <span className="font-medium">Community</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
-          <div className="mt-auto p-4 border-t">
-            <Button variant="ghost" className="w-full justify-start text-destructive" onClick={logout}>
-              <LogOut className="h-5 w-5 mr-2" />
-              Logout
+          <div className="mt-auto p-4 border-t border-border">
+            <Button 
+              variant="ghost" 
+              className="w-full justify-start text-destructive hover:bg-destructive/10 hover:text-destructive" 
+              onClick={logout}
+            >
+              <LogOut className="h-5 w-5 mr-2 rtl:ml-2 rtl:mr-0" />
+              <span>Logout</span>
             </Button>
           </div>
         </Sidebar>
 
-        <div className="flex-1 flex flex-col">
-          <header className="h-16 border-b bg-background flex items-center justify-between px-8">
-            <h2 className="text-xl font-headline font-semibold">Dashboard</h2>
+        <SidebarInset className="flex flex-col min-w-0">
+          <header className="h-16 border-b bg-background/80 backdrop-blur-md sticky top-0 z-10 flex items-center justify-between px-4 md:px-8">
             <div className="flex items-center gap-4">
-              <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold">{user.name || user.email}</p>
-                <p className="text-xs text-muted-foreground">{currentRole}</p>
-              </div>
-              <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
-                <UserIcon className="h-6 w-6" />
+              <SidebarTrigger className="md:hidden" />
+              <h2 className="text-xl font-headline font-semibold hidden sm:block">Dashboard</h2>
+            </div>
+            
+            <div className="flex items-center gap-3 md:gap-6">
+              <Button variant="ghost" size="icon" className="text-muted-foreground relative">
+                <Bell className="h-5 w-5" />
+                <span className="absolute top-2.5 right-2.5 h-2 w-2 bg-destructive rounded-full border-2 border-background" />
+              </Button>
+              
+              <div className="flex items-center gap-3 border-l rtl:border-r rtl:border-l-0 pl-3 md:pl-6 rtl:pr-3 rtl:md:pr-6">
+                <div className="text-right hidden md:block">
+                  <p className="text-sm font-bold leading-none">{user.name || user.email}</p>
+                  <p className="text-[10px] uppercase tracking-wider text-primary font-bold mt-1">{currentRole}</p>
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shadow-sm">
+                  <UserIcon className="h-5 w-5" />
+                </div>
               </div>
             </div>
           </header>
 
-          <main className="p-8 space-y-8 max-w-6xl mx-auto w-full">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-primary text-primary-foreground">
-                <CardHeader>
-                  <CardTitle className="text-lg">Completed Tasks</CardTitle>
+          <main className="p-4 md:p-8 space-y-6 md:space-y-8 max-w-7xl mx-auto w-full overflow-x-hidden">
+            {/* Stats Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+              <Card className="bg-primary border-none shadow-lg">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium text-primary-foreground/80">Completed Tasks</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-3xl font-bold">12</p>
+                  <div className="flex items-baseline gap-2">
+                    <p className="text-3xl font-bold text-primary-foreground">12</p>
+                    <span className="text-xs text-primary-foreground/60">+2 this week</span>
+                  </div>
                 </CardContent>
               </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Wallet Balance</CardTitle>
+              <Card className="shadow-md border-primary/10">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Wallet Balance</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-3xl font-bold">$1,250.00</p>
+                  <p className="text-3xl font-bold text-foreground">$1,250.00</p>
                 </CardContent>
               </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Active Projects</CardTitle>
+              <Card className="shadow-md border-primary/10 sm:col-span-2 lg:col-span-1">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Active Projects</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-3xl font-bold">4</p>
+                  <p className="text-3xl font-bold text-foreground">4</p>
                 </CardContent>
               </Card>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
+              {/* Main Content Column */}
+              <div className="lg:col-span-8 space-y-6 md:space-y-8">
                 <AIContentTool userRole={currentRole} />
-                <Card>
+                
+                <Card className="border-none shadow-sm bg-muted/30">
                   <CardHeader>
-                    <CardTitle>Role Management</CardTitle>
+                    <CardTitle className="text-lg">Recent Activity</CardTitle>
                   </CardHeader>
                   <CardContent>
+                    <div className="space-y-4">
+                      {[1, 2, 3].map(i => (
+                        <div key={i} className="flex gap-4 items-center p-3 rounded-lg bg-background border border-border/50 shadow-sm transition-transform hover:translate-x-1 rtl:hover:-translate-x-1">
+                          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <CheckSquare className="h-5 w-5 text-primary" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium truncate">Task "{i === 1 ? 'Design Revamp' : i === 2 ? 'Audit' : 'Marketing Plan'}" marked as completed.</p>
+                            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter mt-0.5">2 hours ago</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Sidebar Content Column */}
+              <div className="lg:col-span-4 space-y-6">
+                <Card className="shadow-md border-primary/10">
+                  <CardHeader>
+                    <CardTitle className="text-lg">Role Management</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+                      Switching roles allows you to see different tools and content specialized for that profession.
+                    </p>
                     <div className="flex flex-wrap gap-2">
                       {Object.values(GlobalRole).map(role => (
                         <button
                           key={role}
                           onClick={() => handleRoleChange(role)}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-                            currentRole === role ? 'bg-primary text-white' : 'bg-muted hover:bg-muted/80'
+                          className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border shadow-sm ${
+                            currentRole === role 
+                              ? 'bg-primary text-white border-primary shadow-primary/20' 
+                              : 'bg-background hover:bg-muted text-muted-foreground border-border'
                           }`}
                         >
                           {role}
@@ -149,31 +224,23 @@ export default function DashboardPage() {
                     </div>
                   </CardContent>
                 </Card>
-              </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Recent Activity</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-6">
-                    {[1, 2, 3].map(i => (
-                      <div key={i} className="flex gap-4 items-start">
-                        <div className="h-8 w-8 rounded bg-primary/10 flex items-center justify-center shrink-0">
-                          <CheckSquare className="h-4 w-4 text-primary" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium">Task "{i === 1 ? 'Design Revamp' : i === 2 ? 'Audit' : 'Marketing Plan'}" marked as completed.</p>
-                          <p className="text-xs text-muted-foreground">2 hours ago</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                <Card className="bg-gradient-to-br from-primary/5 to-secondary/5 border-dashed border-primary/20">
+                  <CardContent className="pt-6 text-center space-y-3">
+                    <div className="mx-auto h-12 w-12 rounded-full bg-secondary/20 flex items-center justify-center text-secondary-foreground">
+                      <Users className="h-6 w-6" />
+                    </div>
+                    <h3 className="font-headline font-bold">Join the Community</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Connect with other {currentRole.toLowerCase()}s in our global network.
+                    </p>
+                    <Button variant="outline" size="sm" className="w-full">Explore Groups</Button>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </main>
-        </div>
+        </SidebarInset>
       </div>
     </SidebarProvider>
   );
