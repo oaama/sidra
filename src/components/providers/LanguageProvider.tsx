@@ -4,7 +4,15 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { translations } from "@/lib/translations";
 
-type Language = "en" | "ar";
+export type Language = "en" | "ar" | "es" | "fr" | "de";
+
+export const languages: { key: Language; name: string; flag: string }[] = [
+  { key: "en", name: "English", flag: "🇺🇸" },
+  { key: "ar", name: "العربية", flag: "🇸🇦" },
+  { key: "es", name: "Español", flag: "ES" },
+  { key: "fr", name: "Français", flag: "FR" },
+  { key: "de", name: "Deutsch", flag: "DE" },
+];
 
 interface LanguageContextType {
   language: Language;
@@ -20,7 +28,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     const saved = localStorage.getItem("sidra-lang") as Language;
-    if (saved) setLanguageState(saved);
+    if (saved && translations[saved]) {
+      setLanguage(saved);
+    }
   }, []);
 
   const setLanguage = (lang: Language) => {
@@ -34,8 +44,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const keys = key.split(".");
     let result: any = translations[language];
     for (const k of keys) {
-      if (result[k]) result = result[k];
-      else return key;
+      if (result && result[k]) {
+        result = result[k];
+      } else {
+        // Fallback to English if key missing in current language
+        let fallback: any = translations["en"];
+        for (const fk of keys) {
+          if (fallback && fallback[fk]) fallback = fallback[fk];
+          else return key;
+        }
+        return fallback as string;
+      }
     }
     return result as string;
   };

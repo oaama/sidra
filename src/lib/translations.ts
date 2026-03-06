@@ -1,5 +1,5 @@
 
-export const translations = {
+export const translations: any = {
   en: {
     nav: {
       home: "Home",
@@ -55,18 +55,6 @@ export const translations = {
     },
     footer: {
       rights: "© 2024 SIDRA Connect. All rights reserved."
-    },
-    auth: {
-      roleSelectTitle: "Choose Your Path",
-      roleSelectDesc: "Select the role that best defines your journey in our ecosystem."
-    },
-    dashboard: {
-      welcome: "Welcome back",
-      tasks: "My Tasks",
-      wallet: "Wallet",
-      aiAssistant: "AI Content Assistant",
-      generate: "Generate Content",
-      roleSpecific: "Role-specific AI Generation"
     }
   },
   ar: {
@@ -124,18 +112,177 @@ export const translations = {
     },
     footer: {
       rights: "© 2024 سدرة كونيكت. جميع الحقوق محفوظة."
+    }
+  },
+  es: {
+    nav: {
+      home: "Inicio",
+      services: "Servicios",
+      philosophy: "Filosofía",
+      contact: "Contacto",
+      login: "Iniciar sesión",
+      register: "Empezar",
+      dashboard: "Panel"
     },
-    auth: {
-      roleSelectTitle: "اختر طريقك",
-      roleSelectDesc: "اختر الدور الذي يحدد رحلتك في منظومتنا بشكل أفضل."
+    hero: {
+      title: "Arraigados en la Tradición, Creciendo hacia el Futuro",
+      subtitle: "SIDRA es un ecosistema global diseñado para profesionales, creadores y visionarios.",
+      cta: "Únete al Consejo"
     },
-    dashboard: {
-      welcome: "مرحباً بك مجدداً",
-      tasks: "مهامي",
-      wallet: "المحفظة",
-      aiAssistant: "مساعد المحتوى الذكي",
-      generate: "توليد المحتوى",
-      roleSpecific: "توليد المحتوى الذكي بناءً على الدور"
+    manifesto: {
+      title: "Nuestro Manifiesto",
+      content: "Creemos en el poder del crecimiento interconectado. Como el árbol Sidra, brindamos sombra, sustento y un lugar para que la comunidad se reúna y prospere."
+    },
+    services: {
+      title: "Nuestros Servicios",
+      subtitle: "Un ecosistema integral que apoya cada etapa de tu viaje profesional.",
+      freelance: "Centro de Freelance",
+      freelance_desc: "Conéctate con clientes globales y gestiona tus proyectos con facilidad.",
+      academy: "Academia Sidra",
+      academy_desc: "Aprende nuevas habilidades y haz crecer tu carrera con nuestros cursos especializados.",
+      market: "Mercado",
+      market_desc: "Intercambia bienes y servicios dentro de una comunidad segura y de confianza.",
+      council: "Consejo Sidra",
+      council_desc: "Participa en la gobernanza y da forma al futuro del ecosistema."
+    },
+    philosophy: {
+      title: "Nuestra Filosofía",
+      subtitle: "Arraigada en la sabiduría de la naturaleza, construida para la era digital.",
+      tree_metaphor: "La Metáfora del Árbol Sidra",
+      tree_desc: "En muchas culturas, el árbol Sidra es un símbolo de resiliencia y hospitalidad. Crece en entornos hostiles pero proporciona una sombra profunda y frutos dulces.",
+      pillars: "Nuestros Tres Pilares",
+      p1_title: "Sostenibilidad",
+      p1_desc: "Construyendo sistemas que duren y respeten nuestro medio ambiente y tradiciones.",
+      p2_title: "Descentralización",
+      p2_desc: "El poder pertenece a la comunidad, no a una autoridad central.",
+      p3_title: "Conocimiento",
+      p3_desc: "El aprendizaje continuo es la clave para el progreso colectivo."
+    },
+    contact: {
+      title: "Contáctenos",
+      subtitle: "¿Tiene preguntas? Estamos aquí para ayudarle a unirse al ecosistema SIDRA.",
+      name: "Tu Nombre",
+      email: "Correo Electrónico",
+      message: "¿Cómo podemos ayudarte?",
+      send: "Enviar Mensaje",
+      success: "¡Mensaje enviado con éxito!"
+    },
+    footer: {
+      rights: "© 2024 SIDRA Connect. Todos los derechos reservados."
+    }
+  },
+  fr: {
+    nav: {
+      home: "Accueil",
+      services: "Services",
+      philosophy: "Philosophie",
+      contact: "Contact",
+      login: "Connexion",
+      register: "Commencer",
+      dashboard: "Tableau de bord"
+    },
+    hero: {
+      title: "Enraciné dans la Tradition, Grandissant vers l'Avenir",
+      subtitle: "SIDRA est un écosystème mondial conçu pour les professionnels, les créateurs et les visionnaires.",
+      cta: "Rejoindre le Conseil"
+    },
+    manifesto: {
+      title: "Notre Manifeste",
+      content: "Nous croyons au pouvoir de la croissance interconnectée. Comme l'arbre Sidra, nous offrons de l'ombre, de la subsistance et un lieu où la communauté peut se rassembler et s'épanouir."
+    },
+    services: {
+      title: "Nos Services",
+      subtitle: "Un écosystème complet soutenant chaque étape de votre parcours professionnel.",
+      freelance: "Hub Freelance",
+      freelance_desc: "Connectez-vous avec des clients mondiaux et gérez vos projets en toute simplicité.",
+      academy: "Académie Sidra",
+      academy_desc: "Apprenez de nouvelles compétences et développez votre carrière avec nos cours spécialisés.",
+      market: "Marché",
+      market_desc: "Échangez des biens et des services au sein d'une communauté sécurisée et de confiance.",
+      council: "Conseil Sidra",
+      council_desc: "Participez à la gouvernance et façonnez l'avenir de l'écosystème."
+    },
+    philosophy: {
+      title: "Notre Philosophie",
+      subtitle: "Enracinée dans la sagesse de la nature, conçue pour l'ère numérique.",
+      tree_metaphor: "La Métaphore de l'Arbre Sidra",
+      tree_desc: "Dans de nombreuses cultures, l'arbre Sidra est un symbole de résilience et d'hospitalité. Il pousse dans des environnements difficiles mais offre une ombre profonde et des fruits sucrés.",
+      pillars: "Nos Trois Piliers",
+      p1_title: "Durabilité",
+      p1_desc: "Construire des systèmes durables qui respectent notre environnement et nos traditions.",
+      p2_title: "Décentralisation",
+      p2_desc: "Le pouvoir appartient à la communauté, pas à une autorité centrale.",
+      p3_title: "Connaissance",
+      p3_desc: "L'apprentissage continu est la clé du progrès collectif."
+    },
+    contact: {
+      title: "Contactez-nous",
+      subtitle: "Vous avez des questions ? Nous sommes là pour vous aider à rejoindre l'écosystème SIDRA.",
+      name: "Votre Nom",
+      email: "Adresse Email",
+      message: "Comment pouvons-nous vous aider ?",
+      send: "Envoyer le Message",
+      success: "Message envoyé avec succès !"
+    },
+    footer: {
+      rights: "© 2024 SIDRA Connect. Tous droits réservés."
+    }
+  },
+  de: {
+    nav: {
+      home: "Startseite",
+      services: "Dienstleistungen",
+      philosophy: "Philosophie",
+      contact: "Kontakt",
+      login: "Anmelden",
+      register: "Loslegen",
+      dashboard: "Dashboard"
+    },
+    hero: {
+      title: "In Tradition verwurzelt, in die Zukunft wachsend",
+      subtitle: "SIDRA ist ein globales Ökosystem für Profis, Schöpfer und Visionäre.",
+      cta: "Dem Rat beitreten"
+    },
+    manifesto: {
+      title: "Unser Manifest",
+      content: "Wir glauben an die Kraft des vernetzten Wachstums. Wie der Sidra-Baum bieten wir Schatten, Nahrung und einen Ort, an dem die Gemeinschaft zusammenkommen und gedeihen kann."
+    },
+    services: {
+      title: "Unsere Dienstleistungen",
+      subtitle: "Ein umfassendes Ökosystem, das jede Phase Ihrer beruflichen Reise unterstützt.",
+      freelance: "Freelance-Hub",
+      freelance_desc: "Verbinden Sie sich mit globalen Kunden und verwalten Sie Ihre Projekte mit Leichtigkeit.",
+      academy: "Sidra-Akademie",
+      academy_desc: "Lernen Sie neue Fähigkeiten und bauen Sie Ihre Karriere mit unseren spezialisierten Kursen aus.",
+      market: "Marktplatz",
+      market_desc: "Handeln Sie mit Waren und Dienstleistungen in einer sicheren und vertrauenswürdigen Gemeinschaft.",
+      council: "Sidra-Rat",
+      council_desc: "Nehmen Sie an der Governance teil und gestalten Sie die Zukunft des Ökosystems."
+    },
+    philosophy: {
+      title: "Unsere Philosophie",
+      subtitle: "In der Weisheit der Natur verwurzelt, für das digitale Zeitalter gebaut.",
+      tree_metaphor: "Die Sidra-Baum-Metapher",
+      tree_desc: "In vielen Kulturen ist der Sidra-Baum ein Symbol für Widerstandsfähigkeit und Gastfreundschaft. Er wächst in rauen Umgebungen, bietet aber tiefen Schatten und süße Früchte.",
+      pillars: "Unsere drei Säulen",
+      p1_title: "Nachhaltigkeit",
+      p1_desc: "Systeme bauen, die Bestand haben und unsere Umwelt und Traditionen respektieren.",
+      p2_title: "Dezentralisierung",
+      p2_desc: "Die Macht gehört der Gemeinschaft, nicht einer zentralen Autorität.",
+      p3_title: "Wissen",
+      p3_desc: "Kontinuierliches Lernen ist der Schlüssel zum kollektiven Fortschritt."
+    },
+    contact: {
+      title: "Kontaktieren Sie uns",
+      subtitle: "Haben Sie Fragen? Wir sind hier, um Ihnen beim Beitritt zum SIDRA-Ökosystem zu helfen.",
+      name: "Ihr Name",
+      email: "E-Mail-Adresse",
+      message: "Wie können wir helfen?",
+      send: "Nachricht senden",
+      success: "Nachricht erfolgreich gesendet!"
+    },
+    footer: {
+      rights: "© 2024 SIDRA Connect. Alle Rechte vorbehalten."
     }
   }
 };

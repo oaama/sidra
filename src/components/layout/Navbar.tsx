@@ -3,11 +3,16 @@
 
 import React from "react";
 import Link from "next/link";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import { useLanguage, languages, Language } from "@/components/providers/LanguageProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { Button } from "@/components/ui/button";
-import { Moon, Sun, Languages, TreeDeciduous } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Moon, Sun, Languages, TreeDeciduous, Check } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export const Navbar = () => {
   const { t, language, setLanguage } = useLanguage();
@@ -34,13 +39,37 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={() => setLanguage(language === "en" ? "ar" : "en")}>
-            <Languages className="h-5 w-5" />
-          </Button>
+          {/* Multi-language Selector */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="relative">
+                <Languages className="h-5 w-5" />
+                <span className="sr-only">Change language</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-40">
+              {languages.map((lang) => (
+                <DropdownMenuItem
+                  key={lang.key}
+                  onClick={() => setLanguage(lang.key as Language)}
+                  className="flex items-center justify-between cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="text-lg">{lang.flag}</span>
+                    {lang.name}
+                  </span>
+                  {language === lang.key && <Check className="h-4 w-4 text-primary" />}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <Button variant="ghost" size="icon" onClick={toggleTheme}>
             {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
           </Button>
+          
           <div className="h-6 w-px bg-border mx-2" />
+          
           <Link href="/login">
             <Button variant="ghost" className="hidden sm:inline-flex">
               {t("nav.login")}
