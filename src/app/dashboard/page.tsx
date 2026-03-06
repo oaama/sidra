@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect } from "react";
@@ -35,7 +34,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function DashboardPage() {
-  const { user, logout, updateUserRole, loading } = useMockAuth();
+  const { user, logout, loading } = useMockAuth();
   const { dir, t } = useLanguage();
   const router = useRouter();
 
@@ -44,10 +43,6 @@ export default function DashboardPage() {
       router.push("/login");
     }
   }, [user, loading, router]);
-
-  const handleRoleChange = (newRole: GlobalRole) => {
-    updateUserRole(newRole);
-  };
 
   if (loading || !user) {
     return (
@@ -210,32 +205,6 @@ export default function DashboardPage() {
               </div>
 
               <div className="lg:col-span-4 space-y-6">
-                <Card className="shadow-md border-primary/10">
-                  <CardHeader>
-                    <CardTitle className="text-lg">Role Management</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
-                      Switching roles allows you to see different tools and content specialized for that profession.
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {Object.values(GlobalRole).map(role => (
-                        <button
-                          key={role}
-                          onClick={() => handleRoleChange(role)}
-                          className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border shadow-sm ${
-                            currentRole === role 
-                              ? 'bg-primary text-white border-primary shadow-primary/20' 
-                              : 'bg-background hover:bg-muted text-muted-foreground border-border'
-                          }`}
-                        >
-                          {role}
-                        </button>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
                 <Card className="bg-gradient-to-br from-primary/5 to-secondary/5 border-dashed border-primary/20">
                   <CardContent className="pt-6 text-center space-y-3">
                     <div className="mx-auto h-12 w-12 rounded-full bg-secondary/20 flex items-center justify-center text-secondary-foreground">
