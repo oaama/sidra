@@ -26,8 +26,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>("en");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const saved = localStorage.getItem("sidra-lang") as Language;
     if (saved && translations[saved]) {
       setLanguage(saved);
@@ -36,9 +38,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem("sidra-lang", lang);
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.documentElement.lang = lang;
+    if (typeof window !== "undefined") {
+      localStorage.setItem("sidra-lang", lang);
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = lang;
+    }
   };
 
   const t = (key: string) => {
@@ -48,7 +52,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (result && result[k]) {
         result = result[k];
       } else {
-        // Fallback to English if key missing in current language
         let fallback: any = translations["en"];
         for (const fk of keys) {
           if (fallback && fallback[fk]) fallback = fallback[fk];
@@ -62,11 +65,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const dir = language === "ar" ? "rtl" : "ltr";
 
+  // We return the children directly to avoid structure mismatch during hydration.
+  // The dir attribute is managed on the html tag via setLanguage/useEffect.
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t, dir }}>
-      <div dir={dir}>
-        {children}
-      </div>
+      {children}
     </LanguageContext.Provider>
   );
 };
