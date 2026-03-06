@@ -18,7 +18,8 @@ const GlobalRoleSchema = z.enum([
   "ALSUNIST",
   "SHOP_OWNER",
   "COMPANY_ADMIN",
-  "EMPLOYEE"
+  "EMPLOYEE",
+  "ADMIN"
 ]).describe('The global role of the user requesting content generation.');
 
 const GenerateRoleSpecificContentInputSchema = z.object({
@@ -51,7 +52,7 @@ Here are the specific details and context provided by the user to guide your gen
 """
 
 Please generate the requested content. Ensure it is:
-1.  **Tailored to the user's role**: For a 'SHOP_OWNER', focus on business-oriented language; for a 'FREELANCER', perhaps a more client-facing or project-oriented tone.
+1.  **Tailored to the user's role**: For a 'SHOP_OWNER', focus on business-oriented language; for a 'FREELANCER', perhaps a more client-facing or project-oriented tone. For an 'ADMIN', use a high-level, authoritative, and system-wide perspective.
 2.  **High-quality and professional**: Appropriate for the specified content type.
 3.  **Directly addresses the details**: Incorporate all relevant information from the 'details' section.
 
@@ -60,6 +61,7 @@ Examples of content adaptation based on role and content type:
 - If 'FREELANCER' requests 'marketing copy', make it persuasive for attracting clients or promoting services.
 - If 'COMPANY_ADMIN' requests 'task breakdown', provide clear, actionable steps for team members.
 - If 'STUDENT' requests 'email', format it as a professional academic inquiry or a cover letter.
+- If 'ADMIN' requests 'announcement', make it formal and community-wide.
 
 Output ONLY the generated content, structured according to its type. Do not include any conversational filler or introductory phrases.
 
