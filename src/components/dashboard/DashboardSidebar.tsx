@@ -11,7 +11,8 @@ import {
   ShoppingBag, 
   User as UserIcon,
   Settings,
-  LogOut
+  LogOut,
+  ShieldAlert
 } from "lucide-react";
 import { 
   Sidebar, 
@@ -24,10 +25,11 @@ import {
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useMockAuth } from "@/components/providers/AuthProvider";
 import { Button } from "@/components/ui/button";
+import { GlobalRole } from "@/lib/types";
 
 export const DashboardSidebar = () => {
   const { t, dir } = useLanguage();
-  const { logout } = useMockAuth();
+  const { user, logout } = useMockAuth();
 
   const menuItems = [
     { icon: LayoutDashboard, label: t("nav.dashboard"), href: "/dashboard" },
@@ -38,6 +40,9 @@ export const DashboardSidebar = () => {
     { icon: UserIcon, label: t("nav.profile"), href: "/profile" },
     { icon: Settings, label: t("nav.settings"), href: "/settings" },
   ];
+
+  // إظهار لوحة التحكم للمسؤول فقط إذا كان المستخدم يحمل دور ADMIN
+  const isAdmin = user?.role === GlobalRole.ADMIN;
 
   return (
     <Sidebar side={dir === "rtl" ? "right" : "left"} className="border-border bg-background">
@@ -51,6 +56,17 @@ export const DashboardSidebar = () => {
       </SidebarHeader>
       <SidebarContent className="px-2">
         <SidebarMenu>
+          {isAdmin && (
+            <SidebarMenuItem>
+              <Link href="/admin" className="w-full">
+                <SidebarMenuButton className="py-6 bg-primary/5 text-primary border-primary/20 mb-2">
+                  <ShieldAlert className="h-5 w-5" />
+                  <span className="font-bold">Admin Panel</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          )}
+          
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <Link href={item.href} className="w-full">

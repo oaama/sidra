@@ -6,7 +6,8 @@ export enum GlobalRole {
   ALSUNIST = "ALSUNIST",
   SHOP_OWNER = "SHOP_OWNER",
   COMPANY_ADMIN = "COMPANY_ADMIN",
-  EMPLOYEE = "EMPLOYEE"
+  EMPLOYEE = "EMPLOYEE",
+  ADMIN = "ADMIN"
 }
 
 export interface User {
