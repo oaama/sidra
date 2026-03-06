@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
@@ -52,6 +51,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (result && result[k]) {
         result = result[k];
       } else {
+        // Fallback to English
         let fallback: any = translations["en"];
         for (const fk of keys) {
           if (fallback && fallback[fk]) fallback = fallback[fk];
@@ -65,8 +65,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const dir = language === "ar" ? "rtl" : "ltr";
 
-  // We return the children directly to avoid structure mismatch during hydration.
-  // The dir attribute is managed on the html tag via setLanguage/useEffect.
+  // Important: We return children directly to avoid intermediate div hydration errors
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t, dir }}>
       {children}

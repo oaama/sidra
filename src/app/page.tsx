@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -12,7 +11,6 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Manifesto />
-      {/* Additional sections like Pillars and Visuals would go here */}
       <Footer />
     </main>
   );
