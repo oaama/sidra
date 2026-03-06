@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import { GlobalRole } from "@/lib/types";
 import { AIContentTool } from "@/components/dashboard/AIContentTool";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,40 +15,25 @@ import {
   Users,
   LogOut
 } from "lucide-react";
-import { useAuth, useDoc, useFirestore, useUser } from "@/firebase";
-import { doc, updateDoc } from "firebase/firestore";
-import { signOut } from "firebase/auth";
-import { useRouter } from "next/navigation";
+import { useMockAuth } from "@/components/providers/AuthProvider";
 import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
-  const router = useRouter();
-  const { auth } = useAuth();
-  const { user } = useUser();
-  const { firestore } = useFirestore();
-  
-  // Fetch user profile from Firestore
-  const userProfileRef = useMemo(() => {
-    if (!firestore || !user) return null;
-    return doc(firestore, "users", user.uid);
-  }, [firestore, user]);
-
-  const { data: profile, loading: profileLoading } = useDoc(userProfileRef);
+  const { user, logout, updateUserRole, loading } = useMockAuth();
 
   const handleRoleChange = (newRole: GlobalRole) => {
-    if (userProfileRef) {
-      updateDoc(userProfileRef, { role: newRole });
-    }
+    updateUserRole(newRole);
   };
 
-  const handleLogout = async () => {
-    if (auth) {
-      await signOut(auth);
-      router.push("/");
-    }
-  };
+  if (loading) {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
 
-  const currentRole = profile?.role || GlobalRole.FREELANCER;
+  if (!user) {
+    return <div className="min-h-screen flex items-center justify-center">Redirecting to login...</div>;
+  }
+
+  const currentRole = user.role || GlobalRole.FREELANCER;
 
   return (
     <SidebarProvider>
@@ -92,7 +77,7 @@ export default function DashboardPage() {
             </SidebarMenu>
           </SidebarContent>
           <div className="mt-auto p-4 border-t">
-            <Button variant="ghost" className="w-full justify-start text-destructive" onClick={handleLogout}>
+            <Button variant="ghost" className="w-full justify-start text-destructive" onClick={logout}>
               <LogOut className="h-5 w-5 mr-2" />
               Logout
             </Button>
@@ -104,7 +89,7 @@ export default function DashboardPage() {
             <h2 className="text-xl font-headline font-semibold">Dashboard</h2>
             <div className="flex items-center gap-4">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold">{profile?.name || user?.email}</p>
+                <p className="text-sm font-bold">{user.name || user.email}</p>
                 <p className="text-xs text-muted-foreground">{currentRole}</p>
               </div>
               <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
@@ -143,7 +128,7 @@ export default function DashboardPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="space-y-8">
-                {!profileLoading && <AIContentTool userRole={currentRole} />}
+                <AIContentTool userRole={currentRole} />
                 <Card>
                   <CardHeader>
                     <CardTitle>Role Management</CardTitle>

@@ -8,40 +8,32 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/firebase";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { useMockAuth } from "@/components/providers/AuthProvider";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { auth } = useAuth();
+  const { login } = useMockAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!auth) return;
-
     setLoading(true);
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
+    
+    // محاكاة تسجيل الدخول
+    setTimeout(() => {
+      login(email);
       toast({
         title: "Welcome back!",
-        description: "Successfully logged in.",
+        description: "Successfully logged in (Mock Mode).",
       });
       router.push("/dashboard");
-    } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Login Failed",
-        description: error.message,
-      });
-    } finally {
       setLoading(false);
-    }
+    }, 1000);
   };
 
   return (

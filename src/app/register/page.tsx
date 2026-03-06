@@ -10,16 +10,13 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
 import { GlobalRole } from "@/lib/types";
-import { useAuth, useFirestore } from "@/firebase";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { useMockAuth } from "@/components/providers/AuthProvider";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { auth } = useAuth();
-  const { firestore } = useFirestore();
+  const { register } = useMockAuth();
   const { toast } = useToast();
   
   const [loading, setLoading] = useState(false);
@@ -30,37 +27,20 @@ export default function RegisterPage() {
     role: GlobalRole.FREELANCER,
   });
 
-  const handleRegister = async (e: React.FormEvent) => {
+  const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!auth || !firestore) return;
-
     setLoading(true);
-    try {
-      const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
-      const user = userCredential.user;
 
-      // Create user profile in Firestore
-      await setDoc(doc(firestore, "users", user.uid), {
-        uid: user.uid,
-        name: formData.name,
-        email: formData.email,
-        role: formData.role,
-      });
-
+    // محاكاة عملية التسجيل
+    setTimeout(() => {
+      register(formData.name, formData.email, formData.role);
       toast({
         title: "Success",
-        description: "Account created successfully!",
+        description: "Account created successfully (Mock Mode)!",
       });
       router.push("/dashboard");
-    } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Registration Failed",
-        description: error.message,
-      });
-    } finally {
       setLoading(false);
-    }
+    }, 1000);
   };
 
   return (
