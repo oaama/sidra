@@ -1,22 +1,33 @@
 
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Briefcase, MapPin, DollarSign, Calendar } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MapPin, DollarSign, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function FreelancePage() {
   const { t } = useLanguage();
+  const [jobs, setJobs] = useState<any[]>([]);
 
-  const mockJobs = [
-    { id: 1, title: "Frontend Developer (React)", budget: "$3,000 - $5,000", type: "Remote", posted: "2 days ago" },
-    { id: 2, title: "Arabic Calligraphy Specialist", budget: "$500 - $1,500", type: "On-site (Dubai)", posted: "5 hours ago" },
-    { id: 3, title: "Sustainable Farming Consultant", budget: "$100/hr", type: "Remote", posted: "1 day ago" }
-  ];
+  useEffect(() => {
+    const savedJobs = localStorage.getItem("sidra-jobs");
+    if (savedJobs) {
+      setJobs(JSON.parse(savedJobs));
+    } else {
+      const defaultJobs = [
+        { id: 1, title: "Frontend Developer (React)", budget: "$3,000 - $5,000", type: "Remote", posted: "2 days ago" },
+        { id: 2, title: "Arabic Calligraphy Specialist", budget: "$500 - $1,500", type: "On-site (Dubai)", posted: "5 hours ago" },
+        { id: 3, title: "Sustainable Farming Consultant", budget: "$100/hr", type: "Remote", posted: "1 day ago" }
+      ];
+      setJobs(defaultJobs);
+      localStorage.setItem("sidra-jobs", JSON.stringify(defaultJobs));
+    }
+  }, []);
 
   return (
     <main className="min-h-screen flex flex-col">
@@ -28,38 +39,44 @@ export default function FreelancePage() {
               <h1 className="text-4xl font-headline font-bold text-primary mb-2">{t("freelance.title")}</h1>
               <p className="text-lg text-muted-foreground">{t("freelance.subtitle")}</p>
             </div>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-lg px-8 py-6 rounded-xl">
-              {t("freelance.post_job")}
-            </Button>
+            <Link href="/freelance/post">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-lg px-8 py-6 rounded-xl">
+                {t("freelance.post_job")}
+              </Button>
+            </Link>
           </div>
 
           <div className="space-y-6">
-            {mockJobs.map((job) => (
-              <Card key={job.id} className="hover:border-primary/40 transition-colors shadow-sm bg-background">
-                <CardHeader className="flex flex-row items-start justify-between p-6">
-                  <div>
-                    <CardTitle className="text-2xl mb-2">{job.title}</CardTitle>
-                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                      <span className="flex items-center gap-1">
-                        <DollarSign className="h-4 w-4 text-primary" />
-                        {job.budget}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <MapPin className="h-4 w-4 text-primary" />
-                        {job.type}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-4 w-4 text-primary" />
-                        {job.posted}
-                      </span>
+            {jobs.length === 0 ? (
+              <div className="text-center py-20 text-muted-foreground">No jobs posted yet.</div>
+            ) : (
+              jobs.map((job) => (
+                <Card key={job.id} className="hover:border-primary/40 transition-colors shadow-sm bg-background">
+                  <CardHeader className="flex flex-row items-start justify-between p-6">
+                    <div>
+                      <CardTitle className="text-2xl mb-2">{job.title}</CardTitle>
+                      <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                        <span className="flex items-center gap-1">
+                          <DollarSign className="h-4 w-4 text-primary" />
+                          {job.budget}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <MapPin className="h-4 w-4 text-primary" />
+                          {job.type}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Calendar className="h-4 w-4 text-primary" />
+                          {job.posted}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
-                    Apply Now
-                  </Button>
-                </CardHeader>
-              </Card>
-            ))}
+                    <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+                      {t("freelance.apply")}
+                    </Button>
+                  </CardHeader>
+                </Card>
+              ))
+            )}
           </div>
         </div>
       </div>

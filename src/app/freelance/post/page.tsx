@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { Briefcase, DollarSign, MapPin, FileText, Loader2 } from "lucide-react";
@@ -20,17 +19,30 @@ export default function PostJobPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ title: "", budget: "", location: "", description: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    
+    // Simulate API call and save to local storage
     setTimeout(() => {
+      const existingJobs = JSON.parse(localStorage.getItem("sidra-jobs") || "[]");
+      const newJob = {
+        ...formData,
+        id: Date.now(),
+        posted: "Just now",
+        type: formData.location || "Remote"
+      };
+      localStorage.setItem("sidra-jobs", JSON.stringify([newJob, ...existingJobs]));
+      
       toast({
         title: "Success",
-        description: "Your job has been posted (Mock).",
+        description: "Your job has been posted successfully.",
       });
       router.push("/freelance");
-    }, 1500);
+      setLoading(false);
+    }, 1200);
   };
 
   return (
@@ -51,7 +63,12 @@ export default function PostJobPage() {
                       <Briefcase size={16} className="text-primary" />
                       {t("freelance.job_title")}
                     </Label>
-                    <Input placeholder="e.g. Senior React Developer" required />
+                    <Input 
+                      placeholder="e.g. Senior React Developer" 
+                      required 
+                      value={formData.title}
+                      onChange={(e) => setFormData({...formData, title: e.target.value})}
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -60,14 +77,24 @@ export default function PostJobPage() {
                         <DollarSign size={16} className="text-primary" />
                         {t("freelance.budget")}
                       </Label>
-                      <Input placeholder="$1,000 - $5,000" required />
+                      <Input 
+                        placeholder="$1,000 - $5,000" 
+                        required 
+                        value={formData.budget}
+                        onChange={(e) => setFormData({...formData, budget: e.target.value})}
+                      />
                     </div>
                     <div className="space-y-2">
                       <Label className="flex items-center gap-2">
                         <MapPin size={16} className="text-primary" />
                         {t("freelance.location")}
                       </Label>
-                      <Input placeholder="Remote / City" required />
+                      <Input 
+                        placeholder="Remote / City" 
+                        required 
+                        value={formData.location}
+                        onChange={(e) => setFormData({...formData, location: e.target.value})}
+                      />
                     </div>
                   </div>
 
@@ -80,6 +107,8 @@ export default function PostJobPage() {
                       placeholder="Describe the project requirements..." 
                       className="min-h-[200px]"
                       required
+                      value={formData.description}
+                      onChange={(e) => setFormData({...formData, description: e.target.value})}
                     />
                   </div>
 

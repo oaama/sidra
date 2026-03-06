@@ -14,7 +14,9 @@ export const translations: any = {
       freelance: "Freelance",
       profile: "Profile",
       tasks: "Tasks",
-      settings: "Settings"
+      settings: "Settings",
+      logout: "Logout",
+      admin: "Admin Panel"
     },
     hero: {
       title: "Rooted in Tradition, Growing into the Future",
@@ -42,7 +44,8 @@ export const translations: any = {
       subtitle: "Discover unique products and services from our community.",
       search: "Search products...",
       categories: "Categories",
-      featured: "Featured Items"
+      featured: "Featured Items",
+      details: "View Details"
     },
     academy: {
       title: "Sidra Academy",
@@ -61,7 +64,8 @@ export const translations: any = {
       budget: "Budget",
       description: "Description",
       location: "Location",
-      submit_job: "Post Job Now"
+      submit_job: "Post Job Now",
+      apply: "Apply Now"
     },
     tasks: {
       title: "My Tasks",
@@ -72,7 +76,9 @@ export const translations: any = {
       priority: "Priority",
       low: "Low",
       medium: "Medium",
-      high: "High"
+      high: "High",
+      deadline: "Deadline",
+      no_tasks: "No tasks found."
     },
     settings: {
       title: "Settings",
@@ -80,7 +86,8 @@ export const translations: any = {
       notifications: "Notifications",
       security: "Security",
       theme: "Theme Preferences",
-      language: "Interface Language"
+      language: "Interface Language",
+      save: "Save Changes"
     },
     profile: {
       title: "My Profile",
@@ -113,6 +120,16 @@ export const translations: any = {
     },
     footer: {
       rights: "© 2024 SIDRA Connect. All rights reserved."
+    },
+    dashboard: {
+      welcome: "Welcome back",
+      summary: "Overview",
+      stats: {
+        tasks: "Completed Tasks",
+        wallet: "Wallet Balance",
+        projects: "Active Projects"
+      },
+      activity: "Recent Activity"
     }
   },
   ar: {
@@ -129,7 +146,9 @@ export const translations: any = {
       freelance: "العمل الحر",
       profile: "الملف الشخصي",
       tasks: "المهام",
-      settings: "الإعدادات"
+      settings: "الإعدادات",
+      logout: "تسجيل الخروج",
+      admin: "لوحة الإدارة"
     },
     hero: {
       title: "متجذرة في التقاليد، تنمو نحو المستقبل",
@@ -157,7 +176,8 @@ export const translations: any = {
       subtitle: "اكتشف منتجات وخدمات فريدة من مجتمعنا.",
       search: "بحث عن منتجات...",
       categories: "التصنيفات",
-      featured: "منتجات مميزة"
+      featured: "منتجات مميزة",
+      details: "تفاصيل المنتج"
     },
     academy: {
       title: "أكاديمية سدرة",
@@ -176,7 +196,8 @@ export const translations: any = {
       budget: "الميزانية",
       description: "الوصف",
       location: "الموقع",
-      submit_job: "انشر الوظيفة الآن"
+      submit_job: "انشر الوظيفة الآن",
+      apply: "قدم الآن"
     },
     tasks: {
       title: "مهامي",
@@ -187,7 +208,9 @@ export const translations: any = {
       priority: "الأولوية",
       low: "منخفضة",
       medium: "متوسطة",
-      high: "عالية"
+      high: "عالية",
+      deadline: "الموعد النهائي",
+      no_tasks: "لا توجد مهام حالياً."
     },
     settings: {
       title: "الإعدادات",
@@ -195,7 +218,8 @@ export const translations: any = {
       notifications: "الإشعارات",
       security: "الأمان",
       theme: "تفضيلات المظهر",
-      language: "لغة الواجهة"
+      language: "لغة الواجهة",
+      save: "حفظ التغييرات"
     },
     profile: {
       title: "ملفي الشخصي",
@@ -214,7 +238,7 @@ export const translations: any = {
       p1_desc: "بناء أنظمة تدوم وتحترم بيئتنا وتقاليدنا.",
       p2_title: "اللامركزية",
       p2_desc: "السلطة تنتمي للمجتمع، وليس لجهة مركزية.",
-      p3_title: "المعرفة",
+      p3_title: "Knowledge",
       p3_desc: "التعلم المستمر هو المفتاح للتقدم الجماعي."
     },
     contact: {
@@ -228,6 +252,16 @@ export const translations: any = {
     },
     footer: {
       rights: "© 2024 سدرة كونيكت. جميع الحقوق محفوظة."
+    },
+    dashboard: {
+      welcome: "مرحباً بك مجدداً",
+      summary: "نظرة عامة",
+      stats: {
+        tasks: "المهام المكتملة",
+        wallet: "رصيد المحفظة",
+        projects: "المشاريع النشطة"
+      },
+      activity: "النشاط الأخير"
     }
   },
   es: {
@@ -236,7 +270,7 @@ export const translations: any = {
       services: "Servicios",
       philosophy: "Filosofía",
       contact: "Contacto",
-      login: "Iniciar sesión",
+      login: "Acceso",
       register: "Empezar",
       dashboard: "Panel",
       marketplace: "Mercado",
@@ -244,14 +278,14 @@ export const translations: any = {
       freelance: "Freelance",
       profile: "Perfil",
       tasks: "Tareas",
-      settings: "Ajustes"
+      settings: "Ajustes",
+      logout: "Cerrar sesión"
     },
     hero: {
       title: "Arraigados en la Tradición, Creciendo hacia el Futuro",
       subtitle: "SIDRA es un ecosistema global diseñado para profesionales, creadores y visionarios.",
       cta: "Únete al Consejo"
-    },
-    // ... rest for ES
+    }
   },
   fr: {
     nav: {
@@ -267,9 +301,9 @@ export const translations: any = {
       freelance: "Freelance",
       profile: "Profil",
       tasks: "Tâches",
-      settings: "Paramètres"
-    },
-    // ... rest for FR
+      settings: "Paramètres",
+      logout: "Déconnexion"
+    }
   },
   de: {
     nav: {
@@ -285,9 +319,9 @@ export const translations: any = {
       freelance: "Freelance",
       profile: "Profil",
       tasks: "Aufgaben",
-      settings: "Einstellungen"
-    },
-    // ... rest for DE
+      settings: "Einstellungen",
+      logout: "Abmelden"
+    }
   },
   zh: {
     nav: {
@@ -303,8 +337,8 @@ export const translations: any = {
       freelance: "自由职业",
       profile: "个人资料",
       tasks: "任务",
-      settings: "设置"
-    },
-    // ... rest for ZH
+      settings: "设置",
+      logout: "登出"
+    }
   }
 };
