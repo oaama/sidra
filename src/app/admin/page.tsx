@@ -25,7 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Badge } from "@/badge";
+import { Badge } from "@/components/ui/badge";
 
 export default function AdminPage() {
   const { user, loading } = useMockAuth();
@@ -204,7 +204,7 @@ export default function AdminPage() {
                   </div>
                 </CardContent>
                 <div className="absolute top-0 right-0 h-32 w-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-              </div>
+              </Card>
             </div>
           </main>
         </SidebarInset>
