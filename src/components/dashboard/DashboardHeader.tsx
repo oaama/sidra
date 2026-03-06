@@ -17,10 +17,12 @@ export const DashboardHeader = ({ title, user }: { title: string, user: User | n
       </div>
       
       <div className="flex items-center gap-3 md:gap-6">
-        <Button variant="ghost" size="icon" className="text-muted-foreground relative">
-          <Bell className="h-5 w-5" />
-          <span className="absolute top-2.5 right-2.5 h-2 w-2 bg-destructive rounded-full border-2 border-background" />
-        </Button>
+        <Link href="/notifications">
+          <Button variant="ghost" size="icon" className="text-muted-foreground relative">
+            <Bell className="h-5 w-5" />
+            <span className="absolute top-2.5 right-2.5 h-2 w-2 bg-destructive rounded-full border-2 border-background" />
+          </Button>
+        </Link>
         
         <Link href="/profile" className="flex items-center gap-3 border-l rtl:border-r rtl:border-l-0 pl-3 md:pl-6 rtl:pr-3 rtl:md:pr-6">
           <div className="text-right hidden md:block">

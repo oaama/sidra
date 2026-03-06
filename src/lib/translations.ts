@@ -16,7 +16,8 @@ export const translations: any = {
       tasks: "Tasks",
       settings: "Settings",
       logout: "Logout",
-      admin: "Admin Panel"
+      admin: "Admin Panel",
+      notifications: "Notifications"
     },
     hero: {
       title: "Rooted in Tradition, Growing into the Future",
@@ -130,6 +131,17 @@ export const translations: any = {
         projects: "Active Projects"
       },
       activity: "Recent Activity"
+    },
+    notifications: {
+      title: "Notifications",
+      mark_all_read: "Mark all as read",
+      empty: "You have no new notifications.",
+      types: {
+        task: "Task Update",
+        message: "New Message",
+        system: "System Alert",
+        payment: "Payment Received"
+      }
     }
   },
   ar: {
@@ -148,7 +160,8 @@ export const translations: any = {
       tasks: "المهام",
       settings: "الإعدادات",
       logout: "تسجيل الخروج",
-      admin: "لوحة الإدارة"
+      admin: "لوحة الإدارة",
+      notifications: "الإشعارات"
     },
     hero: {
       title: "متجذرة في التقاليد، تنمو نحو المستقبل",
@@ -238,7 +251,7 @@ export const translations: any = {
       p1_desc: "بناء أنظمة تدوم وتحترم بيئتنا وتقاليدنا.",
       p2_title: "اللامركزية",
       p2_desc: "السلطة تنتمي للمجتمع، وليس لجهة مركزية.",
-      p3_title: "Knowledge",
+      p3_title: "المعرفة",
       p3_desc: "التعلم المستمر هو المفتاح للتقدم الجماعي."
     },
     contact: {
@@ -262,6 +275,17 @@ export const translations: any = {
         projects: "المشاريع النشطة"
       },
       activity: "النشاط الأخير"
+    },
+    notifications: {
+      title: "الإشعارات",
+      mark_all_read: "تحديد الكل كمقروء",
+      empty: "ليس لديك إشعارات جديدة حالياً.",
+      types: {
+        task: "تحديث مهمة",
+        message: "رسالة جديدة",
+        system: "تنبيه النظام",
+        payment: "تم استلام دفعة"
+      }
     }
   },
   es: {
@@ -279,12 +303,13 @@ export const translations: any = {
       profile: "Perfil",
       tasks: "Tareas",
       settings: "Ajustes",
-      logout: "Cerrar sesión"
+      logout: "Cerrar sesión",
+      notifications: "Notificaciones"
     },
-    hero: {
-      title: "Arraigados en la Tradición, Creciendo hacia el Futuro",
-      subtitle: "SIDRA es un ecosistema global diseñado para profesionales, creadores y visionarios.",
-      cta: "Únete al Consejo"
+    notifications: {
+      title: "Notificaciones",
+      mark_all_read: "Marcar todo como leído",
+      empty: "No tienes notificaciones nuevas."
     }
   },
   fr: {
@@ -302,7 +327,13 @@ export const translations: any = {
       profile: "Profil",
       tasks: "Tâches",
       settings: "Paramètres",
-      logout: "Déconnexion"
+      logout: "Déconnexion",
+      notifications: "Notifications"
+    },
+    notifications: {
+      title: "Notifications",
+      mark_all_read: "Tout marquer comme lu",
+      empty: "Vous n'avez pas de nouvelles notifications."
     }
   },
   de: {
@@ -320,7 +351,13 @@ export const translations: any = {
       profile: "Profil",
       tasks: "Aufgaben",
       settings: "Einstellungen",
-      logout: "Abmelden"
+      logout: "Abmelden",
+      notifications: "Benachrichtigungen"
+    },
+    notifications: {
+      title: "Benachrichtigungen",
+      mark_all_read: "Alle als gelesen markieren",
+      empty: "Sie haben keine neuen Benachrichtigungen."
     }
   },
   zh: {
@@ -338,7 +375,13 @@ export const translations: any = {
       profile: "个人资料",
       tasks: "任务",
       settings: "设置",
-      logout: "登出"
+      logout: "登出",
+      notifications: "通知"
+    },
+    notifications: {
+      title: "通知",
+      mark_all_read: "标记为已读",
+      empty: "您没有新通知。"
     }
   }
 };
