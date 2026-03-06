@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Lush green forest landscape",
+      "imageUrl": "https://picsum.photos/seed/sidra-forest/1920/1080",
+      "imageHint": "green forest"
+    },
+    {
+      "id": "manifesto",
+      "description": "Abstract growth and nature",
+      "imageUrl": "https://picsum.photos/seed/sidra-growth/800/600",
+      "imageHint": "nature growth"
+    },
+    {
+      "id": "pillars",
+      "description": "Collaborative professional setting",
+      "imageUrl": "https://picsum.photos/seed/sidra-collab/800/600",
+      "imageHint": "collaboration business"
+    }
+  ]
 }
