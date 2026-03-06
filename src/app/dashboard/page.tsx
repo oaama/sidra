@@ -1,8 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
-import { Navbar } from "@/components/layout/Navbar";
+import React, { useMemo } from "react";
 import { GlobalRole } from "@/lib/types";
 import { AIContentTool } from "@/components/dashboard/AIContentTool";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,18 +10,49 @@ import {
   LayoutDashboard, 
   CheckSquare, 
   Wallet, 
-  Settings, 
   User as UserIcon,
   ShoppingBag,
-  Users
+  Users,
+  LogOut
 } from "lucide-react";
+import { useAuth, useDoc, useFirestore, useUser } from "@/firebase";
+import { doc, updateDoc } from "firebase/firestore";
+import { signOut } from "firebase/auth";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
-  const [currentRole, setCurrentRole] = useState<GlobalRole>(GlobalRole.FREELANCER);
+  const router = useRouter();
+  const { auth } = useAuth();
+  const { user } = useUser();
+  const { firestore } = useFirestore();
+  
+  // Fetch user profile from Firestore
+  const userProfileRef = useMemo(() => {
+    if (!firestore || !user) return null;
+    return doc(firestore, "users", user.uid);
+  }, [firestore, user]);
+
+  const { data: profile, loading: profileLoading } = useDoc(userProfileRef);
+
+  const handleRoleChange = (newRole: GlobalRole) => {
+    if (userProfileRef) {
+      updateDoc(userProfileRef, { role: newRole });
+    }
+  };
+
+  const handleLogout = async () => {
+    if (auth) {
+      await signOut(auth);
+      router.push("/");
+    }
+  };
+
+  const currentRole = profile?.role || GlobalRole.FREELANCER;
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-muted/10">
+      <div className="flex min-h-screen w-full bg-muted/10 text-foreground">
         <Sidebar className="border-r">
           <SidebarHeader className="p-6">
             <span className="font-headline text-2xl font-bold text-primary">SIDRA HUB</span>
@@ -61,6 +91,12 @@ export default function DashboardPage() {
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
+          <div className="mt-auto p-4 border-t">
+            <Button variant="ghost" className="w-full justify-start text-destructive" onClick={handleLogout}>
+              <LogOut className="h-5 w-5 mr-2" />
+              Logout
+            </Button>
+          </div>
         </Sidebar>
 
         <div className="flex-1 flex flex-col">
@@ -68,7 +104,7 @@ export default function DashboardPage() {
             <h2 className="text-xl font-headline font-semibold">Dashboard</h2>
             <div className="flex items-center gap-4">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold">John Doe</p>
+                <p className="text-sm font-bold">{profile?.name || user?.email}</p>
                 <p className="text-xs text-muted-foreground">{currentRole}</p>
               </div>
               <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
@@ -107,7 +143,7 @@ export default function DashboardPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="space-y-8">
-                <AIContentTool userRole={currentRole} />
+                {!profileLoading && <AIContentTool userRole={currentRole} />}
                 <Card>
                   <CardHeader>
                     <CardTitle>Role Management</CardTitle>
@@ -117,7 +153,7 @@ export default function DashboardPage() {
                       {Object.values(GlobalRole).map(role => (
                         <button
                           key={role}
-                          onClick={() => setCurrentRole(role)}
+                          onClick={() => handleRoleChange(role)}
                           className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                             currentRole === role ? 'bg-primary text-white' : 'bg-muted hover:bg-muted/80'
                           }`}
