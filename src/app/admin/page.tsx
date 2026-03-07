@@ -103,7 +103,7 @@ export default function AdminPage() {
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-4">
                       <div className={`h-10 w-10 md:h-12 md:w-12 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} shrink-0 shadow-inner`}>
-                        <s.icon size={20} className="md:size-6" />
+                        <s.icon size={20} className="md:w-6 md:h-6" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate">{s.label}</p>
@@ -189,7 +189,7 @@ export default function AdminPage() {
                     <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-muted/10 border border-border/50 gap-3 group hover:bg-muted/20 transition-all">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                          <Activity size={16} className="md:size-[18px]" />
+                          <Activity size={18} />
                         </div>
                         <div className="text-sm min-w-0">
                           <p className="font-bold truncate">Neural Node: "Market Synthesis"</p>
@@ -206,7 +206,7 @@ export default function AdminPage() {
                 <CardContent className="pt-6 md:pt-8 space-y-4 relative z-10 px-6 md:px-8 pb-8 md:pb-10">
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-white/20 rounded-lg">
-                      <Activity size={18} md:size={20} className="text-white" />
+                      <Activity size={20} className="text-white" />
                     </div>
                     <h3 className="text-lg md:text-2xl font-headline font-bold">System Maintenance</h3>
                   </div>
