@@ -65,12 +65,6 @@
   100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
-@keyframes seed-growth {
-  0% { transform: scale(0) translateY(40px); opacity: 0; filter: blur(8px); }
-  40% { transform: scale(0.4) translateY(20px); opacity: 0.6; filter: blur(4px); }
-  100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
-}
-
 @keyframes slow-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
@@ -83,10 +77,6 @@
 
 .animate-reveal {
   animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-growth {
-  animation: seed-growth 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .animate-float {

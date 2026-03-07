@@ -60,7 +60,7 @@ export const Hero = () => {
       
       <div className="container relative z-10 mx-auto text-center space-y-10 md:space-y-16">
         <div className="space-y-6 md:space-y-10">
-          <h1 className="animate-reveal font-alexandria text-4xl sm:text-6xl md:text-8xl lg:text-[10rem] font-bold tracking-tight text-foreground leading-[1.1] md:leading-[1.05] drop-shadow-sm max-w-6xl mx-auto">
+          <h1 className="animate-reveal font-alexandria text-4xl sm:text-6xl md:text-7xl lg:text-[10rem] font-bold tracking-tight text-foreground leading-[1.1] md:leading-[1.05] drop-shadow-sm max-w-6xl mx-auto">
             {title}
           </h1>
           
