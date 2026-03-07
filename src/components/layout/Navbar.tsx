@@ -17,7 +17,8 @@ import {
   X,
   LayoutDashboard,
   ArrowRight,
-  Cpu
+  Cpu,
+  UserPlus
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -142,11 +143,19 @@ export const Navbar = () => {
           
           <div className="hidden sm:flex items-center gap-2">
             {!user ? (
-              <Link href="/login">
-                <Button size="sm" className="rounded-xl px-4 font-bold uppercase tracking-widest text-[10px]">
-                  {t("nav.login")}
-                </Button>
-              </Link>
+              <>
+                <Link href="/login">
+                  <Button variant="ghost" size="sm" className="rounded-xl px-4 font-bold uppercase tracking-widest text-[10px] hover:text-primary hover:bg-primary/5 transition-colors">
+                    {t("nav.login")}
+                  </Button>
+                </Link>
+                <Link href="/register">
+                  <Button size="sm" className="rounded-xl px-5 font-bold uppercase tracking-widest text-[10px] bg-primary shadow-lg hover:scale-105 transition-all flex items-center gap-2">
+                    <UserPlus size={14} />
+                    {t("nav.register")}
+                  </Button>
+                </Link>
+              </>
             ) : (
               <Link href="/dashboard">
                 <Button size="sm" variant="outline" className="rounded-xl px-4 font-bold uppercase tracking-widest text-[10px] border-primary/20 gap-2">
@@ -199,13 +208,20 @@ export const Navbar = () => {
                   ))}
                 </div>
 
-                <div className="mt-auto p-6 border-t bg-primary/5">
+                <div className="mt-auto p-6 border-t bg-primary/5 space-y-3">
                   {!user ? (
-                    <Link href="/login" onClick={() => setIsOpen(false)}>
-                      <Button className="w-full h-12 rounded-2xl font-bold uppercase tracking-widest text-[10px]">
-                        {t("nav.login")}
-                      </Button>
-                    </Link>
+                    <>
+                      <Link href="/login" onClick={() => setIsOpen(false)} className="block">
+                        <Button variant="outline" className="w-full h-12 rounded-2xl font-bold uppercase tracking-widest text-[10px] border-primary/20">
+                          {t("nav.login")}
+                        </Button>
+                      </Link>
+                      <Link href="/register" onClick={() => setIsOpen(false)} className="block">
+                        <Button className="w-full h-12 rounded-2xl font-bold uppercase tracking-widest text-[10px] bg-primary shadow-xl">
+                          {t("nav.register")}
+                        </Button>
+                      </Link>
+                    </>
                   ) : (
                     <Link href="/dashboard" onClick={() => setIsOpen(false)}>
                       <Button variant="outline" className="w-full h-12 rounded-2xl font-bold uppercase tracking-widest text-[10px] border-primary/20">
