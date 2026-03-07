@@ -23,14 +23,12 @@ export const Footer = () => {
 
   return (
     <footer className="bg-background border-t pt-20 pb-12 relative overflow-hidden">
-      {/* Decorative Blur Effects */}
       <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-primary/5 blur-[120px] rounded-full -z-10 -translate-x-1/2 translate-y-1/2" />
       <div className="absolute top-0 right-0 w-[30vw] h-[30vw] bg-secondary/5 blur-[120px] rounded-full -z-10 translate-x-1/4 -translate-y-1/2" />
       
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
           
-          {/* Brand & Mission Section */}
           <div className="md:col-span-5 space-y-8">
             <Link href="/" className="flex items-center gap-3 w-fit group">
               <div className="p-2.5 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm">
@@ -57,13 +55,13 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Core Hub Links */}
           <div className="md:col-span-3 space-y-8">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary/60 border-b border-primary/10 pb-2 w-fit">
               {t("nav.services")}
             </h4>
             <ul className="space-y-4">
               {[
+                { href: "/about", label: t("nav.about") },
                 { href: "/marketplace", label: t("nav.marketplace") },
                 { href: "/academy", label: t("nav.academy") },
                 { href: "/freelance", label: t("nav.freelance") },
@@ -82,7 +80,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Legal Protocols */}
           <div className="md:col-span-4 space-y-8">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary/60 border-b border-primary/10 pb-2 w-fit">
               Protocols
@@ -105,7 +102,6 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Attribution Row */}
         <div className="pt-10 border-t border-primary/5 flex justify-between items-center">
           <p className="text-[11px] text-muted-foreground/60 font-bold uppercase tracking-widest">
             © {new Date().getFullYear()} {t("footer.rights")}

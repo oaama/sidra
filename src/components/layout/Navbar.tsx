@@ -32,6 +32,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const Navbar = () => {
   const { t, language, setLanguage, dir } = useLanguage();
@@ -46,6 +47,7 @@ export const Navbar = () => {
   }, []);
 
   const navLinks = [
+    { href: "/about", label: t("nav.about") },
     { href: "/services", label: t("nav.services") },
     { href: "/marketplace", label: t("nav.marketplace") },
     { href: "/academy", label: t("nav.academy") },
@@ -55,7 +57,6 @@ export const Navbar = () => {
 
   const isActive = (path: string) => pathname === path;
 
-  // Render a simplified or placeholder version until mounted to avoid hydration mismatch
   if (!mounted) {
     return (
       <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl h-20">
@@ -66,7 +67,7 @@ export const Navbar = () => {
              </div>
              <span className="font-headline text-2xl font-bold tracking-tighter text-primary">SIDRA</span>
           </div>
-          <div className="h-8 w-32 bg-muted animate-pulse rounded-md" />
+          <Skeleton className="h-8 w-32 bg-muted rounded-md" />
         </div>
       </nav>
     );
@@ -76,7 +77,6 @@ export const Navbar = () => {
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl transition-all duration-300">
       <div className="container mx-auto flex h-20 items-center justify-between px-6">
         
-        {/* Logo & Mobile Menu */}
         <div className="flex items-center gap-4">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
@@ -145,7 +145,6 @@ export const Navbar = () => {
           </Link>
         </div>
 
-        {/* Desktop Navigation */}
         <div className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (
             <Link 
@@ -165,9 +164,7 @@ export const Navbar = () => {
           ))}
         </div>
 
-        {/* Controls */}
         <div className="flex items-center gap-2 md:gap-4">
-          {/* Language Selector */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/5">
@@ -191,7 +188,6 @@ export const Navbar = () => {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Theme Toggle */}
           <Button variant="ghost" size="icon" onClick={toggleTheme} className="rounded-full hover:bg-primary/5">
             {theme === "light" ? <Moon className="h-5 w-5 text-primary" /> : <Sun className="h-5 w-5 text-primary" />}
           </Button>
@@ -209,7 +205,6 @@ export const Navbar = () => {
               <Link href="/profile">
                 <div className="h-10 w-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-500 shadow-sm cursor-pointer overflow-hidden relative group">
                   <UserIcon className="h-5 w-5 transition-transform group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-primary/20 animate-pulse opacity-0 group-hover:opacity-100" />
                 </div>
               </Link>
             </div>

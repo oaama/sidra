@@ -2,6 +2,7 @@ export const translations: any = {
   en: {
     nav: {
       home: "Home",
+      about: "Narrative",
       services: "Architectures",
       philosophy: "Philosophy",
       contact: "Sync",
@@ -26,6 +27,16 @@ export const translations: any = {
     manifesto: {
       title: "The SIDRA Manifesto",
       content: "We believe marketing is a living intelligence. Like the Sidra tree, our architectures provide a protective canopy for brands to flourish amidst digital noise."
+    },
+    about: {
+      title: "The SIDRA Narrative",
+      subtitle: "Synthesizing biological wisdom with neural precision to architect the future of marketing.",
+      story_title: "Our Genesis",
+      story_content: "SIDRA was born from a vision to transcend traditional marketing boundaries. Inspired by the resilience of the Sidra tree, we've built an agency that thrives on complexity and delivers clarity through advanced AI architectures.",
+      mission_title: "Our Mission",
+      mission_content: "To empower brands through high-velocity AI architectures that bridge the gap between human intuition and machine velocity, ensuring sustainable growth in an evolving digital landscape.",
+      vision_title: "Our Vision",
+      vision_content: "To become the global standard for neural-driven marketing, where every strategy is a perfect synthesis of data integrity and creative brilliance."
     },
     services: {
       title: "Neural Architectures",
@@ -131,6 +142,7 @@ export const translations: any = {
   ar: {
     nav: {
       home: "الرئيسية",
+      about: "القصة",
       services: "المعماريات",
       philosophy: "الفلسفة",
       contact: "اتصال",
@@ -155,6 +167,16 @@ export const translations: any = {
     manifesto: {
       title: "بيان سدرة",
       content: "نؤمن أن التسويق هو ذكاء حي متجدد. تماماً كشجرة السدرة، توفر معمارياتنا مظلة واقية للعلامات التجارية لتزدهر وسط الضجيج الرقمي."
+    },
+    about: {
+      title: "قصة سدرة",
+      subtitle: "توليف الحكمة البيولوجية بالدقة العصبية لرسم مستقبل التسويق.",
+      story_title: "نشأتنا",
+      story_content: "ولدت سدرة من رؤية لتجاوز حدود التسويق التقليدي. مستلهمين من صمود شجرة السدرة، بنينا وكالة تزدهر في التعقيد وتقدم الوضوح من خلال معماريات ذكاء اصطناعي متطورة.",
+      mission_title: "مهمتنا",
+      mission_content: "تمكين العلامات التجارية من خلال معماريات ذكاء اصطناعي عالية السرعة تجسر الفجوة بين الحدس البشري وسرعة الآلة، مما يضمن نمواً مستداماً في المشهد الرقمي المتطور.",
+      vision_title: "رؤيتنا",
+      vision_content: "أن نصبح المعيار العالمي للتسويق المدفوع عصبياً، حيث تكون كل استراتيجية توليفاً مثالياً لنزاهة البيانات والبراعة الإبداعية."
     },
     services: {
       title: "المعماريات العصبية",
