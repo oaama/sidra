@@ -24,7 +24,7 @@ export const translations: any = {
       cta: "Initialize Partnership"
     },
     manifesto: {
-      title: "The Silicon Sidra Manifesto",
+      title: "The SIDRA Manifesto",
       content: "We believe marketing is not a factory, but a living ecosystem. Like the Sidra tree, our algorithms provide a protective canopy for brands to flourish amidst the entropy of digital noise."
     },
     services: {
@@ -115,7 +115,7 @@ export const translations: any = {
       courses: "Available Modules"
     },
     footer: {
-      rights: "© 2024 SIDRA Silicon Ethos. All rights reserved.",
+      rights: "© 2024 SIDRA. All rights reserved.",
       privacy: "Privacy Protocol",
       terms: "Terms of Synthesis",
       cookies: "Cookie Buffers",
@@ -147,7 +147,7 @@ export const translations: any = {
       cta: "بدء الشراكة"
     },
     manifesto: {
-      title: "بيان السدرة السيليكونية",
+      title: "بيان سدرة",
       content: "نؤمن أن التسويق ليس مجرد أرقام، بل منظومة حيوية حية. تماماً كشجرة السدرة، توفر خوارزمياتنا مظلة واقية للعلامات التجارية لتزدهر وسط فوضى الضجيج الرقمي."
     },
     services: {
@@ -238,7 +238,7 @@ export const translations: any = {
       courses: "الوحدات المتاحة"
     },
     footer: {
-      rights: "© 2024 منظومة سدرة السيليكونية. جميع الحقوق محفوظة.",
+      rights: "© 2024 سدرة. جميع الحقوق محفوظة.",
       privacy: "بروتوكول الخصوصية",
       terms: "شروط التوليف",
       cookies: "حواجز الكوكيز",

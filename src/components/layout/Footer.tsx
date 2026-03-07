@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -40,7 +39,7 @@ export const Footer = () => {
               <span className="font-headline text-3xl font-bold tracking-tighter text-primary">SIDRA</span>
             </Link>
             <p className="text-muted-foreground text-sm max-w-sm leading-relaxed font-medium">
-              {t("footer.tagline")} {t("manifesto.content").split('.')[0]}. نحن نبني الجسور بين الذكاء البشري وسرعة الآلة.
+              {t("footer.tagline")} نحن نبني الجسور بين الذكاء البشري وسرعة الآلة.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social, i) => (
@@ -96,11 +95,14 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Legal Bottom - Simplified to SIDRA only */}
-        <div className="pt-10 border-t border-primary/5 flex justify-center items-center">
-          <span className="font-headline text-2xl font-bold tracking-[0.5em] text-primary/20 uppercase">
-            SIDRA
-          </span>
+        {/* Legal Bottom - Restored to Row Layout but only SIDRA */}
+        <div className="pt-10 border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-xs text-muted-foreground font-medium">
+            {t("footer.rights")}
+          </p>
+          <div className="flex items-center gap-6 text-[10px] font-bold text-primary/40 uppercase tracking-[0.5em]">
+            <span>SIDRA</span>
+          </div>
         </div>
       </div>
     </footer>
