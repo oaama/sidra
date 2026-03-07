@@ -1,10 +1,9 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -40,10 +39,10 @@ export const Hero = () => {
 
     setDisplayText("");
     let i = 0;
-    const speed = 40;
+    const speed = 35;
     
     const typingInterval = setInterval(() => {
-      if (i < subtitle.length) {
+      if (subtitle && i < subtitle.length) {
         setDisplayText(subtitle.substring(0, i + 1));
         i++;
       } else {
@@ -55,48 +54,63 @@ export const Hero = () => {
   }, [subtitle, language, isInView]);
 
   return (
-    <section ref={containerRef} className="relative min-h-[90vh] md:min-h-[95vh] flex items-center justify-center overflow-hidden bg-background py-20 px-4">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.12),transparent_70%)] animate-pulse-soft" />
-      <div className="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/seed/sidra-texture/1920/1080')] opacity-[0.04] pointer-events-none grayscale" />
+    <section ref={containerRef} className="relative min-h-[95vh] flex items-center justify-center overflow-hidden bg-background py-20 px-4 md:px-8">
+      {/* Background decoration - Neural Mesh Feel */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.08),transparent_80%)] animate-pulse-soft" />
+      <div className="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/seed/sidra-texture/1920/1080')] opacity-[0.03] pointer-events-none grayscale contrast-125" />
       
-      <div className="container relative z-10 mx-auto text-center space-y-8 md:space-y-12 overflow-visible">
-        <div className="space-y-4 md:space-y-8">
+      {/* Ambient Orbs */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -z-10 animate-float" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/3 rounded-full blur-[120px] -z-10 animate-float delay-300" />
+      
+      <div className="container relative z-10 mx-auto text-center space-y-12 md:space-y-16">
+        <div className="space-y-6 md:space-y-10">
           <div className="animate-reveal">
             <h1 className={cn(
-              "font-alexandria font-bold tracking-tighter leading-tight max-w-none mx-auto whitespace-nowrap px-4 mb-4",
-              "text-[clamp(1.5rem,8vw,6rem)]", 
+              "font-alexandria font-bold tracking-tighter leading-tight max-w-none mx-auto whitespace-nowrap px-4",
+              "text-[clamp(1.75rem,8vw,5.5rem)]", 
               "text-shimmer-luxury animate-float"
             )}>
               {title}
             </h1>
           </div>
           
-          <div className="min-h-[4rem] md:min-h-[6rem] flex items-center justify-center pt-2">
-            <p className="text-base sm:text-lg md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light px-4">
+          <div className="min-h-[5rem] md:min-h-[7rem] flex items-center justify-center max-w-4xl mx-auto pt-4 px-4">
+            <p className="text-lg sm:text-xl md:text-3xl text-muted-foreground/80 leading-relaxed font-light tracking-wide">
               {displayText}
-              <span className="inline-block w-[2px] h-6 md:h-8 bg-primary/40 ml-2 animate-pulse align-middle" />
+              <span className="inline-block w-[3px] h-8 md:h-10 bg-primary/30 mx-2 animate-pulse align-middle" />
             </p>
           </div>
         </div>
         
-        <div className="animate-reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-8 pt-8 md:pt-14 px-4">
+        <div className="animate-reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-10 pt-10 px-4">
           <Link href="/register" className="w-full sm:w-auto">
-            <Button size="lg" className="w-full sm:w-80 h-16 md:h-20 text-lg md:text-xl font-bold rounded-2xl md:rounded-[2.5rem] shadow-2xl hover-lift bg-primary hover:bg-primary/90 group">
-              {t("hero.cta")}
-              <ArrowRight className="ml-3 h-5 w-5 md:h-7 md:w-7 transition-transform group-hover:translate-x-2 rtl:rotate-180 rtl:group-hover:-translate-x-2" />
+            <Button size="lg" className="w-full sm:w-80 h-18 md:h-22 text-xl md:text-2xl font-bold rounded-3xl md:rounded-[3rem] shadow-2xl hover-lift bg-primary hover:bg-primary/90 group relative overflow-hidden">
+              <span className="relative z-10 flex items-center justify-center gap-4">
+                {t("hero.cta")}
+                <ArrowRight className="h-6 w-6 md:h-8 md:w-8 transition-transform group-hover:translate-x-3 rtl:rotate-180 rtl:group-hover:-translate-x-3" />
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shine_1.5s_infinite]" />
             </Button>
           </Link>
           <Link href="/philosophy" className="w-full sm:w-auto">
-            <Button variant="ghost" size="lg" className="w-full sm:w-80 h-16 md:h-20 text-lg md:text-xl font-bold rounded-2xl md:rounded-[2.5rem] border border-primary/10 hover:bg-primary/5">
+            <Button variant="outline" size="lg" className="w-full sm:w-80 h-18 md:h-22 text-xl md:text-2xl font-bold rounded-3xl md:rounded-[3rem] border-primary/20 bg-background/50 backdrop-blur-xl hover:bg-primary/5 hover:border-primary/40 transition-all">
               {t("nav.philosophy")}
             </Button>
           </Link>
         </div>
+
+        {/* Dynamic Badge */}
+        <div className="animate-reveal delay-300 pt-8 flex justify-center">
+          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full neural-glass text-[11px] md:text-xs font-bold uppercase tracking-[0.3em] text-primary/80">
+            <Zap size={14} className="text-primary animate-pulse" />
+            Mainframe Link Active: 99.8% Sync
+          </div>
+        </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-30 hidden sm:block">
-        <div className="h-8 md:h-12 w-[2px] bg-primary rounded-full shadow-[0_0_10px_hsl(var(--primary))]" />
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-40 hidden sm:block">
+        <div className="h-10 md:h-14 w-[2px] bg-gradient-to-b from-primary to-transparent rounded-full shadow-[0_0_12px_hsl(var(--primary))]" />
       </div>
     </section>
   );

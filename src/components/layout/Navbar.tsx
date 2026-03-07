@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -58,33 +57,34 @@ export const Navbar = () => {
   if (!mounted) return null;
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-xl" dir={dir}>
-      <div className="container mx-auto flex h-20 md:h-28 items-center justify-between px-6 sm:px-10">
+    <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-2xl" dir={dir}>
+      <div className="container mx-auto flex h-24 md:h-32 items-center justify-between px-6 sm:px-12">
         
         {/* Logo Section */}
-        <div className="flex items-center gap-6 md:gap-14">
-          <Link href="/" className="flex items-center group relative overflow-hidden">
-            <span className="font-alexandria text-2xl md:text-4xl font-bold tracking-tight text-primary transition-all group-hover:scale-105">
+        <div className="flex items-center gap-8 md:gap-16">
+          <Link href="/" className="flex items-center group relative overflow-visible">
+            <span className="font-alexandria text-3xl md:text-5xl font-bold tracking-tight text-primary transition-all group-hover:scale-105 drop-shadow-sm">
               {t("footer.rights")}
             </span>
+            <div className="absolute -bottom-2 left-0 h-1 w-0 bg-primary group-hover:w-full transition-all duration-500 rounded-full" />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8 xl:gap-12">
+          <div className="hidden lg:flex items-center gap-10 xl:gap-14">
             {navLinks.map((link) => (
               <Link 
                 key={link.href} 
                 href={link.href} 
                 className={cn(
-                  "text-sm xl:text-base font-bold uppercase tracking-[0.1em] transition-all relative py-2 group",
-                  isActive(link.href) ? "text-primary" : "text-muted-foreground/70 hover:text-primary"
+                  "text-sm xl:text-lg font-bold uppercase tracking-[0.15em] transition-all relative py-3 group",
+                  isActive(link.href) ? "text-primary" : "text-muted-foreground/60 hover:text-primary"
                 )}
               >
                 {link.label}
                 <span className={cn(
-                  "absolute bottom-0 left-0 h-0.5 bg-primary transition-all duration-300",
+                  "absolute bottom-0 h-[2px] bg-primary transition-all duration-300",
                   isActive(link.href) ? "w-full" : "w-0 group-hover:w-full",
-                  dir === "rtl" ? "right-0 left-auto" : "left-0"
+                  dir === "rtl" ? "right-0" : "left-0"
                 )} />
               </Link>
             ))}
@@ -92,54 +92,56 @@ export const Navbar = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-3 sm:gap-6">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-10 w-10 md:h-14 md:w-14 rounded-2xl hover:bg-primary/5">
-                <Languages className="h-5 w-5 md:h-7 md:w-7 text-muted-foreground" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64 rounded-[2rem] p-3 border-primary/10 shadow-2xl">
-              {languages.map((lang) => (
-                <DropdownMenuItem
-                  key={lang.key}
-                  onClick={() => setLanguage(lang.key as Language)}
-                  className="flex items-center justify-between cursor-pointer rounded-xl py-4 px-5 hover:bg-primary/5 transition-colors"
-                >
-                  <span className="flex items-center gap-4 font-bold text-base">
-                    <span className="text-2xl">{lang.flag}</span>
-                    {lang.name}
-                  </span>
-                  {language === lang.key && <Check className="h-5 w-5 text-primary" />}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+        <div className="flex items-center gap-4 sm:gap-8">
+          <div className="flex items-center gap-2 sm:gap-4 border-r pr-4 rtl:border-r-0 rtl:border-l rtl:pr-0 rtl:pl-4 border-primary/10">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-12 w-12 md:h-16 md:w-16 rounded-[1.25rem] hover:bg-primary/5 transition-all">
+                  <Languages className="h-6 w-6 md:h-8 md:w-8 text-muted-foreground" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-72 rounded-[2.5rem] p-4 border-primary/10 shadow-2xl bg-background/95 backdrop-blur-xl">
+                {languages.map((lang) => (
+                  <DropdownMenuItem
+                    key={lang.key}
+                    onClick={() => setLanguage(lang.key as Language)}
+                    className="flex items-center justify-between cursor-pointer rounded-2xl py-5 px-6 hover:bg-primary/5 transition-colors mb-1 last:mb-0"
+                  >
+                    <span className="flex items-center gap-5 font-bold text-lg">
+                      <span className="text-3xl">{lang.flag}</span>
+                      {lang.name}
+                    </span>
+                    {language === lang.key && <Check className="h-6 w-6 text-primary" />}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={toggleTheme} 
-            className="h-10 w-10 md:h-14 md:w-14 rounded-2xl hover:bg-primary/5"
-          >
-            {theme === "light" ? (
-              <Moon className="h-5 w-5 md:h-7 md:w-7 text-muted-foreground" />
-            ) : (
-              <Sun className="h-5 w-5 md:h-7 md:w-7 text-muted-foreground" />
-            )}
-          </Button>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={toggleTheme} 
+              className="h-12 w-12 md:h-16 md:w-16 rounded-[1.25rem] hover:bg-primary/5 transition-all"
+            >
+              {theme === "light" ? (
+                <Moon className="h-6 w-6 md:h-8 md:w-8 text-muted-foreground" />
+              ) : (
+                <Sun className="h-6 w-6 md:h-8 md:w-8 text-muted-foreground" />
+              )}
+            </Button>
+          </div>
           
-          <div className="hidden sm:flex items-center gap-4 ml-4 rtl:ml-0 rtl:mr-4">
+          <div className="hidden sm:flex items-center gap-6">
             {!user ? (
               <Link href="/login">
-                <Button className="rounded-2xl px-6 md:px-10 h-12 md:h-16 font-bold uppercase tracking-widest text-xs md:text-sm shadow-xl hover:scale-105 transition-transform">
+                <Button className="rounded-[1.5rem] px-8 md:px-14 h-14 md:h-18 font-bold uppercase tracking-[0.1em] text-xs md:text-base shadow-2xl shadow-primary/10 hover:scale-[1.05] transition-transform">
                   {t("nav.login")}
                 </Button>
               </Link>
             ) : (
               <Link href="/dashboard">
-                <Button variant="outline" className="rounded-2xl px-6 md:px-10 h-12 md:h-16 font-bold uppercase tracking-widest text-xs md:text-sm border-primary/20 gap-3 hover:bg-primary/5">
-                  <LayoutDashboard size={18} />
+                <Button variant="outline" className="rounded-[1.5rem] px-8 md:px-14 h-14 md:h-18 font-bold uppercase tracking-[0.1em] text-xs md:text-base border-primary/20 gap-4 hover:bg-primary/5 backdrop-blur-md">
+                  <LayoutDashboard size={20} className="text-primary" />
                   {t("nav.dashboard")}
                 </Button>
               </Link>
@@ -149,54 +151,55 @@ export const Navbar = () => {
           {/* Mobile Menu Trigger */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden h-10 w-10 rounded-2xl hover:bg-primary/5 ml-2">
-                <Menu className="h-6 w-6 text-primary" />
+              <Button variant="ghost" size="icon" className="lg:hidden h-12 w-12 rounded-[1.25rem] hover:bg-primary/5 border border-primary/5">
+                <Menu className="h-7 w-7 text-primary" />
               </Button>
             </SheetTrigger>
-            <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-[85%] sm:max-w-sm p-0 border-none shadow-2xl">
-              <div className="flex flex-col h-full bg-background">
-                <SheetHeader className="p-8 md:p-10 border-b bg-muted/10 text-left rtl:text-right">
+            <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-[88%] sm:max-w-md p-0 border-none shadow-3xl">
+              <div className="flex flex-col h-full bg-background/95 backdrop-blur-3xl">
+                <SheetHeader className="p-10 md:p-14 border-b bg-primary/5 text-left rtl:text-right">
                   <div className="flex items-center justify-between">
-                    <SheetTitle className="font-alexandria text-3xl font-bold text-primary">
+                    <SheetTitle className="font-alexandria text-4xl font-bold text-primary">
                       {t("footer.rights")}
                     </SheetTitle>
                     <SheetClose asChild>
-                      <Button variant="ghost" size="icon" className="h-10 w-10">
-                        <X className="h-8 w-8" />
+                      <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl">
+                        <X className="h-8 w-8 text-primary" />
                       </Button>
                     </SheetClose>
                   </div>
-                  <SheetDescription className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mt-4">
+                  <SheetDescription className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60 mt-6 leading-relaxed">
                     {t("footer.tagline")}
                   </SheetDescription>
                 </SheetHeader>
                 
-                <div className="flex flex-col p-8 md:p-10 gap-6 overflow-y-auto">
+                <div className="flex flex-col p-10 md:p-14 gap-8 overflow-y-auto">
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "text-xl md:text-2xl font-bold tracking-tight transition-all py-3 border-b border-transparent",
-                        isActive(link.href) ? "text-primary border-primary/10" : "text-foreground hover:text-primary"
+                        "text-3xl font-bold tracking-tighter transition-all py-4 border-b border-primary/5 flex items-center justify-between group",
+                        isActive(link.href) ? "text-primary pl-4 rtl:pr-4" : "text-foreground hover:text-primary"
                       )}
                       onClick={() => setIsOpen(false)}
                     >
                       {link.label}
+                      <ArrowRight className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-all -translate-x-4 group-hover:translate-x-0 rtl:rotate-180" />
                     </Link>
                   ))}
                 </div>
 
-                <div className="mt-auto p-8 md:p-10 border-t bg-muted/5 space-y-4">
+                <div className="mt-auto p-10 md:p-14 border-t bg-primary/5 space-y-6">
                   {!user ? (
                     <Link href="/login" onClick={() => setIsOpen(false)} className="block w-full">
-                      <Button className="w-full h-14 md:h-18 rounded-2xl font-bold uppercase tracking-widest text-sm shadow-xl">
+                      <Button className="w-full h-18 md:h-22 rounded-[2rem] font-bold uppercase tracking-[0.2em] text-sm shadow-2xl shadow-primary/10">
                         {t("nav.login")}
                       </Button>
                     </Link>
                   ) : (
                     <Link href="/dashboard" onClick={() => setIsOpen(false)} className="block w-full">
-                      <Button variant="outline" className="w-full h-14 md:h-18 rounded-2xl font-bold uppercase tracking-widest text-sm border-primary/20">
+                      <Button variant="outline" className="w-full h-18 md:h-22 rounded-[2rem] font-bold uppercase tracking-[0.2em] text-sm border-primary/20 backdrop-blur-md">
                         {t("nav.dashboard")}
                       </Button>
                     </Link>
