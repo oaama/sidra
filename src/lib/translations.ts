@@ -120,6 +120,12 @@ export const translations: any = {
       terms: "Terms of Synthesis",
       cookies: "Cookie Buffers",
       tagline: "Synthesizing biological wisdom with neural precision. We build bridges between human intelligence and machine velocity."
+    },
+    legal: {
+      last_updated: "Last synchronization",
+      privacy_content: "Your data is handled within high-fidelity neural buffers. We prioritize digital integrity and encrypted information flow.",
+      terms_content: "By engaging with SIDRA architectures, you agree to our algorithmic transparency and professional engagement protocols.",
+      cookies_content: "We use lightweight cookie buffers to optimize your neural link and provide a seamless interface experience."
     }
   },
   ar: {
@@ -243,6 +249,12 @@ export const translations: any = {
       terms: "شروط التوليف",
       cookies: "حواجز الكوكيز",
       tagline: "توليف الحكمة البيولوجية بالدقة العصبية الفائقة. نحن نبني الجسور بين الذكاء البشري وسرعة الآلة."
+    },
+    legal: {
+      last_updated: "آخر مزامنة",
+      privacy_content: "تتم معالجة بياناتك ضمن وحدات تخزين عصبية عالية الدقة. نحن نعطي الأولوية للنزاهة الرقمية وتدفق المعلومات المشفرة.",
+      terms_content: "من خلال التفاعل مع معماريات سدرة، فإنك توافق على بروتوكولات الشفافية الخوارزمية والالتزام المهني لدينا.",
+      cookies_content: "نحن نستخدم حواجز كوكيز خفيفة لتحسين رابطك العصبي وتوفير تجربة واجهة سلسة ومخصصة."
     }
   }
 };
