@@ -20,7 +20,7 @@ export const translations: any = {
       notifications: "Signals"
     },
     hero: {
-      title: "Synthesizing the Future of Your Brand",
+      title: "Welcome to SIDRA: We Architect Your Strategic Growth",
       subtitle: "SIDRA is a high-velocity AI marketing agency where strategic resilience meets neural precision to redefine human-brand connection.",
       cta: "Initialize Partnership"
     },
@@ -194,7 +194,7 @@ export const translations: any = {
       notifications: "الإشارات"
     },
     hero: {
-      title: "نُصيغ مستقبل علامتكم التجارية",
+      title: "مرحباً بكم في سدرة: نحن نُهندس نموكم الاستراتيجي",
       subtitle: "سدرة هي وكالة تسويق ذكاء اصطناعي عالية السرعة، حيث تلتقي المرونة الاستراتيجية بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة التجارية.",
       cta: "بدء الشراكة"
     },
@@ -368,7 +368,7 @@ export const translations: any = {
       notifications: "Señales"
     },
     hero: {
-      title: "Sintetizando el futuro de su marca",
+      title: "Bienvenido a SIDRA: Arquitectamos su Crecimiento Estratégico",
       subtitle: "SIDRA es una agencia de marketing de IA de alta velocidad donde la resiliencia estratégica se une a la precisión neural.",
       cta: "Inicializar Asociación"
     },
@@ -407,7 +407,7 @@ export const translations: any = {
       notifications: "Signaux"
     },
     hero: {
-      title: "Synthétiser l'avenir de votre marque",
+      title: "Bienvenue chez SIDRA : Nous architecturons votre croissance stratégique",
       subtitle: "SIDRA est une agence de marketing IA à haute vélocité où la résilience stratégique rencontre la précision neurale.",
       cta: "Initialiser le Partenariat"
     },
@@ -446,7 +446,7 @@ export const translations: any = {
       notifications: "Signale"
     },
     hero: {
-      title: "Die Zukunft Ihrer Marke synthetisieren",
+      title: "Willkommen bei SIDRA: Wir gestalten Ihr strategisches Wachstum",
       subtitle: "SIDRA ist eine Hochgeschwindigkeits-KI-Marketingagentur, in der strategische Resilienz auf neuronale Präzision trifft.",
       cta: "Partnerschaft Initialisieren"
     },
@@ -485,7 +485,7 @@ export const translations: any = {
       notifications: "信号"
     },
     hero: {
-      title: "综合您品牌的未来",
+      title: "欢迎来到 SIDRA：我们构建您的战略增长",
       subtitle: "SIDRA 是一家高速人工智能营销机构，战略韧性与神经精准度在此交汇。",
       cta: "初始化合伙关系"
     },
