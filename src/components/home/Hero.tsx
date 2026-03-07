@@ -33,7 +33,7 @@ export const Hero = () => {
     }, 25);
 
     return () => clearInterval(typingInterval);
-  }, [mounted, language]);
+  }, [mounted, language, t]);
 
   return (
     <section ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background py-20 px-4">
@@ -56,40 +56,44 @@ export const Hero = () => {
             <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
           </linearGradient>
           <filter id="neural-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feGaussianBlur stdDeviation="12" result="blur" />
             <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
         </defs>
         
-        {/* مسارات لولبية كبيرة */}
-        <g className="animate-[spin_60s_linear_infinite] origin-center opacity-40">
-           <path d="M720,450 C900,100 1200,300 1400,450 S1200,800 720,450 S200,100 40,450 S200,800 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="1.5" filter="url(#neural-glow)" />
-           <path d="M720,450 C540,800 240,600 40,450 S240,100 720,450 S1240,800 1400,450 S1240,100 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="1" opacity="0.5" />
+        {/* مسارات لولبية متمركزة تماماً خلف النص */}
+        <g className="animate-[spin_40s_linear_infinite] origin-center opacity-60">
+           {/* لولب 1 */}
+           <path d="M720,450 C900,100 1200,300 1400,450 S1200,800 720,450 S200,100 40,450 S200,800 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="2" filter="url(#neural-glow)" />
+           {/* لولب 2 (معكوس) */}
+           <path d="M720,450 C540,800 240,600 40,450 S240,100 720,450 S1240,800 1400,450 S1240,100 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="1.5" opacity="0.6" />
         </g>
 
-        {/* مسارات نابضة متدفقة */}
-        <path d="M-100,200 Q400,0 720,450 T1540,700" fill="none" stroke="url(#spiral-grad)" strokeWidth="2" filter="url(#neural-glow)" className="animate-[pulse_8s_ease-in-out_infinite]" />
-        <path d="M-100,700 Q400,900 720,450 T1540,200" fill="none" stroke="url(#spiral-grad)" strokeWidth="1.5" className="animate-[pulse_10s_ease-in-out_infinite] delay-1000" />
-        
-        {/* نقاط بيانات سابحة - تظهر فقط بعد الـ Mount لتجنب تعارض الـ Hydration */}
-        {mounted && [...Array(12)].map((_, i) => (
+        {/* مسارات نابضة إضافية للعمق البصري */}
+        <g className="animate-[spin_60s_linear_infinite_reverse] origin-center opacity-30">
+           <path d="M720,450 m-300,0 a300,300 0 1,0 600,0 a300,300 0 1,0 -600,0" fill="none" stroke="url(#spiral-grad)" strokeWidth="1" strokeDasharray="10 20" />
+           <path d="M720,450 m-450,0 a450,450 0 1,0 900,0 a450,450 0 1,0 -900,0" fill="none" stroke="url(#spiral-grad)" strokeWidth="0.5" strokeDasharray="5 15" />
+        </g>
+
+        {/* نقاط بيانات سابحة */}
+        {mounted && [...Array(15)].map((_, i) => (
           <circle 
             key={i}
-            r={Math.random() * 3 + 1}
+            r={1.5}
             fill="hsl(var(--primary))"
             className="animate-ping"
             style={{
-              cx: `${Math.random() * 100}%`,
-              cy: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${Math.random() * 3 + 2}s`
+              cx: `${10 + (i * 7) % 80}%`,
+              cy: `${20 + (i * 13) % 60}%`,
+              animationDelay: `${i * 0.4}s`,
+              animationDuration: `${3 + i % 3}s`
             }}
           />
         ))}
       </svg>
 
-      {/* 4. تأثير الهالة المركزية لتركيز النظر */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,hsl(var(--background)_/_0.4)_80%)]" />
+      {/* 4. تأثير الهالة المركزية لتركيز النظر خلف النص */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)_/_0.08)_0%,transparent_60%)] z-0" />
 
       {/* --- المحتوى الرئيسي --- */}
       <div className="container relative z-10 mx-auto text-center space-y-16">
@@ -99,12 +103,16 @@ export const Hero = () => {
             Neural Intelligence Hub
           </div>
           
-          <h1 className={cn(
-            "font-alexandria font-bold tracking-tighter leading-[0.8] text-shimmer-luxury",
-            "text-[clamp(3.5rem,18vw,12rem)]"
-          )}>
-            {mounted ? t("hero.title") : "SIDRA"}
-          </h1>
+          <div className="relative inline-block">
+            <h1 className={cn(
+              "font-alexandria font-bold tracking-tighter leading-[0.9] text-shimmer-luxury",
+              "text-[clamp(3.5rem,18vw,12rem)] relative z-10"
+            )}>
+              {mounted ? t("hero.title") : "SIDRA"}
+            </h1>
+            {/* لمعة خلف العنوان لزيادة الوضوح والجمال */}
+            <div className="absolute inset-0 bg-primary/20 blur-[100px] -z-10 rounded-full scale-150 opacity-50" />
+          </div>
           
           <div className="min-h-[5rem] max-w-5xl mx-auto px-6">
             <p className="text-[clamp(1.2rem,3vw,1.85rem)] text-foreground/90 leading-relaxed font-bold italic">
