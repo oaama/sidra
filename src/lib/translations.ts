@@ -43,7 +43,7 @@ export const translations: any = {
       title: "The Alchemy of Intelligence",
       subtitle: "Where the chaos of markets meets the order of neural engineering.",
       tree_metaphor: "Biological Blueprints for AI",
-      tree_desc: "The Sidra tree is our geometric template. Its roots represent 'Deep Data', its trunk is the 'Robust Infrastructure', and its fruit is the 'Optimized ROI'. We mirror nature's resilience in our silicon frameworks.",
+      tree_desc: "The Sidra tree is our geometric template. Its roots represent 'Deep Data', its trunk is the 'Robust Infrastructure', and its fruit is the 'Optimized ROI'. We mirror nature's resilience in our neural frameworks.",
       pillars: "Our Scientific Axioms",
       p1_title: "Recursive Resilience",
       p1_desc: "Building self-optimizing systems that thrive in the heat of competition.",
@@ -119,7 +119,7 @@ export const translations: any = {
       privacy: "Privacy Protocol",
       terms: "Terms of Synthesis",
       cookies: "Cookie Buffers",
-      tagline: "Rooted in Tradition, Growing into the Future."
+      tagline: "Synthesizing biological wisdom with neural precision. We build bridges between human intelligence and machine velocity."
     }
   },
   ar: {
@@ -166,7 +166,7 @@ export const translations: any = {
       title: "خيمياء الذكاء",
       subtitle: "حيث تلتقي فوضى الأسواق بنظام الهندسة العصبية الفائق.",
       tree_metaphor: "المخططات البيولوجية للذكاء",
-      tree_desc: "شجرة السدرة هي قالبنا الهندسي. جذورها تمثل 'البيانات العميقة'، وجذعها هو 'البنية التحتية الصلبة'، وثمارها هي 'العائد المحسن'. نحن نعكس مرونة الطبيعة في أطرنا السيليكونية.",
+      tree_desc: "شجرة السدرة هي قالبنا الهندسي. جذورها تمثل 'البيانات العميقة'، وجذعها هو 'البنية التحتية الصلبة'، وثمارها هي 'العائد المحسن'. نحن نعكس مرونة الطبيعة في أطرنا العصبية.",
       pillars: "مسلماتنا العلمية",
       p1_title: "الصمود العودي",
       p1_desc: "بناء أنظمة ذاتية التحسين تزدهر في ذروة المنافسة العالمية.",
@@ -242,7 +242,7 @@ export const translations: any = {
       privacy: "بروتوكول الخصوصية",
       terms: "شروط التوليف",
       cookies: "حواجز الكوكيز",
-      tagline: "جذور في التقاليد، ونمو نحو المستقبل."
+      tagline: "توليف الحكمة البيولوجية بالدقة العصبية الفائقة. نحن نبني الجسور بين الذكاء البشري وسرعة الآلة."
     }
   }
 };
