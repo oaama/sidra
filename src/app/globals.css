@@ -75,6 +75,11 @@
   50% { opacity: 0.6; transform: scale(1.05); }
 }
 
+@keyframes shine {
+  0% { background-position: -200% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
 .animate-reveal {
   animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -85,6 +90,23 @@
 
 .animate-pulse-soft {
   animation: pulse-soft 5s ease-in-out infinite;
+}
+
+.text-shimmer-luxury {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--foreground)) 0%,
+    hsl(var(--primary)) 25%,
+    hsl(var(--foreground)) 50%,
+    hsl(var(--primary)) 75%,
+    hsl(var(--foreground)) 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 4s linear infinite;
+  display: inline-block;
 }
 
 .delay-100 { animation-delay: 100ms; }

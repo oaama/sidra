@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -6,6 +5,7 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export const Hero = () => {
   const { t, language, dir } = useLanguage();
@@ -61,9 +61,14 @@ export const Hero = () => {
       
       <div className="container relative z-10 mx-auto text-center space-y-8 md:space-y-12">
         <div className="space-y-4 md:space-y-8">
-          <h1 className="animate-reveal font-alexandria text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter text-foreground leading-tight drop-shadow-sm max-w-none mx-auto whitespace-nowrap px-4 mb-4">
-            {title}
-          </h1>
+          <div className="animate-reveal">
+            <h1 className={cn(
+              "font-alexandria text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter leading-tight drop-shadow-sm max-w-none mx-auto whitespace-nowrap px-4 mb-4",
+              "text-shimmer-luxury animate-float"
+            )}>
+              {title}
+            </h1>
+          </div>
           
           <div className="min-h-[4rem] md:min-h-[6rem] flex items-center justify-center pt-2">
             <p className="text-base sm:text-lg md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light px-4">
