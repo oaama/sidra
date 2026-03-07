@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, TreeDeciduous } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export const Hero = () => {
@@ -60,12 +60,6 @@ export const Hero = () => {
       <div className="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/seed/sidra-texture/1920/1080')] opacity-[0.04] pointer-events-none grayscale" />
       
       <div className="container relative z-10 mx-auto text-center space-y-10 md:space-y-16">
-        <div className="flex justify-center">
-           <div className="p-4 md:p-6 bg-primary/5 rounded-[2rem] md:rounded-[3rem] border border-primary/10 shadow-inner group hover:bg-primary/10 transition-colors duration-500">
-             <TreeDeciduous className="h-10 w-10 md:h-16 md:w-16 text-primary animate-growth" />
-           </div>
-        </div>
-
         <div className="space-y-6 md:space-y-10">
           <h1 className="animate-reveal font-headline text-3xl sm:text-5xl md:text-7xl lg:text-9xl font-bold tracking-tight text-foreground leading-[1.1] md:leading-[1.05] drop-shadow-sm max-w-6xl mx-auto">
             {title}
