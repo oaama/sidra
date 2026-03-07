@@ -17,6 +17,12 @@
       "description": "Collaborative professional setting",
       "imageUrl": "https://picsum.photos/seed/sidra-collab/800/600",
       "imageHint": "collaboration business"
+    },
+    {
+      "id": "logo",
+      "description": "SIDRA Agency Logo",
+      "imageUrl": "https://picsum.photos/seed/sidra-logo/200/200",
+      "imageHint": "brand logo"
     }
   ]
 }
