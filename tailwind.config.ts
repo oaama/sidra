@@ -12,6 +12,7 @@ export default {
       fontFamily: {
         body: ['"Plus Jakarta Sans"', '"Readex Pro"', 'sans-serif'],
         headline: ['"Space Grotesk"', 'sans-serif'],
+        alexandria: ['"Alexandria"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
