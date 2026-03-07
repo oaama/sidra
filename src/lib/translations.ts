@@ -62,11 +62,11 @@ export const translations: any = {
     services: {
       title: "Neural Architectures",
       subtitle: "A comprehensive cognitive hub powered by specialized AI tools for global reach and talent incubation.",
-      freelance: "Cultural AI Audit",
-      freelance_desc: "Analyze and adapt campaigns to fit local cultures and dialects with precision using Sidra's Audit AI.",
+      freelance: "Sidra Cultural AI Audit",
+      freelance_desc: "Analyze and adapt campaigns to fit local cultures and dialects with precision using our advanced Audit AI.",
       academy: "Sidra Hub",
       academy_desc: "The connection node between corporations and elite student talents using gamified evaluation systems.",
-      market: "Sponsor Kit",
+      market: "Sidra Sponsor Kit",
       market_desc: "Automated sponsorship proposal generator and matching system for high-impact events.",
       council: "Sidra Chatbot",
       council_desc: "Intelligent conversational agents tuned to local dialects to drive massive sales conversion."
@@ -241,13 +241,13 @@ export const translations: any = {
     services: {
       title: "المعماريات العصبية",
       subtitle: "مركز إدراكي شامل مدعوم بأدوات ذكاء اصطناعي متخصصة للوصول العالمي واحتضان المواهب.",
-      freelance: "التدقيق الثقافي (AI)",
-      freelance_desc: "تحليل وتكييف الحملات لتناسب الثقافات واللهجات المحلية بدقة متناهية باستخدام أداة Sidra Audit AI.",
-      academy: "منصة سدرة (Hub)",
+      freelance: "Sidra Cultural AI Audit",
+      freelance_desc: "تحليل وتكييف الحملات لتناسب الثقافات واللهجات المحلية بدقة متناهية باستخدام تقنياتنا المتقدمة.",
+      academy: "Sidra Hub",
       academy_desc: "حلقة الوصل بين الشركات ونخبة المواهب الطلابية باستخدام أنظمة تقييم تفاعلية متطورة.",
-      market: "منشئ الرعاية",
+      market: "Sidra Sponsor Kit",
       market_desc: "أداة ذكية لتوليد مقترحات الرعاية والبحث عن الرعاة المحتملين للفعاليات الكبرى.",
-      council: "بوت سدرة الذكي",
+      council: "Sidra Chatbot",
       council_desc: "مساعدون أذكياء يتحدثون بلهجة وثقافة العميل لزيادة معدلات التحويل وإتمام المبيعات بفعالية."
     },
     philosophy: {
