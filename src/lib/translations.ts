@@ -141,6 +141,23 @@ export const translations: any = {
       enroll: "Initialize Training",
       courses: "Available Modules"
     },
+    profile: {
+      title: "Identity",
+      edit: "Synchronize Identity",
+      name: "Neural Identifier (Name)",
+      email: "Digital Address (Email)",
+      location: "Geographic Node (Location)",
+      bio: "Neural Manifesto (Bio)",
+      update: "Synchronize Identity"
+    },
+    settings: {
+      title: "Buffer",
+      language: "Interface Language",
+      notifications: "Signal Protocols",
+      security: "Encryption & Security",
+      save: "Apply Changes",
+      cancel: "Abort"
+    },
     footer: {
       rights: "SIDRA",
       privacy: "Privacy Protocol",
@@ -297,6 +314,23 @@ export const translations: any = {
       subtitle: "سرّع تطورك الإدراكي من خلال تدريب رفيع المستوى في الذكاء الاصطناعي.",
       enroll: "بدء التدريب",
       courses: "الوحدات المتاحة"
+    },
+    profile: {
+      title: "الهوية الشخصية",
+      edit: "تحديث الهوية العصبية",
+      name: "المعرف العصبي (الاسم)",
+      email: "العنوان الرقمي (البريد)",
+      location: "العقدة الجغرافية (الموقع)",
+      bio: "البيان الشخصي (Bio)",
+      update: "مزامنة الهوية"
+    },
+    settings: {
+      title: "البافر (الإعدادات)",
+      language: "لغة الواجهة",
+      notifications: "بروتوكولات الإشارة",
+      security: "التشفير والأمان",
+      save: "تطبيق التغييرات",
+      cancel: "إلغاء"
     },
     footer: {
       rights: "سدرة",

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -8,12 +7,12 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Search, ShoppingBag, Tag, Sparkles, Filter } from "lucide-react";
+import { Search, ShoppingBag, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
 export default function MarketplacePage() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("all");
 
   const categories = [
@@ -37,7 +36,7 @@ export default function MarketplacePage() {
     : mockProducts.filter(p => p.category === activeCategory);
 
   return (
-    <main className="min-h-screen flex flex-col bg-background">
+    <main className="min-h-screen flex flex-col bg-background" dir={dir}>
       <Navbar />
       <div className="flex-1 py-16 sm:py-24">
         <div className="container mx-auto px-6">
@@ -57,7 +56,7 @@ export default function MarketplacePage() {
                   variant={activeCategory === cat.id ? "default" : "outline"}
                   size="sm"
                   onClick={() => setActiveCategory(cat.id)}
-                  className="rounded-full text-[11px] font-bold uppercase tracking-tighter"
+                  className="rounded-full text-[11px] font-bold uppercase tracking-tighter px-6"
                 >
                   {cat.label}
                 </Button>
@@ -65,13 +64,13 @@ export default function MarketplacePage() {
             </div>
             <div className="relative w-full md:max-w-xs">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder={t("marketplace.search")} className="pl-10 h-10 bg-muted/20 border-none shadow-inner" />
+              <Input placeholder={t("marketplace.search")} className="pl-10 h-10 bg-muted/20 border-none shadow-inner rounded-xl" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProducts.map((product) => (
-              <Card key={product.id} className="overflow-hidden border-none bg-background/50 backdrop-blur-sm group hover:shadow-2xl transition-all duration-500">
+              <Card key={product.id} className="overflow-hidden border-none bg-background/50 backdrop-blur-sm group hover:shadow-2xl transition-all duration-500 rounded-[2.5rem]">
                 <div className="relative h-56 w-full overflow-hidden">
                   <Image 
                     src={product.image} 
@@ -94,7 +93,7 @@ export default function MarketplacePage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="p-6 pt-0">
-                  <Button className="w-full bg-primary hover:bg-secondary hover:text-primary-foreground group-hover:scale-[1.02] transition-transform">
+                  <Button className="w-full bg-primary hover:bg-secondary hover:text-primary-foreground group-hover:scale-[1.02] transition-transform rounded-2xl py-6">
                     <ShoppingBag className="mr-2 h-4 w-4" />
                     {t("marketplace.buy")}
                   </Button>

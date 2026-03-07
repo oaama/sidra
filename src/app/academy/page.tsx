@@ -1,18 +1,17 @@
-
 "use client";
 
 import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { GraduationCap, BookOpen, Clock, User, Zap, Brain, Play } from "lucide-react";
+import { BookOpen, User, Zap, Brain, Play } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
 export default function AcademyPage() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
 
   const mockCourses = [
     { id: 1, title: "Ethics in Digital Governance", instructor: "Dr. Aisha Salem", duration: "6 Weeks", image: "https://picsum.photos/seed/ethics/400/300", level: "Advanced", type: "Certification" },
@@ -22,7 +21,7 @@ export default function AcademyPage() {
   ];
 
   return (
-    <main className="min-h-screen flex flex-col bg-muted/5">
+    <main className="min-h-screen flex flex-col bg-muted/5" dir={dir}>
       <Navbar />
       <div className="flex-1 py-16 sm:py-24">
         <div className="container mx-auto px-6">
@@ -47,7 +46,7 @@ export default function AcademyPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {mockCourses.map((course) => (
-              <Card key={course.id} className="overflow-hidden border-none bg-background shadow-lg hover:translate-y-[-8px] transition-all duration-500">
+              <Card key={course.id} className="overflow-hidden border-none bg-background shadow-lg hover:translate-y-[-8px] transition-all duration-500 rounded-[2rem]">
                 <div className="relative h-48 w-full group">
                   <Image src={course.image} alt={course.title} fill className="object-cover" />
                   <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -73,7 +72,7 @@ export default function AcademyPage() {
                     </div>
                     <span className="text-xs font-medium text-muted-foreground">{course.instructor}</span>
                   </div>
-                  <Button className="w-full bg-secondary text-primary-foreground font-bold uppercase tracking-widest text-[11px] py-6 shadow-md hover:bg-primary hover:text-white">
+                  <Button className="w-full bg-secondary text-primary-foreground font-bold uppercase tracking-widest text-[11px] py-6 shadow-md hover:bg-primary hover:text-white rounded-2xl">
                     <BookOpen className="h-4 w-4 mr-2" />
                     {t("academy.enroll")}
                   </Button>
