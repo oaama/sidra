@@ -12,9 +12,18 @@ export const Hero = () => {
   const [displayText, setDisplayText] = useState("");
   const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [randomDots, setRandomDots] = useState<{cx: string, cy: string, delay: string, duration: string}[]>([]);
 
   useEffect(() => {
     setMounted(true);
+    // توليد النقاط عشوائياً فقط في المتصفح لتجنب خطأ الـ Hydration
+    const dots = [...Array(15)].map((_, i) => ({
+      cx: `${10 + (i * 7) % 80}%`,
+      cy: `${20 + (i * 13) % 60}%`,
+      delay: `${i * 0.4}s`,
+      duration: `${3 + i % 3}s`
+    }));
+    setRandomDots(dots);
   }, []);
 
   useEffect(() => {
@@ -47,58 +56,60 @@ export const Hero = () => {
       <div className="absolute -top-[10%] -left-[10%] w-[80rem] h-[80rem] bg-primary/10 rounded-full blur-[150px] animate-pulse-soft" />
       <div className="absolute -bottom-[10%] -right-[10%] w-[80rem] h-[80rem] bg-secondary/15 rounded-full blur-[150px] animate-pulse-soft delay-2000" />
       
-      {/* 3. المسارات الضوئية اللولبية (SVG Animated) */}
-      <svg className="absolute inset-0 w-full h-full z-0 pointer-events-none opacity-[0.6] dark:opacity-[0.7]" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="spiral-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
-            <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
-            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
-          </linearGradient>
-          <filter id="neural-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="12" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-        
-        {/* مسارات لولبية متمركزة تماماً خلف النص */}
-        <g className="animate-[spin_40s_linear_infinite] origin-center opacity-60">
-           {/* لولب 1 */}
-           <path d="M720,450 C900,100 1200,300 1400,450 S1200,800 720,450 S200,100 40,450 S200,800 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="2" filter="url(#neural-glow)" />
-           {/* لولب 2 (معكوس) */}
-           <path d="M720,450 C540,800 240,600 40,450 S240,100 720,450 S1240,800 1400,450 S1240,100 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="1.5" opacity="0.6" />
-        </g>
+      {/* 3. المسارات الضوئية اللولبية (SVG Animated) - خلفية تماماً */}
+      <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
+        <svg className="w-[150%] h-[150%] opacity-[0.6] dark:opacity-[0.7] scale-125" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="spiral-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+              <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
+              <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+            </linearGradient>
+            <filter id="neural-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="12" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          
+          {/* مسارات لولبية متمركزة تماماً خلف النص */}
+          <g className="animate-[spin_40s_linear_infinite] origin-center opacity-60">
+             {/* لولب 1 */}
+             <path d="M720,450 C900,100 1200,300 1400,450 S1200,800 720,450 S200,100 40,450 S200,800 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="3" filter="url(#neural-glow)" />
+             {/* لولب 2 (معكوس) */}
+             <path d="M720,450 C540,800 240,600 40,450 S240,100 720,450 S1240,800 1400,450 S1240,100 720,450" fill="none" stroke="url(#spiral-grad)" strokeWidth="2.5" opacity="0.6" />
+          </g>
 
-        {/* مسارات نابضة إضافية للعمق البصري */}
-        <g className="animate-[spin_60s_linear_infinite_reverse] origin-center opacity-30">
-           <path d="M720,450 m-300,0 a300,300 0 1,0 600,0 a300,300 0 1,0 -600,0" fill="none" stroke="url(#spiral-grad)" strokeWidth="1" strokeDasharray="10 20" />
-           <path d="M720,450 m-450,0 a450,450 0 1,0 900,0 a450,450 0 1,0 -900,0" fill="none" stroke="url(#spiral-grad)" strokeWidth="0.5" strokeDasharray="5 15" />
-        </g>
+          {/* مسارات نابضة إضافية للعمق البصري */}
+          <g className="animate-[spin_60s_linear_infinite_reverse] origin-center opacity-30">
+             <path d="M720,450 m-300,0 a300,300 0 1,0 600,0 a300,300 0 1,0 -600,0" fill="none" stroke="url(#spiral-grad)" strokeWidth="1.5" strokeDasharray="10 20" />
+             <path d="M720,450 m-450,0 a450,450 0 1,0 900,0 a450,450 0 1,0 -900,0" fill="none" stroke="url(#spiral-grad)" strokeWidth="1" strokeDasharray="5 15" />
+          </g>
 
-        {/* نقاط بيانات سابحة */}
-        {mounted && [...Array(15)].map((_, i) => (
-          <circle 
-            key={i}
-            r={1.5}
-            fill="hsl(var(--primary))"
-            className="animate-ping"
-            style={{
-              cx: `${10 + (i * 7) % 80}%`,
-              cy: `${20 + (i * 13) % 60}%`,
-              animationDelay: `${i * 0.4}s`,
-              animationDuration: `${3 + i % 3}s`
-            }}
-          />
-        ))}
-      </svg>
+          {/* نقاط بيانات سابحة */}
+          {mounted && randomDots.map((dot, i) => (
+            <circle 
+              key={i}
+              r={1.5}
+              fill="hsl(var(--primary))"
+              className="animate-ping"
+              style={{
+                cx: dot.cx,
+                cy: dot.cy,
+                animationDelay: dot.delay,
+                animationDuration: dot.duration
+              }}
+            />
+          ))}
+        </svg>
+      </div>
 
-      {/* 4. تأثير الهالة المركزية لتركيز النظر خلف النص */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)_/_0.08)_0%,transparent_60%)] z-0" />
+      {/* 4. تأثير الهالة المركزية لتركيز النظر خلف النص تماماً */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)_/_0.15)_0%,transparent_50%)] z-0" />
 
-      {/* --- المحتوى الرئيسي --- */}
+      {/* --- المحتوى الرئيسي - أمام الخلفية --- */}
       <div className="container relative z-10 mx-auto text-center space-y-16">
         <div className="space-y-8">
-          <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-primary/10 border border-primary/20 text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary animate-reveal shadow-2xl backdrop-blur-md">
+          <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-primary/10 border border-primary/20 text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary animate-reveal shadow-2xl backdrop-blur-md mx-auto">
             <Zap size={16} className="animate-pulse" />
             Neural Intelligence Hub
           </div>
@@ -110,8 +121,8 @@ export const Hero = () => {
             )}>
               {mounted ? t("hero.title") : "SIDRA"}
             </h1>
-            {/* لمعة خلف العنوان لزيادة الوضوح والجمال */}
-            <div className="absolute inset-0 bg-primary/20 blur-[100px] -z-10 rounded-full scale-150 opacity-50" />
+            {/* لمعة خلف العنوان لزيادة الوضوح والجمال وتأكيد أن الخطوط وراءه */}
+            <div className="absolute inset-0 bg-primary/25 blur-[120px] -z-10 rounded-full scale-150 opacity-70 animate-pulse-soft" />
           </div>
           
           <div className="min-h-[5rem] max-w-5xl mx-auto px-6">
