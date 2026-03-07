@@ -129,7 +129,7 @@ export const Hero = () => {
           </div>
           
           <div className="min-h-[3rem] md:min-h-[5rem] max-w-4xl mx-auto px-6">
-            <p className="text-[clamp(1rem,2.5vw,1.7rem)] text-foreground/90 leading-relaxed font-alexandria font-medium tracking-tight italic">
+            <p className="text-[clamp(1rem,2.5vw,1.35rem)] text-foreground/80 leading-relaxed font-alexandria font-medium tracking-tight italic opacity-90">
               {displayText}
               <span className="inline-block w-[3px] md:w-[5px] h-[1.1em] bg-primary/70 mx-1 animate-pulse align-middle" />
             </p>
