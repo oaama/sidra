@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -8,8 +9,9 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export const Hero = () => {
-  const { t, language, subtitle } = useLanguage();
+  const { t, language } = useLanguage();
   const title = t("hero.title");
+  const subtitle = t("hero.subtitle");
   
   const [displayText, setDisplayText] = useState("");
   const [isInView, setIsInView] = useState(false);
@@ -31,7 +33,7 @@ export const Hero = () => {
   }, []);
 
   useEffect(() => {
-    if (!isInView) {
+    if (!isInView || !subtitle) {
       setDisplayText("");
       return;
     }
@@ -61,7 +63,6 @@ export const Hero = () => {
       <div className="container relative z-10 mx-auto text-center space-y-8 md:space-y-12 overflow-visible">
         <div className="space-y-4 md:space-y-8">
           <div className="animate-reveal">
-            {/* استخدام clamp لضمان بقاء النص في سطر واحد ووضوح تام دون اختفاء أجزاء منه */}
             <h1 className={cn(
               "font-alexandria font-bold tracking-tighter leading-tight max-w-none mx-auto whitespace-nowrap px-4 mb-4",
               "text-[clamp(1.5rem,8vw,6rem)]", 
