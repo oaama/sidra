@@ -2,8 +2,8 @@ export const translations: any = {
   en: {
     nav: {
       home: "Home",
-      about: "Narrative",
-      services: "Architectures",
+      about: "The Narrative",
+      services: "Neural Architectures",
       philosophy: "Philosophy",
       contact: "Sync",
       login: "Login",
@@ -21,7 +21,7 @@ export const translations: any = {
     },
     hero: {
       title: "Welcome to SIDRA",
-      subtitle: "SIDRA is a high-velocity AI marketing agency where strategic resilience meets neural precision to redefine human-brand connection.",
+      subtitle: "An integrated digital agency powered by AI, bridging the gap between global market demands and the untapped potential of high-velocity youth.",
       cta: "Initialize Partnership",
       stats: {
         nodes: "Active Nodes",
@@ -31,7 +31,7 @@ export const translations: any = {
     },
     manifesto: {
       title: "The SIDRA Manifesto",
-      content: "We believe marketing is a living intelligence. Like the Sidra tree, our architectures provide a protective canopy for brands to flourish amidst digital noise.",
+      content: "We believe marketing is a living intelligence. Like the Sidra tree, our architectures provide a protective canopy for brands to flourish, bridging the gap between commercial growth and social development.",
       values: {
         resilience: "Resilience",
         resilience_desc: "Rooted in biological intelligence to withstand digital entropy.",
@@ -45,31 +45,31 @@ export const translations: any = {
     },
     about: {
       title: "The SIDRA Narrative",
-      subtitle: "Synthesizing biological wisdom with neural precision to architect the future of marketing.",
-      story_title: "Our Genesis",
-      story_content: "SIDRA was born from a vision to transcend traditional marketing boundaries. Inspired by the resilience of the Sidra tree, we've built an agency that thrives on complexity and delivers clarity through advanced AI architectures.",
-      mission_title: "Our Mission",
-      mission_content: "To empower brands through high-velocity AI architectures that bridge the gap between human intuition and machine velocity, ensuring sustainable growth in an evolving digital landscape.",
-      vision_title: "Our Vision",
-      vision_content: "To become the global standard for neural-driven marketing, where every strategy is a perfect synthesis of data integrity and creative brilliance.",
-      rooted_wisdom: "Rooted Wisdom",
-      quote: "Intelligence is the resolution of uncertainty. Branding is the architecture of trust. We unify both through the SIDRA Matrix.",
-      velocity_title: "Our Velocity",
-      velocity_content: "We operate at the intersection of data integrity and creative speed.",
-      cta_title: "Ready to Synchronize Your Brand?",
-      cta_subtitle: "Join the global network of SIDRA nodes and accelerate your strategic growth today."
+      subtitle: "Synthesizing cultural wisdom with AI precision to architect the future of global marketing and youth empowerment.",
+      story_title: "The Genesis",
+      story_content: "SIDRA was born from a vision to resolve two critical gaps: the commercial struggle of brands to adapt to diverse cultures, and the disconnect between academic potential and market reality. We are the bridge.",
+      mission_title: "Commercial Logic (B2B)",
+      mission_content: "Providing AI-backed cultural auditing and adaptation, ensuring advertising messages resonate deeply across dialects and borders with maximum ROI.",
+      vision_title: "Social Impact",
+      vision_content: "Transforming the potential of students and graduates into a high-level workforce through real-world friction and advanced evaluation platforms.",
+      rooted_wisdom: "Integrated Vision",
+      quote: "Intelligence is the resolution of uncertainty. We resolve the uncertainty of market entry and the uncertainty of career paths simultaneously.",
+      velocity_title: "Neural Synergy",
+      velocity_content: "Operating at the intersection of AI cultural analysis and human creative velocity.",
+      cta_title: "Ready to Synchronize Your Growth?",
+      cta_subtitle: "Join the global network of SIDRA nodes and accelerate your strategic expansion today."
     },
     services: {
       title: "Neural Architectures",
-      subtitle: "A comprehensive cognitive hub supporting every stage of your brand's evolution.",
-      freelance: "Expert Nodes",
-      freelance_desc: "Connect with elite strategists who speak the language of both humans and machines.",
-      academy: "Cognitive Training",
-      academy_desc: "Master the convergence of creativity and computation through specialized courses.",
-      market: "Neural Assets",
-      market_desc: "Acquire high-performance AI-generated marketing assets for immediate deployment.",
-      council: "The Oracle",
-      council_desc: "Governance models designed for the modern digital economy."
+      subtitle: "A comprehensive cognitive hub powered by specialized AI tools for global reach and talent incubation.",
+      freelance: "Cultural AI Audit",
+      freelance_desc: "Analyze and adapt campaigns to fit local cultures and dialects with precision using Sidra's Audit AI.",
+      academy: "Sidra Hub",
+      academy_desc: "The connection node between corporations and elite student talents using gamified evaluation systems.",
+      market: "Sponsor Kit",
+      market_desc: "Automated sponsorship proposal generator and matching system for high-impact events.",
+      council: "Sidra Chatbot",
+      council_desc: "Intelligent conversational agents tuned to local dialects to drive massive sales conversion."
     },
     philosophy: {
       title: "The Alchemy of Intelligence",
@@ -168,7 +168,7 @@ export const translations: any = {
       privacy: "Privacy Protocol",
       terms: "Terms of Synthesis",
       cookies: "Cookie Buffers",
-      tagline: "Synthesizing biological wisdom with neural precision. We build bridges between human intelligence and machine velocity.",
+      tagline: "Integrated Digital Agency bridging culture and market. Rooted in wisdom, driven by AI.",
       protocols: "Protocols"
     },
     legal: {
@@ -182,7 +182,7 @@ export const translations: any = {
     nav: {
       home: "الرئيسية",
       about: "القصة",
-      services: "المعماريات",
+      services: "المعماريات العصبية",
       philosophy: "الفلسفة",
       contact: "اتصال",
       login: "دخول",
@@ -200,7 +200,7 @@ export const translations: any = {
     },
     hero: {
       title: "مرحباً في سدرة",
-      subtitle: "سدرة هي وكالة تسويق ذكاء اصطناعي عالية السرعة، حيث تلتقي المرونة الاستراتيجية بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة التجارية.",
+      subtitle: "وكالة رقمية متكاملة مدعومة بالذكاء الاصطناعي، تجسر الفجوة بين متطلبات السوق العالمية والإمكانات غير المحدودة للشباب المبدع.",
       cta: "بدء الشراكة",
       stats: {
         nodes: "عقدة نشطة",
@@ -210,7 +210,7 @@ export const translations: any = {
     },
     manifesto: {
       title: "بيان سدرة",
-      content: "نؤمن أن التسويق هو ذكاء حي متجدد. تماماً كشجرة السدرة، توفر معمارياتنا مظلة واقية للعلامات التجارية لتزدهر وسط الضجيج الرقمي.",
+      content: "نؤمن أن التسويق هو ذكاء حي متجدد. تماماً كشجرة السدرة، توفر معمارياتنا مظلة واقية للعلامات التجارية لتزدهر، جالبةً التوازن بين النمو التجاري والتطور المجتمعي.",
       values: {
         resilience: "الصمود",
         resilience_desc: "متجذر في الذكاء البيولوجي لمقاومة فوضى النظم الرقمية.",
@@ -224,31 +224,31 @@ export const translations: any = {
     },
     about: {
       title: "قصة سدرة",
-      subtitle: "توليف الحكمة البيولوجية بالدقة العصبية لرسم مستقبل التسويق.",
-      story_title: "نشأتنا",
-      story_content: "ولدت سدرة من رؤية لتجاوز حدود التسويق التقليدي. مستلهمين من صمود شجرة السدرة، بنينا وكالة تزدهر في التعقيد وتقدم الوضوح من خلال معماريات ذكاء اصطناعي متطورة.",
-      mission_title: "مهمتنا",
-      mission_content: "تمكين العلامات التجارية من خلال معماريات ذكاء اصطناعي عالية السرعة تجسر الفجوة بين الحدس البشري وسرعة الآلة، مما يضمن نمواً مستداماً في المشهد الرقمي المتطور.",
-      vision_title: "رؤيتنا",
-      vision_content: "أن نصبح المعيار العالمي للتسويق المدفوع عصبياً، حيث تكون كل استراتيجية توليفاً مثالياً لنزاهة البيانات والبراعة الإبداعية.",
-      rooted_wisdom: "حكمة متجذرة",
-      quote: "الذكاء هو حل عدم اليقين. العلامة التجارية هي هندسة الثقة. نحن نوحد الاثنين من خلال مصفوفة سدرة.",
-      velocity_title: "سرعتنا الفائقة",
-      velocity_content: "نحن نعمل في نقطة التقاء نزاهة البيانات والسرعة الإبداعية.",
-      cta_title: "هل أنت جاهز لمزامنة علامتك التجارية؟",
-      cta_subtitle: "انضم إلى شبكة سدرة العالمية وعزز نموك الاستراتيجي اليوم."
+      subtitle: "توليف الحكمة الثقافية بدقة الذكاء الاصطناعي لرسم مستقبل التسويق العالمي وتمكين الشباب.",
+      story_title: "النشأة",
+      story_content: "ولدت سدرة من رؤية لسد فجوتين حرجتين: معاناة العلامات التجارية في التكيف الثقافي، والانفصال بين الإمكانات الأكاديمية وواقع السوق. نحن الجسر.",
+      mission_title: "الجانب التجاري (B2B)",
+      mission_content: "تقديم تدقيق وتكيف ثقافي مدعوم بالذكاء الاصطناعي، لضمان وصول الرسائل الإعلانية بعمق عبر اللهجات والحدود مع أقصى عائد على الاستثمار.",
+      vision_title: "الأثر المجتمعي",
+      vision_content: "تحويل طاقات الطلاب والخريجين إلى قوة عاملة رفيعة المستوى من خلال الاحتكاك الحقيقي ومنصات التقييم المتقدمة.",
+      rooted_wisdom: "رؤية متكاملة",
+      quote: "الذكاء هو حل عدم اليقين. نحن نحل عدم اليقين في دخول الأسواق وعدم اليقين في المسارات المهنية في آن واحد.",
+      velocity_title: "التآزر العصبي",
+      velocity_content: "نعمل في نقطة تقاطع التحليل الثقافي للذكاء الاصطناعي والسرعة الإبداعية البشرية.",
+      cta_title: "هل أنت جاهز لمزامنة نموك؟",
+      cta_subtitle: "انضم إلى شبكة سدرة العالمية وعزز توسعك الاستراتيجي اليوم."
     },
     services: {
       title: "المعماريات العصبية",
-      subtitle: "مركز إدراكي شامل يدعم كل مرحلة من مراحل تطور علامتك التجارية.",
-      freelance: "العقد الخبيرة",
-      freelance_desc: "تواصل مع نخبة من الاستراتيجيين الذين يدمجون بين الفكر البشري وسرعة الآلة.",
-      academy: "التدريب الإدراكي",
-      academy_desc: "أتقن نقطة التقاء الإبداع بالحوسبة من خلال مسارات تعليمية متطورة.",
-      market: "الأصول العصبية",
-      market_desc: "احصل على أصول تسويقية فائقة الدقة مولدة بالذكاء الاصطناعي للنشر الفوري.",
-      council: "الأوراكل",
-      council_desc: "نماذج حوكمة مصممة خصيصاً للاقتصاد الرقمي الحديث."
+      subtitle: "مركز إدراكي شامل مدعوم بأدوات ذكاء اصطناعي متخصصة للوصول العالمي واحتضان المواهب.",
+      freelance: "التدقيق الثقافي (AI)",
+      freelance_desc: "تحليل وتكييف الحملات لتناسب الثقافات واللهجات المحلية بدقة متناهية باستخدام أداة Sidra Audit AI.",
+      academy: "منصة سدرة (Hub)",
+      academy_desc: "حلقة الوصل بين الشركات ونخبة المواهب الطلابية باستخدام أنظمة تقييم تفاعلية متطورة.",
+      market: "منشئ الرعاية",
+      market_desc: "أداة ذكية لتوليد مقترحات الرعاية والبحث عن الرعاة المحتملين للفعاليات الكبرى.",
+      council: "بوت سدرة الذكي",
+      council_desc: "مساعدون أذكياء يتحدثون بلهجة وثقافة العميل لزيادة معدلات التحويل وإتمام المبيعات بفعالية."
     },
     philosophy: {
       title: "خيمياء الذكاء",
@@ -347,7 +347,7 @@ export const translations: any = {
       privacy: "بروتوكول الخصوصية",
       terms: "شروط التوليف",
       cookies: "حواجز الكوكيز",
-      tagline: "توليف الحكمة البيولوجية بالدقة العصبية الفائقة. نحن نبني الجسور بين الذكاء البشري وسرعة الآلة.",
+      tagline: "وكالة رقمية متكاملة تجسر الفجوة بين الثقافة والسوق. حكمة متجذرة، يقودها الذكاء الاصطناعي.",
       protocols: "البروتوكولات"
     },
     legal: {
