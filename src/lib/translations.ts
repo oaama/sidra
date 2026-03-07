@@ -278,5 +278,137 @@ export const translations: any = {
       terms_content: "من خلال التفاعل مع معماريات سدرة، فإنك توافق على بروتوكولات الشفافية الخوارزمية والالتزام المهني لدينا.",
       cookies_content: "نحن نستخدم حواجز كوكيز خفيفة لتحسين رابطك العصبي وتوفير تجربة واجهة سلسة ومخصصة."
     }
+  },
+  es: {
+    nav: {
+      home: "Inicio",
+      about: "Narrativa",
+      services: "Arquitecturas",
+      philosophy: "Filosofía",
+      contact: "Sincronización",
+      login: "Ingresar",
+      register: "Inicializar",
+      dashboard: "Tablero Neural",
+      marketplace: "Almacén de Activos",
+      academy: "Laboratorio Neural",
+      freelance: "Red de Expertos",
+      profile: "Identidad",
+      tasks: "Campañas",
+      settings: "Búfer",
+      logout: "Terminar",
+      admin: "Control Central",
+      notifications: "Señales"
+    },
+    hero: {
+      title: "Raíces Algorítmicas, Crecimiento Estratégico",
+      subtitle: "SIDRA es una agencia de marketing de IA de alta velocidad donde la resiliencia estratégica se une a la precisión neural.",
+      cta: "Inicializar Asociación"
+    },
+    footer: {
+      rights: "SIDRA",
+      privacy: "Protocolo de Privacidad",
+      terms: "Términos de Síntesis",
+      cookies: "Búfer de Cookies",
+      tagline: "Sintetizando sabiduría biológica con precisión neural."
+    }
+  },
+  fr: {
+    nav: {
+      home: "Accueil",
+      about: "Narrative",
+      services: "Architectures",
+      philosophy: "Philosophie",
+      contact: "Synchro",
+      login: "Connexion",
+      register: "Initialiser",
+      dashboard: "Tableau Neural",
+      marketplace: "Boutique d'Actifs",
+      academy: "Lab Neural",
+      freelance: "Réseau d'Experts",
+      profile: "Identité",
+      tasks: "Campagnes",
+      settings: "Buffer",
+      logout: "Terminer",
+      admin: "Contrôle Central",
+      notifications: "Signaux"
+    },
+    hero: {
+      title: "Racines Algorithmiques, Croissance Stratégique",
+      subtitle: "SIDRA est une agence de marketing IA à haute vélocité où la résilience stratégique rencontre la précision neurale.",
+      cta: "Initialiser le Partenariat"
+    },
+    footer: {
+      rights: "SIDRA",
+      privacy: "Protocole de Confidentialité",
+      terms: "Conditions de Synthèse",
+      cookies: "Buffers de Cookies",
+      tagline: "Synthétiser la sagesse biologique avec la précision neurale."
+    }
+  },
+  de: {
+    nav: {
+      home: "Home",
+      about: "Narrative",
+      services: "Architekturen",
+      philosophy: "Philosophie",
+      contact: "Sync",
+      login: "Anmelden",
+      register: "Initialisieren",
+      dashboard: "Neurales Board",
+      marketplace: "Asset-Shop",
+      academy: "Neurales Labor",
+      freelance: "Experten-Netzwerk",
+      profile: "Identität",
+      tasks: "Kampagnen",
+      settings: "Puffer",
+      logout: "Beenden",
+      admin: "Zentralkontrolle",
+      notifications: "Signale"
+    },
+    hero: {
+      title: "Algorithmische Wurzeln, Strategisches Wachstum",
+      subtitle: "SIDRA ist eine Hochgeschwindigkeits-KI-Marketingagentur, in der strategische Resilienz auf neuronale Präzision trifft.",
+      cta: "Partnerschaft Initialisieren"
+    },
+    footer: {
+      rights: "SIDRA",
+      privacy: "Datenschutzprotokoll",
+      terms: "Synthesebedingungen",
+      cookies: "Cookie-Puffer",
+      tagline: "Biologische Weisheit mit neuronaler Präzision synthetisieren."
+    }
+  },
+  zh: {
+    nav: {
+      home: "首页",
+      about: "叙事",
+      services: "架构",
+      philosophy: "哲学",
+      contact: "同步",
+      login: "登录",
+      register: "初始化",
+      dashboard: "神经板",
+      marketplace: "资产商店",
+      academy: "神经实验室",
+      freelance: "专家网络",
+      profile: "身份",
+      tasks: "营销活动",
+      settings: "缓冲",
+      logout: "终止",
+      admin: "核心控制",
+      notifications: "信号"
+    },
+    hero: {
+      title: "算法根基，战略增长",
+      subtitle: "SIDRA 是一家高速人工智能营销机构，战略韧性与神经精准度在此交汇。",
+      cta: "初始化合伙关系"
+    },
+    footer: {
+      rights: "SIDRA",
+      privacy: "隐私协议",
+      terms: "综合条款",
+      cookies: "Cookie 缓冲",
+      tagline: "将生物智慧与神经精准度相结合。"
+    }
   }
 };
