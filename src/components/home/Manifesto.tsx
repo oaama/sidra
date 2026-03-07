@@ -1,48 +1,54 @@
-
 "use client";
 
 import React from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { TreeDeciduous, Heart, Shield, Zap } from "lucide-react";
+import { TreeDeciduous, Shield, Zap, Cpu, ArrowUpRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 export const Manifesto = () => {
   const { t } = useLanguage();
 
   const values = [
-    { icon: TreeDeciduous, title: "Resilience", desc: "Built to last across generations." },
-    { icon: Heart, title: "Compassion", desc: "A platform focused on human growth." },
-    { icon: Shield, title: "Integrity", desc: "Transparent, secure, and decentralized." },
-    { icon: Zap, title: "Innovation", desc: "Leading the future of professional work." }
+    { icon: TreeDeciduous, title: "Resilience", desc: "Rooted in biological intelligence to withstand digital entropy." },
+    { icon: Cpu, title: "Efficiency", desc: "Algorithmic precision optimized for maximum neural throughput." },
+    { icon: Shield, title: "Integrity", desc: "Absolute transparency in data ethics and decentralized governance." },
+    { icon: Zap, title: "Velocity", desc: "Real-time synthesis of market signals for immediate brand growth." }
   ];
 
   return (
-    <section className="bg-muted/30 py-24 sm:py-32">
+    <section className="bg-muted/30 py-24 sm:py-32 relative overflow-hidden">
       <div className="container mx-auto px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl lg:text-center">
-          <h2 className="text-base font-semibold leading-7 text-primary">Our Core</h2>
-          <p className="mt-2 font-headline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        <div className="mx-auto max-w-3xl lg:text-center space-y-6">
+          <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-primary">The Silicon Sidra</h2>
+          <p className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl leading-tight">
             {t("manifesto.title")}
           </p>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
+          <p className="mt-6 text-xl leading-relaxed text-muted-foreground font-light">
             {t("manifesto.content")}
           </p>
         </div>
+        
         <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
-          <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-4">
-            {values.map((v) => (
-              <div key={v.title} className="flex flex-col items-center text-center">
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white shadow-lg">
-                  <v.icon className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <dt className="text-xl font-bold leading-7 text-foreground">
-                  {v.title}
-                </dt>
-                <dd className="mt-1 flex flex-auto flex-col text-base leading-7 text-muted-foreground">
-                  <p className="flex-auto">{v.desc}</p>
-                </dd>
-              </div>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v, i) => (
+              <Card key={i} className="glass-card hover-lift border-none group cursor-default">
+                <CardContent className="pt-8 text-center space-y-4">
+                  <div className="mx-auto h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                    <v.icon className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground">
+                    {v.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {v.desc}
+                  </p>
+                  <div className="pt-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <ArrowUpRight className="h-5 w-5 text-primary" />
+                  </div>
+                </CardContent>
+              </Card>
             ))}
-          </dl>
+          </div>
         </div>
       </div>
     </section>
