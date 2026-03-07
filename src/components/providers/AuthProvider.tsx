@@ -1,5 +1,5 @@
 
-"use client";
+'use client';
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { GlobalRole, User } from "@/lib/types";
@@ -11,7 +11,7 @@ interface AuthContextType {
   login: (email: string, name?: string, role?: GlobalRole) => void;
   register: (name: string, email: string, role: GlobalRole) => void;
   logout: () => void;
-  updateUserRole: (role: GlobalRole) => void;
+  updateUser: (data: Partial<User>) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -22,7 +22,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const router = useRouter();
 
   useEffect(() => {
-    // محاكاة جلب بيانات المستخدم من localStorage عند التحميل
     const savedUser = localStorage.getItem("sidra-user");
     if (savedUser) {
       setUser(JSON.parse(savedUser));
@@ -31,15 +30,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = (email: string, name: string = "User", role: GlobalRole = GlobalRole.FREELANCER) => {
-    const newUser: User = { id: "mock-id-" + Date.now(), email, name, role };
+    const newUser: User = { 
+      id: "mock-id-" + Date.now(), 
+      email, 
+      name, 
+      role,
+      bio: "Synthesizing professional excellence in the SIDRA ecosystem.",
+      location: "Global Neural Hub"
+    };
     setUser(newUser);
     localStorage.setItem("sidra-user", JSON.stringify(newUser));
   };
 
   const register = (name: string, email: string, role: GlobalRole) => {
-    const newUser: User = { id: "mock-id-" + Date.now(), name, email, role };
-    setUser(newUser);
-    localStorage.setItem("sidra-user", JSON.stringify(newUser));
+    login(email, name, role);
   };
 
   const logout = () => {
@@ -48,16 +52,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     router.push("/");
   };
 
-  const updateUserRole = (role: GlobalRole) => {
+  const updateUser = (data: Partial<User>) => {
     if (user) {
-      const updatedUser = { ...user, role };
+      const updatedUser = { ...user, ...data };
       setUser(updatedUser);
       localStorage.setItem("sidra-user", JSON.stringify(updatedUser));
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUserRole }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

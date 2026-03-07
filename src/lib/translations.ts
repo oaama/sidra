@@ -7,17 +7,17 @@ export const translations: any = {
       philosophy: "Philosophy",
       contact: "Contact",
       login: "Login",
-      register: "Get Started",
-      dashboard: "Dashboard",
+      register: "Initialize",
+      dashboard: "Neural Board",
       marketplace: "Asset Store",
-      academy: "AI Lab",
+      academy: "Neural Lab",
       freelance: "Talent Network",
-      profile: "Profile",
+      profile: "Identity",
       tasks: "Campaigns",
-      settings: "Settings",
-      logout: "Logout",
-      admin: "Admin Panel",
-      notifications: "Notifications"
+      settings: "Buffer",
+      logout: "Terminate",
+      admin: "Core Control",
+      notifications: "Signals"
     },
     hero: {
       title: "Algorithmic Roots, Transcendent Growth",
@@ -31,11 +31,11 @@ export const translations: any = {
     services: {
       title: "Neural Architectures",
       subtitle: "A comprehensive cognitive ecosystem supporting every stage of your brand's evolution.",
-      freelance: "Growth Hackers",
+      freelance: "Neural Nodes",
       freelance_desc: "Connect with elite strategists who speak the language of both humans and machines.",
-      academy: "AI Training Lab",
+      academy: "Cognitive Training",
       academy_desc: "Master the convergence of creativity and computation through specialized courses.",
-      market: "Digital Assets",
+      market: "Neural Assets",
       market_desc: "Acquire high-performance AI-generated marketing assets for immediate deployment.",
       council: "The Oracle",
       council_desc: "Governance models designed for the post-human economy."
@@ -47,11 +47,11 @@ export const translations: any = {
       tree_desc: "The Sidra tree is our geometric template. Its roots represent 'Deep Data', its trunk is the 'Robust Infrastructure', and its fruit is the 'Optimized ROI'. We mirror nature's resilience in our silicon frameworks.",
       pillars: "Our Scientific Axioms",
       p1_title: "Recursive Resilience",
-      p1_desc: "Building self-optimizing systems that thrive in the heat of competition, much like the desert-born Sidra.",
+      p1_desc: "Building self-optimizing systems that thrive in the heat of competition.",
       p2_title: "Neural Decentralization",
-      p2_desc: "Distributing intelligence across the network to avoid the entropy of central authority.",
+      p2_desc: "Distributing intelligence across the network to avoid central entropy.",
       p3_title: "Transcendent Knowledge",
-      p3_desc: "Synthesizing human intuition with algorithmic velocity for absolute clarity."
+      p3_desc: "Synthesizing human intuition with algorithmic velocity."
     },
     contact: {
       title: "Sync with SIDRA",
@@ -71,7 +71,7 @@ export const translations: any = {
       stats: {
         tasks: "Active Campaigns",
         wallet: "Compute Credits",
-        projects: "Neural Nodes"
+        projects: "Linked Nodes"
       },
       activity: "Recent Pulses"
     },
@@ -80,78 +80,88 @@ export const translations: any = {
       mark_all_read: "Acknowledge All",
       empty: "The frequency is clear.",
       types: {
-        task: "Campaign Pulse",
+        task: "Pulse Update",
         message: "Neural Link",
-        system: "System Synthesis",
+        system: "Core Sync",
         payment: "Credit Influx"
       }
+    },
+    tasks: {
+      title: "Neural Campaigns",
+      add: "New Pulse",
+      todo: "Buffer",
+      in_progress: "Processing",
+      completed: "Synchronized",
+      priority: "Intensity",
+      high: "Critical",
+      medium: "Standard",
+      low: "Background",
+      deadline: "Sync Date"
+    },
+    freelance: {
+      title: "Talent Network",
+      subtitle: "Collaborate with specialized neural nodes in the SIDRA ecosystem.",
+      post_job: "Request Node",
+      apply: "Connect",
+      job_title: "Objective Title",
+      budget: "Allocation",
+      location: "Node Origin",
+      description: "Functional Requirements",
+      submit_job: "Transmit Request"
     }
   },
   ar: {
     nav: {
       home: "الرئيسية",
-      services: "الخدمات",
+      services: "المعماريات",
       philosophy: "الفلسفة",
-      contact: "اتصل بنا",
-      login: "تسجيل الدخول",
-      register: "ابدأ الآن",
-      dashboard: "لوحة التحكم",
+      contact: "اتصال",
+      login: "دخول",
+      register: "بدء التزامن",
+      dashboard: "اللوحة العصبية",
       marketplace: "مخزن الأصول",
-      academy: "مختبر الذكاء",
+      academy: "المختبر العصبي",
       freelance: "شبكة المواهب",
-      profile: "الملف الشخصي",
+      profile: "الهوية",
       tasks: "الحملات",
       settings: "الإعدادات",
-      logout: "تسجيل الخروج",
-      admin: "لوحة الإدارة",
+      logout: "إنهاء الجلسة",
+      admin: "تحكم النواة",
       notifications: "الإشارات"
     },
     hero: {
-      title: "جذور خوارزمية، نمو متجاوز للمألوف",
-      subtitle: "سدرة هي وعي تسويقي مدفوع بالذكاء الاصطناعي، حيث تلتقي الحكمة العتيقة بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة التجارية.",
+      title: "جذور خوارزمية، نمو متجاوز",
+      subtitle: "سدرة هي وعي تسويقي مدفوع بالذكاء الاصطناعي، حيث تلتقي الحكمة العتيقة بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة.",
       cta: "بدء التزامن"
     },
     manifesto: {
       title: "بيان السدرة السيليكونية",
-      content: "نؤمن أن التسويق ليس مصنعاً، بل منظومة حيوية. تماماً كشجرة السدرة، توفر خوارزمياتنا مظلة واقية للعلامات التجارية لتزدهر وسط فوضى الضجيج الرقمي."
+      content: "نؤمن أن التسويق ليس مصنعاً، بل منظومة حيوية. تماماً كشجرة السدرة، توفر خوارزمياتنا مظلة واقية للعلامات التجارية لتزدهر."
     },
     services: {
       title: "المعماريات العصبية",
-      subtitle: "منظومة إدراكية شاملة تدعم كل مرحلة من مراحل تطور علامتك التجارية.",
-      freelance: "مخترقو النمو",
-      freelance_desc: "تواصل مع نخبة من الاستراتيجيين الذين يتحدثون لغة البشر والآلات بطلاقة.",
-      academy: "مختبر التدريب",
-      academy_desc: "أتقن نقطة التقاء الإبداع بالحوسبة من خلال دورات متخصصة وعميقة.",
-      market: "الأصول الرقمية",
-      market_desc: "احصل على أصول تسويقية عالية الأداء مولدة بالذكاء الاصطناعي وجاهزة للنشر.",
+      subtitle: "منظومة إدراكية شاملة تدعم كل مرحلة من مراحل تطور علامتك.",
+      freelance: "العقد العصبية",
+      freelance_desc: "تواصل مع نخبة من الاستراتيجيين الذين يتحدثون لغة البشر والآلات.",
+      academy: "التدريب الإدراكي",
+      academy_desc: "أتقن نقطة التقاء الإبداع بالحوسبة من خلال دورات متخصصة.",
+      market: "الأصول العصبية",
+      market_desc: "احصل على أصول تسويقية عالية الأداء مولدة بالذكاء الاصطناعي.",
       council: "الأوراكل",
       council_desc: "نماذج حوكمة مصممة لاقتصاد ما بعد الإنسان."
     },
     philosophy: {
       title: "خيمياء الذكاء",
       subtitle: "حيث تلتقي فوضى الأسواق بنظام الهندسة العصبية.",
-      tree_metaphor: "المخططات البيولوجية للذكاء الاصطناعي",
-      tree_desc: "شجرة السدرة هي قالبنا الهندسي. جذورها تمثل 'البيانات العميقة'، جذعها هو 'البنية التحتية الصلبة'، وثمارها هي 'العائد الأمثل'. نحن نحاكي صمود الطبيعة في هياكلنا السيليكونية.",
+      tree_metaphor: "المخططات البيولوجية للذكاء",
+      tree_desc: "شجرة السدرة هي قالبنا الهندسي. جذورها تمثل 'البيانات العميقة'، وجذعها هو 'البنية التحتية الصلبة'.",
       pillars: "مسلماتنا العلمية",
       p1_title: "الصمود العودي",
-      p1_desc: "بناء أنظمة ذاتية التحسين تزدهر في حرارة المنافسة، تماماً مثل سدرة الصحراء.",
+      p1_desc: "بناء أنظمة ذاتية التحسين تزدهر في حرارة المنافسة.",
       p2_title: "اللامركزية العصبية",
-      p2_desc: "توزيع الذكاء عبر الشبكة لتجنب انحلال السلطة المركزية وفوضاها.",
+      p2_desc: "توزيع الذكاء عبر الشبكة لتجنب انحلال السلطة.",
       p3_title: "المعرفة المتجاوزة",
-      p3_desc: "توليف الحدس البشري مع السرعة الخوارزمية للوصول إلى الوضوح المطلق.",
-      pillars_desc: "نحن نؤمن أن 'النظام ينبثق من الفوضى' (Order out of Chaos)، وأن التسويق هو العلم الذي يوجه هذا الانبثاق."
-    },
-    contact: {
-      title: "مزامنة مع سدرة",
-      subtitle: "هل أنت مستعد لتسريع تطور علامتك التجارية؟ لنبني الجسر بين البيانات والمصير.",
-      name: "الهوية البشرية",
-      email: "العنوان الرقمي",
-      message: "مدخلات الاستعلام",
-      send: "إرسال الإشارة",
-      success: "تم نقل البيانات بنجاح!"
-    },
-    footer: {
-      rights: "© 2024 سدرة للتسويق العصبي. متجذرة في السيليكون، تنمو في الضوء."
+      p3_desc: "توليف الحدس البشري مع السرعة الخوارزمية."
     },
     dashboard: {
       welcome: "مرحباً بك مجدداً أيها المشغل",
@@ -159,112 +169,43 @@ export const translations: any = {
       stats: {
         tasks: "الحملات النشطة",
         wallet: "رصيد الحوسبة",
-        projects: "العقد العصبية"
+        projects: "العقد المتصلة"
       },
       activity: "النبضات الأخيرة"
     },
     notifications: {
       title: "الإشارات",
-      mark_all_read: "تأكيد القراءة",
+      mark_all_read: "تأكيد الكل",
       empty: "الترددات هادئة حالياً.",
       types: {
-        task: "نبض الحملة",
+        task: "تحديث النبض",
         message: "رابط عصبي",
-        system: "تخليق النظام",
-        payment: "تدفق الائتمان"
+        system: "تزامن النواة",
+        payment: "تدفق ائتماني"
       }
-    }
-  },
-  es: {
-    nav: {
-      home: "Inicio",
-      services: "Servicios",
-      philosophy: "Filosofía",
-      contact: "Contacto",
-      login: "Acceso",
-      register: "Empezar",
-      dashboard: "Panel",
-      marketplace: "Activos",
-      academy: "Laboratorio AI",
-      freelance: "Red de Talento",
-      profile: "Perfil",
-      tasks: "Campañas",
-      settings: "Ajustes",
-      logout: "Cerrar sesión",
-      notifications: "Señales"
     },
-    philosophy: {
-      title: "La Alquimia de la Inteligencia",
-      subtitle: "Donde el caos de los mercados se encuentra con el orden de la ingeniería neural."
-    }
-  },
-  fr: {
-    nav: {
-      home: "Accueil",
-      services: "Services",
-      philosophy: "Philosophie",
-      contact: "Contact",
-      login: "Connexion",
-      register: "Commencer",
-      dashboard: "Tableau de bord",
-      marketplace: "Actifs",
-      academy: "Laboratoire IA",
-      freelance: "Réseau de Talents",
-      profile: "Profil",
-      tasks: "Campagnes",
-      settings: "Paramètres",
-      logout: "Déconnexion",
-      notifications: "Signaux"
+    tasks: {
+      title: "الحملات العصبية",
+      add: "نبض جديد",
+      todo: "في الانتظار",
+      in_progress: "قيد المعالجة",
+      completed: "تمت المزامنة",
+      priority: "الكثافة",
+      high: "حرج",
+      medium: "قياسي",
+      low: "خلفي",
+      deadline: "تاريخ المزامنة"
     },
-    philosophy: {
-      title: "L'Alchimie de l'Intelligence",
-      subtitle: "Où le chaos des marchés rencontre l'ordre de l'ingénierie neuronale."
-    }
-  },
-  de: {
-    nav: {
-      home: "Startseite",
-      services: "Dienstleistungen",
-      philosophy: "Philosophie",
-      contact: "Kontakt",
-      login: "Anmelden",
-      register: "Loslegen",
-      dashboard: "Dashboard",
-      marketplace: "Assets",
-      academy: "KI-Labor",
-      freelance: "Talent-Netzwerk",
-      profile: "Profil",
-      tasks: "Kampagnen",
-      settings: "Einstellungen",
-      logout: "Abmelden",
-      notifications: "Signale"
-    },
-    philosophy: {
-      title: "Die Alchemie der Intelligenz",
-      subtitle: "Wo das Chaos der Märkte auf die Ordnung der neuronalen Technik trifft."
-    }
-  },
-  zh: {
-    nav: {
-      home: "首页",
-      services: "服务",
-      philosophy: "哲学",
-      contact: "联系我们",
-      login: "登录",
-      register: "立即开始",
-      dashboard: "仪表板",
-      marketplace: "资产库",
-      academy: "AI实验室",
-      freelance: "人才网络",
-      profile: "个人资料",
-      tasks: "营销活动",
-      settings: "设置",
-      logout: "登出",
-      notifications: "信号"
-    },
-    philosophy: {
-      title: "智能炼金术",
-      subtitle: "当市场的混乱遇上神经工程的秩序。"
+    freelance: {
+      title: "شبكة المواهب",
+      subtitle: "تعاون مع عقد عصبية متخصصة في منظومة سدرة.",
+      post_job: "طلب عقدة",
+      apply: "اتصال",
+      job_title: "عنوان الهدف",
+      budget: "التخصيص المالي",
+      location: "مصدر العقدة",
+      description: "المتطلبات الوظيفية",
+      submit_job: "إرسال الطلب"
     }
   }
 };

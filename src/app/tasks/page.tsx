@@ -5,7 +5,7 @@ import React, { useState, useEffect } from "react";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useMockAuth } from "@/components/providers/AuthProvider";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Clock, AlertCircle, Plus, Trash2 } from "lucide-react";
@@ -37,9 +37,8 @@ export default function TasksPage() {
       setTasks(JSON.parse(savedTasks));
     } else {
       const defaultTasks = [
-        { id: 1, title: "Design Landing Page", status: "IN_PROGRESS", priority: "HIGH", deadline: "2024-05-20" },
-        { id: 2, title: "Translate Manifesto", status: "TODO", priority: "MEDIUM", deadline: "2024-05-25" },
-        { id: 3, title: "Code AI Integration", status: "COMPLETED", priority: "HIGH", deadline: "2024-05-15" },
+        { id: 1, title: "Initialize Neural Sync", status: "IN_PROGRESS", priority: "HIGH", deadline: "2024-12-30" },
+        { id: 2, title: "Optimize Campaign Pulse", status: "TODO", priority: "MEDIUM", deadline: "2025-01-05" },
       ];
       setTasks(defaultTasks);
       localStorage.setItem("sidra-tasks", JSON.stringify(defaultTasks));
@@ -74,7 +73,7 @@ export default function TasksPage() {
   };
 
   if (loading || !user) {
-    return <div className="min-h-screen flex items-center justify-center">Loading Tasks...</div>;
+    return <div className="min-h-screen flex items-center justify-center">Loading Campaigns...</div>;
   }
 
   const getStatusIcon = (status: string) => {
@@ -117,7 +116,7 @@ export default function TasksPage() {
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
                       <Label>{t("freelance.job_title")}</Label>
-                      <Input value={newTask.title} onChange={(e) => setNewTask({...newTask, title: e.target.value})} />
+                      <Input value={newTask.title} onChange={(e) => setNewTask({...newTask, title: e.target.value})} placeholder="e.g. Optimized Landing" />
                     </div>
                     <div className="space-y-2">
                       <Label>{t("tasks.priority")}</Label>
@@ -173,9 +172,9 @@ export default function TasksPage() {
                             </span>
                           </div>
                           <div className="flex gap-1 pt-2">
-                            {status !== "TODO" && <Button size="sm" variant="outline" className="h-6 text-[9px] px-2" onClick={() => moveTask(task.id, "TODO")}>Todo</Button>}
-                            {status !== "IN_PROGRESS" && <Button size="sm" variant="outline" className="h-6 text-[9px] px-2" onClick={() => moveTask(task.id, "IN_PROGRESS")}>In Progress</Button>}
-                            {status !== "COMPLETED" && <Button size="sm" variant="outline" className="h-6 text-[9px] px-2" onClick={() => moveTask(task.id, "COMPLETED")}>Complete</Button>}
+                            {status !== "TODO" && <Button size="sm" variant="outline" className="h-6 text-[9px] px-2" onClick={() => moveTask(task.id, "TODO")}>Buffer</Button>}
+                            {status !== "IN_PROGRESS" && <Button size="sm" variant="outline" className="h-6 text-[9px] px-2" onClick={() => moveTask(task.id, "IN_PROGRESS")}>Process</Button>}
+                            {status !== "COMPLETED" && <Button size="sm" variant="outline" className="h-6 text-[9px] px-2" onClick={() => moveTask(task.id, "COMPLETED")}>Sync</Button>}
                           </div>
                         </CardContent>
                       </Card>

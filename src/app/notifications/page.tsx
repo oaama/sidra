@@ -12,7 +12,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
   Bell, 
-  CheckSquare, 
   MessageSquare, 
   AlertTriangle, 
   CreditCard,
@@ -41,10 +40,10 @@ export default function NotificationsPage() {
       setNotifications(JSON.parse(saved));
     } else {
       const defaults = [
-        { id: 1, type: "task", title: "Pulse Completed", desc: "Your neural pulse 'Design Evolution' has been validated by the core.", time: "2 hours ago", read: false },
-        { id: 2, type: "message", title: "Neural Inquiry", desc: "A new cognitive link has been requested by an external entity.", time: "5 hours ago", read: false },
-        { id: 3, type: "system", title: "Core Synthesis", desc: "SIDRA Hub will undergo global synchronization at midnight.", time: "1 day ago", read: true },
-        { id: 4, type: "payment", title: "Credit Influx", desc: "500 Compute Credits have been added to your buffer.", time: "2 days ago", read: true },
+        { id: 1, type: "task", title: "Pulse Completed", desc: "Your neural pulse 'Design Evolution' has been synchronized with the core.", time: "2 hours ago", read: false },
+        { id: 2, type: "message", title: "Neural Inquiry", desc: "A new talent node has requested a link for your campaign.", time: "5 hours ago", read: false },
+        { id: 3, type: "system", title: "Core Sync", desc: "Mainframe will undergo global optimization at 00:00 UTC.", time: "1 day ago", read: true },
+        { id: 4, type: "payment", title: "Credit Influx", desc: "500 Compute Credits have been allocated to your buffer.", time: "2 days ago", read: true },
       ];
       setNotifications(defaults);
       localStorage.setItem("sidra-notifications", JSON.stringify(defaults));
@@ -96,7 +95,7 @@ export default function NotificationsPage() {
                   <Bell className="h-8 w-8" />
                   {t("notifications.title")}
                 </h1>
-                <p className="text-muted-foreground text-sm font-medium">Real-time pulses from the SIDRA ecosystem.</p>
+                <p className="text-muted-foreground text-sm font-medium">Real-time signals from the SIDRA ecosystem.</p>
               </div>
               <Button variant="outline" size="sm" onClick={markAllRead} className="gap-2 border-primary/20 text-primary hover:bg-primary/5">
                 <CheckCheck size={16} />

@@ -9,13 +9,10 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { 
-  LayoutDashboard, 
   CheckSquare, 
-  Wallet, 
   GraduationCap, 
   Users,
   Bell,
-  Briefcase,
   Zap
 } from "lucide-react";
 import { useMockAuth } from "@/components/providers/AuthProvider";
@@ -47,12 +44,12 @@ export default function DashboardPage() {
       const savedJobs = JSON.parse(localStorage.getItem("sidra-jobs") || "[]");
       const completedCount = savedTasks.filter((t: any) => t.status === "COMPLETED").length;
       
-      setStats(prev => ({
-        ...prev,
+      setStats({
         completedTasks: completedCount,
         totalTasks: savedTasks.length,
-        activeProjects: savedJobs.length
-      }));
+        activeProjects: savedJobs.length,
+        computeCredits: 1250 
+      });
     }
   }, [user]);
 
@@ -75,7 +72,6 @@ export default function DashboardPage() {
           <DashboardHeader title={t("dashboard.summary")} user={user} />
 
           <main className="p-4 md:p-8 space-y-6 md:space-y-8 max-w-7xl mx-auto w-full overflow-x-hidden">
-            {/* Real Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               <Card className="bg-primary border-none shadow-lg relative overflow-hidden group">
                 <CardHeader className="pb-2 relative z-10">
@@ -133,7 +129,7 @@ export default function DashboardPage() {
                     <div className="space-y-4">
                       {stats.totalTasks === 0 ? (
                         <div className="text-center py-10 text-muted-foreground text-sm italic">
-                          No recent neural activity detected.
+                          No recent neural activity detected. Add campaigns to start.
                         </div>
                       ) : (
                         [1, 2, 3].map(i => (
@@ -143,7 +139,7 @@ export default function DashboardPage() {
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="text-sm font-medium truncate">
-                                {i === 1 ? 'System: Neural Link established for "Campaign A"' : i === 2 ? 'Academy: Module "Ethics" unlocked.' : 'Market: New asset available in Asset Store.'}
+                                {i === 1 ? 'System: Neural Link established for "Project Alpha"' : i === 2 ? 'Neural Lab: AI Module "Ethics" unlocked.' : 'Asset Store: New high-res model available.'}
                               </p>
                               <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter mt-0.5">{i * 15} minutes ago</p>
                             </div>
@@ -163,35 +159,13 @@ export default function DashboardPage() {
                     </div>
                     <h3 className="font-headline font-bold text-primary">Neural Network</h3>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Connect your consciousness with other {currentRole.toLowerCase()}s in the SIDRA ecosystem.
+                      Connect your consciousness with other specialized nodes in the SIDRA ecosystem.
                     </p>
                     <Button variant="outline" size="sm" className="w-full bg-background/50 border-primary/20 hover:bg-primary hover:text-white">
                       Scan Network
                     </Button>
                   </CardContent>
                   <div className="absolute top-0 right-0 h-24 w-24 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-                </Card>
-                
-                <Card className="border-primary/5 shadow-sm">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Network Status</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="flex items-center gap-2">
-                        <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                        Mainframe
-                      </span>
-                      <span className="text-green-500 font-bold uppercase tracking-tighter">Optimal</span>
-                    </div>
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="flex items-center gap-2">
-                        <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                        AI Engines
-                      </span>
-                      <span className="text-green-500 font-bold uppercase tracking-tighter">Active</span>
-                    </div>
-                  </CardContent>
                 </Card>
               </div>
             </div>
