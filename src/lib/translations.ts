@@ -3,9 +3,9 @@ export const translations: any = {
   en: {
     nav: {
       home: "Home",
-      services: "Services",
+      services: "Architectures",
       philosophy: "Philosophy",
-      contact: "Contact",
+      contact: "Sync",
       login: "Login",
       register: "Initialize",
       dashboard: "Neural Board",
@@ -21,12 +21,12 @@ export const translations: any = {
     },
     hero: {
       title: "Algorithmic Roots, Transcendent Growth",
-      subtitle: "SIDRA is an AI-driven marketing consciousness where ancient wisdom meets neural precision to redefine human-brand connection.",
+      subtitle: "SIDRA is a high-velocity AI marketing ecosystem where biological resilience meets neural precision to redefine human-brand connection.",
       cta: "Initialize Partnership"
     },
     manifesto: {
       title: "The Silicon Sidra Manifesto",
-      content: "We believe marketing is not a factory, but an ecosystem. Like the Sidra tree, our algorithms provide a protective canopy for brands to flourish amidst the entropy of digital noise."
+      content: "We believe marketing is not a factory, but a living ecosystem. Like the Sidra tree, our algorithms provide a protective canopy for brands to flourish amidst the entropy of digital noise."
     },
     services: {
       title: "Neural Architectures",
@@ -52,18 +52,6 @@ export const translations: any = {
       p2_desc: "Distributing intelligence across the network to avoid central entropy.",
       p3_title: "Transcendent Knowledge",
       p3_desc: "Synthesizing human intuition with algorithmic velocity."
-    },
-    contact: {
-      title: "Sync with SIDRA",
-      subtitle: "Ready to accelerate your brand's evolution? Let's bridge the gap between data and destiny.",
-      name: "Human Identity",
-      email: "Digital Address",
-      message: "Input Query",
-      send: "Transmit",
-      success: "Data transmission successful!"
-    },
-    footer: {
-      rights: "© 2024 SIDRA Neural Marketing. Rooted in Silicon, Growing in Light."
     },
     dashboard: {
       welcome: "Welcome back, Operator",
@@ -108,6 +96,24 @@ export const translations: any = {
       location: "Node Origin",
       description: "Functional Requirements",
       submit_job: "Transmit Request"
+    },
+    marketplace: {
+      title: "Asset Store",
+      subtitle: "High-fidelity AI marketing assets for immediate deployment.",
+      search: "Search assets...",
+      buy: "Acquire",
+      categories: {
+        all: "All Assets",
+        visuals: "Visual Synthesis",
+        copy: "Neural Copy",
+        strategy: "Strategic Blueprints"
+      }
+    },
+    academy: {
+      title: "Neural Lab",
+      subtitle: "Accelerate your cognitive evolution through high-level AI training.",
+      enroll: "Initialize Training",
+      courses: "Available Modules"
     }
   },
   ar: {
@@ -131,12 +137,12 @@ export const translations: any = {
     },
     hero: {
       title: "جذور خوارزمية، نمو متجاوز",
-      subtitle: "سدرة هي وعي تسويقي مدفوع بالذكاء الاصطناعي، حيث تلتقي الحكمة العتيقة بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة.",
-      cta: "بدء التزامن"
+      subtitle: "سدرة هي وعي تسويقي عالي السرعة، حيث تلتقي الحكمة العتيقة بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة.",
+      cta: "بدء الشراكة"
     },
     manifesto: {
       title: "بيان السدرة السيليكونية",
-      content: "نؤمن أن التسويق ليس مصنعاً، بل منظومة حيوية. تماماً كشجرة السدرة، توفر خوارزمياتنا مظلة واقية للعلامات التجارية لتزدهر."
+      content: "نؤمن أن التسويق ليس مصنعاً، بل منظومة حيوية حية. تماماً كشجرة السدرة، توفر خوارزمياتنا مظلة واقية للعلامات التجارية لتزدهر وسط فوضى الضجيج الرقمي."
     },
     services: {
       title: "المعماريات العصبية",
@@ -154,14 +160,14 @@ export const translations: any = {
       title: "خيمياء الذكاء",
       subtitle: "حيث تلتقي فوضى الأسواق بنظام الهندسة العصبية.",
       tree_metaphor: "المخططات البيولوجية للذكاء",
-      tree_desc: "شجرة السدرة هي قالبنا الهندسي. جذورها تمثل 'البيانات العميقة'، وجذعها هو 'البنية التحتية الصلبة'.",
+      tree_desc: "شجرة السدرة هي قالبنا الهندسي. جذورها تمثل 'البيانات العميقة'، وجذعها هو 'البنية التحتية الصلبة'، وثمارها هي 'العائد المحسن'.",
       pillars: "مسلماتنا العلمية",
       p1_title: "الصمود العودي",
       p1_desc: "بناء أنظمة ذاتية التحسين تزدهر في حرارة المنافسة.",
       p2_title: "اللامركزية العصبية",
-      p2_desc: "توزيع الذكاء عبر الشبكة لتجنب انحلال السلطة.",
+      p2_desc: "توزيع الذكاء عبر الشبكة لتجنب انحلال السلطة المركزية.",
       p3_title: "المعرفة المتجاوزة",
-      p3_desc: "توليف الحدس البشري مع السرعة الخوارزمية."
+      p3_desc: "توليف الحدس البشري مع السرعة الخوارزمية المتفوقة."
     },
     dashboard: {
       welcome: "مرحباً بك مجدداً أيها المشغل",
@@ -198,7 +204,7 @@ export const translations: any = {
     },
     freelance: {
       title: "شبكة المواهب",
-      subtitle: "تعاون مع عقد عصبية متخصصة في منظومة سدرة.",
+      subtitle: "تعاون مع عقد عصبية متخصصة في منظومة سدرة العالمية.",
       post_job: "طلب عقدة",
       apply: "اتصال",
       job_title: "عنوان الهدف",
@@ -206,6 +212,24 @@ export const translations: any = {
       location: "مصدر العقدة",
       description: "المتطلبات الوظيفية",
       submit_job: "إرسال الطلب"
+    },
+    marketplace: {
+      title: "مخزن الأصول",
+      subtitle: "أصول تسويقية فائقة الدقة مولدة بالذكاء الاصطناعي للنشر الفوري.",
+      search: "البحث عن الأصول...",
+      buy: "استحواذ",
+      categories: {
+        all: "جميع الأصول",
+        visuals: "التوليف البصري",
+        copy: "النصوص العصبية",
+        strategy: "المخططات الاستراتيجية"
+      }
+    },
+    academy: {
+      title: "المختبر العصبي",
+      subtitle: "سرّع تطورك الإدراكي من خلال تدريب رفيع المستوى في الذكاء الاصطناعي.",
+      enroll: "بدء التدريب",
+      courses: "الوحدات المتاحة"
     }
   }
 };
