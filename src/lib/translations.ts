@@ -115,7 +115,7 @@ export const translations: any = {
       courses: "Available Modules"
     },
     footer: {
-      rights: "© 2024 SIDRA. All rights reserved.",
+      rights: "SIDRA",
       privacy: "Privacy Protocol",
       terms: "Terms of Synthesis",
       cookies: "Cookie Buffers",
@@ -238,7 +238,7 @@ export const translations: any = {
       courses: "الوحدات المتاحة"
     },
     footer: {
-      rights: "© 2024 سدرة. جميع الحقوق محفوظة.",
+      rights: "سدرة",
       privacy: "بروتوكول الخصوصية",
       terms: "شروط التوليف",
       cookies: "حواجز الكوكيز",

@@ -30,7 +30,7 @@ export const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
           
-          {/* Brand & Manifesto Section */}
+          {/* Brand & Mission Section */}
           <div className="md:col-span-5 space-y-8">
             <Link href="/" className="flex items-center gap-3 w-fit group">
               <div className="p-2.5 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm">
@@ -57,7 +57,7 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Neural Architectures Links */}
+          {/* Core Hub Links */}
           <div className="md:col-span-3 space-y-8">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary/60 border-b border-primary/10 pb-2 w-fit">
               {t("nav.services")}
@@ -82,10 +82,10 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* System Protocols */}
+          {/* Legal Protocols */}
           <div className="md:col-span-4 space-y-8">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary/60 border-b border-primary/10 pb-2 w-fit">
-              Neural Protocols
+              Protocols
             </h4>
             <ul className="space-y-4">
               {footerLinks.map((link, i) => (
@@ -98,19 +98,19 @@ export const Footer = () => {
             </ul>
             <div className="pt-4">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-green-500/5 border border-green-500/10 text-[10px] font-bold text-green-600/70 uppercase tracking-widest shadow-sm">
-                <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
+                <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
                 Mainframe Online
               </div>
             </div>
           </div>
         </div>
 
-        {/* Legal Bottom Bar */}
-        <div className="pt-10 border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-[11px] text-muted-foreground/60 font-medium uppercase tracking-wider">
-            {t("footer.rights")}
+        {/* Attribution Row */}
+        <div className="pt-10 border-t border-primary/5 flex justify-between items-center">
+          <p className="text-[11px] text-muted-foreground/60 font-bold uppercase tracking-widest">
+            © {new Date().getFullYear()} {t("footer.rights")}
           </p>
-          <div className="flex items-center gap-6 text-[12px] font-bold text-primary/40 uppercase tracking-[0.6em] hover:text-primary transition-colors cursor-default">
+          <div className="text-[14px] font-bold text-primary tracking-[0.8em] uppercase">
             SIDRA
           </div>
         </div>
