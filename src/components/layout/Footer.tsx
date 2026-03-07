@@ -16,7 +16,9 @@ export const Footer = () => {
           
           <div className="md:col-span-5 space-y-8">
             <Link href="/" className="flex items-center gap-3 group">
-              <span className="font-headline text-3xl font-bold tracking-tight text-primary">SIDRA</span>
+              <span className="font-alexandria text-4xl md:text-5xl font-bold tracking-tight text-primary">
+                {t("footer.rights")}
+              </span>
             </Link>
             <p className="text-base text-muted-foreground max-w-sm leading-relaxed font-medium">
               {t("footer.tagline")}

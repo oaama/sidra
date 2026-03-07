@@ -65,7 +65,7 @@ export const Navbar = () => {
         {/* Logo Section */}
         <div className="flex items-center gap-8 md:gap-16">
           <Link href="/" className="flex items-center group relative overflow-visible">
-            <span className="font-alexandria text-3xl md:text-5xl font-bold tracking-tight text-primary transition-all group-hover:scale-105 drop-shadow-sm">
+            <span className="font-alexandria text-4xl md:text-6xl font-bold tracking-tight text-primary transition-all group-hover:scale-105 drop-shadow-sm">
               {t("footer.rights")}
             </span>
             <div className="absolute -bottom-2 left-0 h-1 w-0 bg-primary group-hover:w-full transition-all duration-500 rounded-full" />
@@ -78,7 +78,7 @@ export const Navbar = () => {
                 key={link.href} 
                 href={link.href} 
                 className={cn(
-                  "text-sm xl:text-lg font-bold uppercase tracking-[0.15em] transition-all relative py-3 group",
+                  "text-sm xl:text-xl font-bold uppercase tracking-[0.15em] transition-all relative py-3 group",
                   isActive(link.href) ? "text-primary" : "text-muted-foreground/60 hover:text-primary"
                 )}
               >
@@ -136,13 +136,13 @@ export const Navbar = () => {
           <div className="hidden sm:flex items-center gap-6">
             {!user ? (
               <Link href="/login">
-                <Button className="rounded-[1.5rem] px-8 md:px-14 h-14 md:h-18 font-bold uppercase tracking-[0.1em] text-xs md:text-base shadow-2xl shadow-primary/10 hover:scale-[1.05] transition-transform">
+                <Button className="rounded-[1.5rem] px-8 md:px-14 h-14 md:h-18 font-bold uppercase tracking-[0.1em] text-xs md:text-lg shadow-2xl shadow-primary/10 hover:scale-[1.05] transition-transform">
                   {t("nav.login")}
                 </Button>
               </Link>
             ) : (
               <Link href="/dashboard">
-                <Button variant="outline" className="rounded-[1.5rem] px-8 md:px-14 h-14 md:h-18 font-bold uppercase tracking-[0.1em] text-xs md:text-base border-primary/20 gap-4 hover:bg-primary/5 backdrop-blur-md">
+                <Button variant="outline" className="rounded-[1.5rem] px-8 md:px-14 h-14 md:h-18 font-bold uppercase tracking-[0.1em] text-xs md:text-lg border-primary/20 gap-4 hover:bg-primary/5 backdrop-blur-md">
                   <LayoutDashboard size={20} className="text-primary" />
                   {t("nav.dashboard")}
                 </Button>
@@ -161,7 +161,7 @@ export const Navbar = () => {
               <div className="flex flex-col h-full bg-background/98 backdrop-blur-3xl">
                 <SheetHeader className="p-10 md:p-16 border-b bg-primary/5 text-left rtl:text-right space-y-4">
                   <div className="flex items-center justify-between">
-                    <SheetTitle className="font-alexandria text-4xl md:text-5xl font-bold text-primary">
+                    <SheetTitle className="font-alexandria text-5xl md:text-6xl font-bold text-primary">
                       {t("footer.rights")}
                     </SheetTitle>
                     <SheetClose asChild>
@@ -170,7 +170,7 @@ export const Navbar = () => {
                       </Button>
                     </SheetClose>
                   </div>
-                  <SheetDescription className="text-xs font-medium text-muted-foreground leading-relaxed">
+                  <SheetDescription className="text-sm font-medium text-muted-foreground leading-relaxed">
                     {t("footer.tagline")}
                   </SheetDescription>
                 </SheetHeader>
