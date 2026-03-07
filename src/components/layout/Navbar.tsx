@@ -1,7 +1,6 @@
-
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage, languages, Language } from "@/components/providers/LanguageProvider";
@@ -40,6 +39,11 @@ export const Navbar = () => {
   const { user } = useMockAuth();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const navLinks = [
     { href: "/services", label: t("nav.services") },
@@ -50,6 +54,23 @@ export const Navbar = () => {
   ];
 
   const isActive = (path: string) => pathname === path;
+
+  // Render a simplified or placeholder version until mounted to avoid hydration mismatch
+  if (!mounted) {
+    return (
+      <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl h-20">
+        <div className="container mx-auto flex h-full items-center justify-between px-6">
+          <div className="flex items-center gap-3">
+             <div className="p-2 bg-primary/10 rounded-xl">
+               <TreeDeciduous className="h-7 w-7 text-primary" />
+             </div>
+             <span className="font-headline text-2xl font-bold tracking-tighter text-primary">SIDRA</span>
+          </div>
+          <div className="h-8 w-32 bg-muted animate-pulse rounded-md" />
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl transition-all duration-300">
