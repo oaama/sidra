@@ -59,21 +59,21 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.12),transparent_70%)] animate-pulse-soft" />
       <div className="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/seed/sidra-texture/1920/1080')] opacity-[0.04] pointer-events-none grayscale" />
       
-      <div className="container relative z-10 mx-auto text-center space-y-10 md:space-y-16">
-        <div className="space-y-6 md:space-y-10">
-          <h1 className="animate-reveal font-alexandria text-4xl sm:text-6xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter text-foreground leading-none drop-shadow-sm max-w-none mx-auto whitespace-nowrap px-4">
+      <div className="container relative z-10 mx-auto text-center space-y-8 md:space-y-12">
+        <div className="space-y-4 md:space-y-8">
+          <h1 className="animate-reveal font-alexandria text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter text-foreground leading-tight drop-shadow-sm max-w-none mx-auto whitespace-nowrap px-4 mb-4">
             {title}
           </h1>
           
-          <div className="min-h-[4rem] md:min-h-[6rem] flex items-center justify-center">
-            <p className="text-base sm:text-xl md:text-3xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light px-4">
+          <div className="min-h-[4rem] md:min-h-[6rem] flex items-center justify-center pt-2">
+            <p className="text-base sm:text-lg md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light px-4">
               {displayText}
               <span className="inline-block w-[2px] h-6 md:h-8 bg-primary/40 ml-2 animate-pulse align-middle" />
             </p>
           </div>
         </div>
         
-        <div className="animate-reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-8 pt-6 md:pt-12 px-4">
+        <div className="animate-reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-8 pt-8 md:pt-14 px-4">
           <Link href="/register" className="w-full sm:w-auto">
             <Button size="lg" className="w-full sm:w-80 h-16 md:h-20 text-lg md:text-xl font-bold rounded-2xl md:rounded-[2.5rem] shadow-2xl hover-lift bg-primary hover:bg-primary/90 group">
               {t("hero.cta")}
