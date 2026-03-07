@@ -1,13 +1,12 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useLanguage, languages, Language } from "@/components/providers/LanguageProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useMockAuth } from "@/components/providers/AuthProvider";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { 
   Moon, 
@@ -54,7 +53,6 @@ export const Navbar = () => {
     { href: "/freelance", label: t("nav.freelance") },
   ];
 
-  const logoImage = PlaceHolderImages.find(img => img.id === "logo");
   const isActive = (path: string) => pathname === path;
 
   if (!mounted) return null;
@@ -66,15 +64,6 @@ export const Navbar = () => {
         {/* Logo Section */}
         <div className="flex items-center gap-4 md:gap-10">
           <Link href="/" className="flex items-center gap-2 md:gap-3 group relative overflow-hidden">
-            <div className="relative h-10 w-10 md:h-14 md:w-14 bg-primary/5 rounded-xl border border-primary/10 transition-colors group-hover:bg-primary/10 overflow-hidden">
-              <Image 
-                src={logoImage?.imageUrl || ""} 
-                alt={logoImage?.description || "SIDRA Logo"} 
-                fill 
-                className="object-contain p-2"
-                data-ai-hint={logoImage?.imageHint}
-              />
-            </div>
             <span className="font-headline text-lg md:text-3xl font-bold tracking-tighter text-primary">
               {t("footer.rights")}
             </span>
@@ -164,15 +153,7 @@ export const Navbar = () => {
               <div className="flex flex-col h-full bg-background">
                 <SheetHeader className="p-6 md:p-8 border-b bg-muted/10 text-left rtl:text-right">
                   <div className="flex items-center justify-between">
-                    <SheetTitle className="font-headline text-2xl font-bold text-primary flex items-center gap-3">
-                      <div className="relative h-10 w-10 bg-primary/5 rounded-lg overflow-hidden">
-                        <Image 
-                          src={logoImage?.imageUrl || ""} 
-                          alt="Logo" 
-                          fill 
-                          className="object-contain p-1"
-                        />
-                      </div>
+                    <SheetTitle className="font-headline text-2xl font-bold text-primary">
                       {t("footer.rights")}
                     </SheetTitle>
                     <SheetClose asChild>

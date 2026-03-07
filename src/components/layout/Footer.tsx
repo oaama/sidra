@@ -1,8 +1,9 @@
+
 "use client";
 
 import React from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { TreeDeciduous, Github, Twitter, Linkedin, Mail } from "lucide-react";
+import { Github, Twitter, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 
 export const Footer = () => {
@@ -15,9 +16,6 @@ export const Footer = () => {
           
           <div className="md:col-span-5 space-y-8">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="p-2 bg-primary/5 rounded-xl border border-primary/10">
-                <TreeDeciduous className="h-7 w-7 text-primary" />
-              </div>
               <span className="font-headline text-3xl font-bold tracking-tight text-primary">SIDRA</span>
             </Link>
             <p className="text-base text-muted-foreground max-w-sm leading-relaxed font-medium">

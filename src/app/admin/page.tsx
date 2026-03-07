@@ -203,10 +203,10 @@ export default function AdminPage() {
               </Card>
 
               <Card className="bg-primary text-primary-foreground shadow-2xl border-none overflow-hidden relative">
-                <CardContent className="pt-6 md:pt-8 space-y-4 relative z-10 px-6 md:px-8 pb-8 md:pb-10">
+                <CardContent className="pt-8 space-y-4 relative z-10 px-6 md:px-8 pb-8 md:pb-10">
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-white/20 rounded-lg">
-                      <Activity size={20} className="text-white" />
+                      <Activity size={18} className="text-white" />
                     </div>
                     <h3 className="text-lg md:text-2xl font-headline font-bold">System Maintenance</h3>
                   </div>

@@ -41,16 +41,12 @@ export const DashboardSidebar = () => {
     { icon: Settings, label: t("nav.settings"), href: "/settings" },
   ];
 
-  // إظهار لوحة التحكم للمسؤول فقط إذا كان المستخدم يحمل دور ADMIN
   const isAdmin = user?.role === GlobalRole.ADMIN;
 
   return (
     <Sidebar side={dir === "rtl" ? "right" : "left"} className="border-border bg-background">
       <SidebarHeader className="p-6">
         <Link href="/" className="flex items-center gap-2">
-          <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center text-white">
-            <LayoutDashboard size={18} />
-          </div>
           <span className="font-headline text-xl font-bold text-primary tracking-tight">SIDRA HUB</span>
         </Link>
       </SidebarHeader>
