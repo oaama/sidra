@@ -96,20 +96,11 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Legal Bottom */}
-        <div className="pt-10 border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-[11px] font-bold text-muted-foreground/50 uppercase tracking-[0.2em]">
-            {t("footer.rights")}
-          </p>
-          <div className="flex items-center gap-6">
-            <p className="text-[10px] font-bold text-primary/40 uppercase tracking-[0.4em]">
-              SIDRA Hub v2.4.0-Neural
-            </p>
-            <div className="h-4 w-px bg-primary/10" />
-            <p className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest">
-              Rooted in Silicon
-            </p>
-          </div>
+        {/* Legal Bottom - Simplified to SIDRA only */}
+        <div className="pt-10 border-t border-primary/5 flex justify-center items-center">
+          <span className="font-headline text-2xl font-bold tracking-[0.5em] text-primary/20 uppercase">
+            SIDRA
+          </span>
         </div>
       </div>
     </footer>
