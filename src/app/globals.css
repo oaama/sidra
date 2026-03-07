@@ -81,16 +81,24 @@
 
 @keyframes seed-growth {
   0% {
-    transform: scale(0) translateY(100%);
+    transform: scale(0) translateY(120%);
     opacity: 0;
+    filter: blur(4px);
   }
-  30% {
-    transform: scale(0.3) translateY(50%);
+  20% {
+    transform: scale(0.2) translateY(80%);
+    opacity: 0.5;
+    filter: blur(2px);
+  }
+  60% {
+    transform: scale(1.1) translateY(-5%);
     opacity: 1;
+    filter: blur(0);
   }
   100% {
     transform: scale(1) translateY(0);
     opacity: 1;
+    filter: blur(0);
   }
 }
 
@@ -112,7 +120,7 @@
 }
 
 .animate-growth {
-  animation: seed-growth 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: seed-growth 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .delay-100 { animation-delay: 100ms; }
