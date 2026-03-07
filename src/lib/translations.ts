@@ -113,6 +113,13 @@ export const translations: any = {
       subtitle: "Accelerate your cognitive evolution through high-level AI training.",
       enroll: "Initialize Training",
       courses: "Available Modules"
+    },
+    footer: {
+      rights: "© 2024 SIDRA Silicon Ethos. All rights reserved.",
+      privacy: "Privacy Protocol",
+      terms: "Terms of Synthesis",
+      cookies: "Cookie Buffers",
+      tagline: "Rooted in Tradition, Growing into the Future."
     }
   },
   ar: {
@@ -229,6 +236,13 @@ export const translations: any = {
       subtitle: "سرّع تطورك الإدراكي من خلال تدريب رفيع المستوى في الذكاء الاصطناعي.",
       enroll: "بدء التدريب",
       courses: "الوحدات المتاحة"
+    },
+    footer: {
+      rights: "© 2024 منظومة سدرة السيليكونية. جميع الحقوق محفوظة.",
+      privacy: "بروتوكول الخصوصية",
+      terms: "شروط التوليف",
+      cookies: "حواجز الكوكيز",
+      tagline: "جذور في التقاليد، ونمو نحو المستقبل."
     }
   }
 };
