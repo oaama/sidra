@@ -6,8 +6,8 @@ import { AuthProvider } from '@/components/providers/AuthProvider';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'SIDRA Connect | Rooted in Tradition, Growing into the Future',
-  description: 'A global ecosystem for professionals, creators, and visionaries.',
+  title: 'SIDRA | Leading AI Marketing Agency',
+  description: 'High-velocity marketing architectures rooted in tradition, driven by neural intelligence.',
 };
 
 export default function RootLayout({

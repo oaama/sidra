@@ -21,7 +21,7 @@ export default function PhilosophyPage() {
           <div className="max-w-4xl mx-auto">
             <header className="text-center mb-16 space-y-4">
               <div className="inline-block p-2 px-4 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-4">
-                The Neural Ethos
+                The Neural Matrix
               </div>
               <h1 className="text-5xl md:text-6xl font-headline font-bold text-primary mb-4 leading-tight">
                 {t("philosophy.title")}
@@ -64,7 +64,7 @@ export default function PhilosophyPage() {
             <section className="mb-24">
               <div className="text-center mb-16">
                 <h2 className="text-3xl font-headline font-bold mb-4">{t("philosophy.pillars")}</h2>
-                <p className="text-muted-foreground">Synthesizing Silicon and Soul</p>
+                <p className="text-muted-foreground">Synthesizing Intuition and Algorithm</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="p-8 rounded-3xl bg-background border border-primary/10 shadow-sm hover:shadow-xl transition-all group">
@@ -99,7 +99,7 @@ export default function PhilosophyPage() {
                  <p className="text-xl font-headline text-muted-foreground leading-relaxed">
                    "Information is the resolution of uncertainty. Marketing is the architecture of desire. SIDRA is the algorithm that unites them."
                  </p>
-                 <div className="text-sm font-bold uppercase tracking-widest text-primary/60">— SIDRA Neural Core —</div>
+                 <div className="text-sm font-bold uppercase tracking-widest text-primary/60">— SIDRA Neural Matrix —</div>
               </div>
             </section>
           </div>
