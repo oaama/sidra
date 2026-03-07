@@ -53,21 +53,21 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30 overflow-x-hidden;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline tracking-tight leading-snug;
+    @apply font-headline tracking-tight leading-tight;
   }
 }
 
 @keyframes reveal {
-  0% { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+  0% { opacity: 0; transform: translateY(15px); filter: blur(8px); }
   100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 @keyframes slow-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  50% { transform: translateY(-10px); }
 }
 
 @keyframes pulse-soft {
@@ -81,26 +81,26 @@
 }
 
 @keyframes growth {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.05); opacity: 1; }
-  100% { transform: scale(0.95); opacity: 0.8; }
+  0% { transform: scale(0.98); opacity: 0.8; }
+  50% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(0.98); opacity: 0.8; }
 }
 
 .animate-reveal {
-  animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  opacity: 0; /* تأكد من أنها تبدأ غير مرئية */
+  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
 }
 
 .animate-float {
-  animation: slow-float 6s ease-in-out infinite;
+  animation: slow-float 5s ease-in-out infinite;
 }
 
 .animate-pulse-soft {
-  animation: pulse-soft 8s ease-in-out infinite;
+  animation: pulse-soft 7s ease-in-out infinite;
 }
 
 .animate-growth {
-  animation: growth 3s ease-in-out infinite;
+  animation: growth 2.5s ease-in-out infinite;
 }
 
 .text-shimmer-luxury {
@@ -116,19 +116,18 @@
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
-  animation: shine 10s linear infinite;
+  animation: shine 8s linear infinite;
   display: inline-block;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
-  padding: 0.1em 0.05em;
   will-change: transform, opacity;
 }
 
 .hover-lift {
-  @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/5;
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5;
 }
 
 .neural-glass {
-  @apply bg-background/40 backdrop-blur-3xl border border-primary/10 shadow-xl;
+  @apply bg-background/60 backdrop-blur-2xl border border-primary/10 shadow-lg;
 }
 
 .delay-100 { animation-delay: 100ms; }
@@ -136,5 +135,3 @@
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
 .delay-500 { animation-delay: 500ms; }
-.delay-700 { animation-delay: 700ms; }
-.delay-1000 { animation-delay: 1000ms; }
