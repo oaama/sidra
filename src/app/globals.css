@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* لوحة ألوان غنية للفخامة والهدوء */
+    /* لوحة ألوان غنية للفخامة والهدوء - مستوحاة من شجرة السدرة */
     --background: 106 15% 98.5%;
     --foreground: 106 35% 10%;
     --card: 0 0% 100%;
@@ -61,28 +61,28 @@
 }
 
 @keyframes reveal {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 @keyframes seed-growth {
-  0% { transform: scale(0.1) translateY(20px); opacity: 0; filter: blur(8px); }
-  40% { transform: scale(0.4) translateY(10px); opacity: 0.6; filter: blur(4px); }
+  0% { transform: scale(0) translateY(40px); opacity: 0; filter: blur(8px); }
+  40% { transform: scale(0.4) translateY(20px); opacity: 0.6; filter: blur(4px); }
   100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
 }
 
 @keyframes slow-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-12px); }
 }
 
 @keyframes pulse-soft {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.7; }
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
 }
 
 .animate-reveal {
-  animation: reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-growth {
@@ -90,21 +90,17 @@
 }
 
 .animate-float {
-  animation: slow-float 5s ease-in-out infinite;
+  animation: slow-float 6s ease-in-out infinite;
 }
 
 .animate-pulse-soft {
-  animation: pulse-soft 4s ease-in-out infinite;
+  animation: pulse-soft 5s ease-in-out infinite;
 }
 
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
 
-.glass-card {
-  @apply bg-white/60 dark:bg-black/40 backdrop-blur-md border border-border/50 shadow-sm;
-}
-
 .hover-lift {
-  @apply hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl;
+  @apply hover:-translate-y-3 transition-all duration-700 hover:shadow-[0_35px_60px_-15px_rgba(0,0,0,0.1)];
 }
