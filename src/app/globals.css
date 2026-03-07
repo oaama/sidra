@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 110 15% 94%; /* أعمق قليلاً لتقليل السطوع الحاد */
-    --foreground: 106 35% 12%;
+    --background: 0 0% 100%;
+    --foreground: 106 35% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 106 35% 12%;
+    --card-foreground: 106 35% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 106 35% 12%;
-    --primary: 106 28% 37%; /* #4F7942 - أخضر غابات مطفي */
-    --primary-foreground: 108 20% 98%;
-    --secondary: 68 83% 63%; /* #D8ED55 - أخضر ليموني نابض */
-    --secondary-foreground: 106 30% 15%;
-    --muted: 110 12% 88%; /* تعميق الموتد لتحسين التباين */
-    --muted-foreground: 106 15% 35%;
-    --accent: 68 83% 63%;
-    --accent-foreground: 106 30% 15%;
+    --popover-foreground: 106 35% 10%;
+    --primary: 106 28% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 106 15% 96%;
+    --secondary-foreground: 106 35% 10%;
+    --muted: 106 15% 96%;
+    --muted-foreground: 106 10% 45%;
+    --accent: 106 15% 96%;
+    --accent-foreground: 106 35% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 106 15% 82%; /* حدود أوضح قليلاً */
-    --input: 106 15% 82%;
-    --ring: 106 28% 37%;
-    --radius: 1.25rem;
+    --border: 106 15% 90%;
+    --input: 106 15% 90%;
+    --ring: 106 28% 35%;
+    --radius: 1rem;
   }
 
   .dark {
@@ -35,12 +35,12 @@
     --popover-foreground: 108 10% 95%;
     --primary: 106 28% 45%;
     --primary-foreground: 108 20% 98%;
-    --secondary: 68 83% 50%;
-    --secondary-foreground: 106 20% 5%;
+    --secondary: 106 15% 12%;
+    --secondary-foreground: 108 10% 95%;
     --muted: 106 15% 12%;
     --muted-foreground: 106 10% 60%;
-    --accent: 68 83% 50%;
-    --accent-foreground: 106 20% 5%;
+    --accent: 106 15% 12%;
+    --accent-foreground: 108 10% 95%;
     --border: 106 15% 18%;
     --input: 106 15% 18%;
     --ring: 106 28% 45%;
@@ -49,10 +49,10 @@
 
 @layer base {
   * {
-    @apply border-border transition-all duration-300;
+    @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tight;
@@ -60,83 +60,31 @@
 }
 
 @keyframes reveal {
-  0% { opacity: 0; transform: translateY(20px); filter: blur(10px); }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-}
-
-@keyframes float-horizontal {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(10px); }
-}
-
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.02); }
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes seed-growth {
-  0% {
-    transform: scale(0) translateY(120%);
-    opacity: 0;
-    filter: blur(4px);
-  }
-  20% {
-    transform: scale(0.2) translateY(80%);
-    opacity: 0.5;
-    filter: blur(2px);
-  }
-  60% {
-    transform: scale(1.1) translateY(-5%);
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-    filter: blur(0);
-  }
+  0% { transform: scale(0.2) translateY(5px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
 }
 
 .animate-reveal {
-  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float 8s ease-in-out infinite;
-  animation-delay: 1s;
-}
-
-.animate-pulse-soft {
-  animation: pulse-soft 4s ease-in-out infinite;
+  animation: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-growth {
-  animation: seed-growth 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: seed-growth 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
 
 .glass-card {
-  @apply bg-white/40 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-2xl;
+  @apply bg-white/60 dark:bg-black/40 backdrop-blur-md border border-border shadow-sm;
 }
 
 .hover-lift {
-  @apply hover:-translate-y-2 hover:shadow-2xl transition-all duration-500;
-}
-
-.neural-grid {
-  background-image: radial-gradient(circle at 2px 2px, hsl(var(--primary) / 0.05) 1px, transparent 0);
-  background-size: 32px 32px;
+  @apply hover:-translate-y-1 transition-all duration-300;
 }

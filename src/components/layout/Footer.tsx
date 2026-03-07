@@ -2,77 +2,47 @@
 
 import React from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { TreeDeciduous, Github, Twitter, Linkedin, Mail, ArrowUpRight } from "lucide-react";
+import { TreeDeciduous, Github, Twitter, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 
 export const Footer = () => {
   const { t, dir } = useLanguage();
 
-  const footerLinks = [
-    { label: t("footer.privacy"), href: "/privacy" },
-    { label: t("footer.terms"), href: "/terms" },
-    { label: t("footer.cookies"), href: "/cookies" },
-  ];
-
-  const socialLinks = [
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Github, href: "#", label: "GitHub" },
-    { icon: Mail, href: "#", label: "Email" },
-  ];
-
   return (
-    <footer className="bg-background border-t pt-20 pb-12 relative overflow-hidden" dir={dir}>
-      <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-primary/5 blur-[120px] rounded-full -z-10 -translate-x-1/2 translate-y-1/2" />
-      <div className="absolute top-0 right-0 w-[30vw] h-[30vw] bg-secondary/5 blur-[120px] rounded-full -z-10 translate-x-1/4 -translate-y-1/2" />
-      
+    <footer className="bg-background border-t py-16" dir={dir}>
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           
-          <div className="md:col-span-5 space-y-8">
-            <Link href="/" className="flex items-center gap-3 w-fit group">
-              <div className="p-2.5 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm overflow-hidden">
-                <TreeDeciduous className="h-7 w-7 transition-transform group-hover:scale-110 animate-growth" />
+          <div className="md:col-span-5 space-y-6">
+            <Link href="/" className="flex items-center gap-2 group">
+              <div className="p-1.5 bg-primary/5 rounded-lg">
+                <TreeDeciduous className="h-6 w-6 text-primary" />
               </div>
-              <span className="font-headline text-3xl font-bold tracking-tighter text-primary">SIDRA</span>
+              <span className="font-headline text-2xl font-bold tracking-tight text-primary">SIDRA</span>
             </Link>
-            
-            <p className="text-muted-foreground text-sm max-w-sm leading-relaxed font-medium">
+            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
               {t("footer.tagline")}
             </p>
-            
-            <div className="flex flex-wrap gap-3">
-              {socialLinks.map((social, i) => (
-                <a 
-                  key={i} 
-                  href={social.href} 
-                  aria-label={social.label}
-                  className="h-10 w-10 rounded-xl bg-muted/30 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all duration-500 shadow-inner group"
-                >
-                  <social.icon size={18} className="group-hover:scale-110 transition-transform" />
+            <div className="flex gap-4">
+              {[Twitter, Linkedin, Github, Mail].map((Icon, i) => (
+                <a key={i} href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                  <Icon size={18} />
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-8">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary/60 border-b border-primary/10 pb-2 w-fit">
-              {t("nav.services")}
-            </h4>
-            <ul className="space-y-4">
+          <div className="md:col-span-3 space-y-4">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-primary/60">Links</h4>
+            <ul className="space-y-3">
               {[
                 { href: "/about", label: t("nav.about") },
                 { href: "/marketplace", label: t("nav.marketplace") },
-                { href: "/academy", label: t("nav.academy") },
                 { href: "/freelance", label: t("nav.freelance") },
                 { href: "/philosophy", label: t("nav.philosophy") }
               ].map((link) => (
                 <li key={link.href}>
-                  <Link 
-                    href={link.href} 
-                    className="text-sm text-muted-foreground hover:text-primary transition-all flex items-center gap-2 group w-fit"
-                  >
-                    <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all text-primary" />
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -80,35 +50,27 @@ export const Footer = () => {
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-8">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary/60 border-b border-primary/10 pb-2 w-fit">
-              {t("footer.protocols")}
-            </h4>
-            <ul className="space-y-4">
-              {footerLinks.map((link, i) => (
+          <div className="md:col-span-4 space-y-4">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-primary/60">Legal</h4>
+            <ul className="space-y-3">
+              {[
+                { label: t("footer.privacy"), href: "/privacy" },
+                { label: t("footer.terms"), href: "/terms" },
+                { label: t("footer.cookies"), href: "/cookies" },
+              ].map((link, i) => (
                 <li key={i}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-all w-fit block">
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="pt-4">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-green-500/5 border border-green-500/10 text-[10px] font-bold text-green-600/70 uppercase tracking-widest shadow-sm">
-                <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                Agency Mainframe Online
-              </div>
-            </div>
           </div>
         </div>
 
-        <div className="pt-10 border-t border-primary/5 flex justify-between items-center">
-          <p className="text-[11px] text-muted-foreground/60 font-bold uppercase tracking-widest">
-            © {new Date().getFullYear()} {t("footer.rights")}
-          </p>
-          <div className="text-[14px] font-bold text-primary tracking-[0.8em] uppercase">
-            SIDRA
-          </div>
+        <div className="pt-12 mt-12 border-t flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60">
+          <p>© {new Date().getFullYear()} {t("footer.rights")}</p>
+          <p>Mainframe Online</p>
         </div>
       </div>
     </footer>
