@@ -71,8 +71,8 @@ export const Hero = () => {
         <path d="M-100,200 Q400,0 720,450 T1540,700" fill="none" stroke="url(#spiral-grad)" strokeWidth="2" filter="url(#neural-glow)" className="animate-[pulse_8s_ease-in-out_infinite]" />
         <path d="M-100,700 Q400,900 720,450 T1540,200" fill="none" stroke="url(#spiral-grad)" strokeWidth="1.5" className="animate-[pulse_10s_ease-in-out_infinite] delay-1000" />
         
-        {/* نقاط بيانات سابحة */}
-        {[...Array(12)].map((_, i) => (
+        {/* نقاط بيانات سابحة - تظهر فقط بعد الـ Mount لتجنب تعارض الـ Hydration */}
+        {mounted && [...Array(12)].map((_, i) => (
           <circle 
             key={i}
             r={Math.random() * 3 + 1}
