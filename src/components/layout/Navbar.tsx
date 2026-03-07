@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -59,20 +58,19 @@ export const Navbar = () => {
   if (!mounted) return null;
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-2xl" dir={dir}>
+    <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-3xl" dir={dir}>
       <div className="container mx-auto flex h-20 md:h-28 items-center justify-between px-4 sm:px-8 xl:px-12">
         
         {/* Logo Section */}
-        <div className="flex items-center gap-6 md:gap-12">
+        <div className="flex items-center gap-6 md:gap-16">
           <Link href="/" className="flex items-center group relative overflow-visible">
-            <span className="font-alexandria text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary transition-all group-hover:scale-105 drop-shadow-sm">
+            <span className="font-alexandria text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary transition-all group-hover:scale-[1.03]">
               {t("footer.rights")}
             </span>
-            <div className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary group-hover:w-full transition-all duration-500 rounded-full" />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-10">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-12">
             {navLinks.map((link) => (
               <Link 
                 key={link.href} 
@@ -98,7 +96,7 @@ export const Navbar = () => {
           <div className="flex items-center gap-1 sm:gap-3 border-r pr-2 rtl:border-r-0 rtl:border-l rtl:pr-0 rtl:pl-2 border-primary/10">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-10 w-10 md:h-12 md:w-12 rounded-xl hover:bg-primary/5 transition-all">
+                <Button variant="ghost" size="icon" className="h-10 w-10 md:h-12 md:w-12 rounded-xl hover:bg-primary/5">
                   <Languages className="h-5 w-5 md:h-6 md:w-6 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
@@ -123,7 +121,7 @@ export const Navbar = () => {
               variant="ghost" 
               size="icon" 
               onClick={toggleTheme} 
-              className="h-10 w-10 md:h-12 md:w-12 rounded-xl hover:bg-primary/5 transition-all"
+              className="h-10 w-10 md:h-12 md:w-12 rounded-xl hover:bg-primary/5"
             >
               {theme === "light" ? (
                 <Moon className="h-5 w-5 md:h-6 md:w-6 text-muted-foreground" />
@@ -136,13 +134,13 @@ export const Navbar = () => {
           <div className="hidden sm:flex items-center gap-4">
             {!user ? (
               <Link href="/login">
-                <Button className="rounded-2xl px-6 md:px-10 h-12 md:h-14 font-bold uppercase tracking-[0.05em] text-[10px] md:text-sm shadow-xl shadow-primary/5 hover:scale-[1.02] transition-transform">
+                <Button className="rounded-2xl px-8 md:px-12 h-12 md:h-14 font-bold uppercase tracking-[0.05em] text-[10px] md:text-sm shadow-xl shadow-primary/5 hover:scale-[1.02] transition-transform">
                   {t("nav.login")}
                 </Button>
               </Link>
             ) : (
               <Link href="/dashboard">
-                <Button variant="outline" className="rounded-2xl px-6 md:px-10 h-12 md:h-14 font-bold uppercase tracking-[0.05em] text-[10px] md:text-sm border-primary/20 gap-3 hover:bg-primary/5 backdrop-blur-md">
+                <Button variant="outline" className="rounded-2xl px-8 md:px-12 h-12 md:h-14 font-bold uppercase tracking-[0.05em] text-[10px] md:text-sm border-primary/20 gap-3 hover:bg-primary/5 backdrop-blur-md">
                   <LayoutDashboard size={18} className="text-primary" />
                   {t("nav.dashboard")}
                 </Button>
@@ -159,24 +157,24 @@ export const Navbar = () => {
             </SheetTrigger>
             <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-[85%] sm:max-w-md p-0 border-none shadow-3xl">
               <div className="flex flex-col h-full bg-background/98 backdrop-blur-3xl">
-                <SheetHeader className="p-8 md:p-12 border-b bg-primary/5 text-left rtl:text-right space-y-4">
+                <SheetHeader className="p-10 md:p-14 border-b bg-primary/5 text-left rtl:text-right space-y-4">
                   <div className="flex items-center justify-between">
-                    <SheetTitle className="font-alexandria text-3xl md:text-5xl font-bold text-primary">
+                    <SheetTitle className="font-alexandria text-4xl md:text-6xl font-bold text-primary">
                       {t("footer.rights")}
                     </SheetTitle>
                     <SheetClose asChild>
                       <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl hover:bg-primary/10">
-                        <X className="h-7 w-7 text-primary" />
+                        <X className="h-8 w-8 text-primary" />
                       </Button>
                     </SheetClose>
                   </div>
-                  <SheetDescription className="text-xs font-medium text-muted-foreground leading-relaxed">
+                  <SheetDescription className="text-xs md:text-sm font-medium text-muted-foreground leading-relaxed">
                     {t("footer.tagline")}
                   </SheetDescription>
                 </SheetHeader>
                 
-                <div className="flex flex-col p-8 md:p-12 gap-3 overflow-y-auto">
-                  <span className="text-[9px] font-black uppercase tracking-[0.3em] text-primary/40 mb-1">Neural Navigation</span>
+                <div className="flex flex-col p-10 md:p-14 gap-4 overflow-y-auto">
+                  <span className="text-[9px] font-black uppercase tracking-[0.3em] text-primary/40 mb-2">Neural Navigation</span>
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
@@ -189,23 +187,23 @@ export const Navbar = () => {
                     >
                       {link.label}
                       <ArrowRight className={cn(
-                        "h-5 w-5 transition-all opacity-0 group-hover:opacity-100",
-                        dir === "rtl" ? "rotate-180 -translate-x-2 group-hover:translate-x-0" : "-translate-x-2 group-hover:translate-x-0"
+                        "h-6 w-6 transition-all opacity-0 group-hover:opacity-100",
+                        dir === "rtl" ? "rotate-180 -translate-x-4 group-hover:translate-x-0" : "-translate-x-4 group-hover:translate-x-0"
                       )} />
                     </Link>
                   ))}
                 </div>
 
-                <div className="mt-auto p-8 md:p-12 border-t bg-primary/5 space-y-4">
+                <div className="mt-auto p-10 md:p-14 border-t bg-primary/5 space-y-4">
                   {!user ? (
                     <Link href="/login" onClick={() => setIsOpen(false)} className="block w-full">
-                      <Button className="w-full h-16 rounded-3xl font-bold uppercase tracking-[0.15em] text-xs md:text-base shadow-2xl shadow-primary/10 hover:scale-[1.02] transition-transform">
+                      <Button className="w-full h-18 rounded-3xl font-bold uppercase tracking-[0.15em] text-sm md:text-lg shadow-2xl shadow-primary/10 hover:scale-[1.02] transition-transform">
                         {t("nav.login")}
                       </Button>
                     </Link>
                   ) : (
                     <Link href="/dashboard" onClick={() => setIsOpen(false)} className="block w-full">
-                      <Button variant="outline" className="w-full h-16 rounded-3xl font-bold uppercase tracking-[0.15em] text-xs md:text-base border-primary/20 backdrop-blur-md hover:bg-primary/5">
+                      <Button variant="outline" className="w-full h-18 rounded-3xl font-bold uppercase tracking-[0.15em] text-sm md:text-lg border-primary/20 backdrop-blur-md hover:bg-primary/5">
                         {t("nav.dashboard")}
                       </Button>
                     </Link>
