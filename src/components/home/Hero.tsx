@@ -3,7 +3,7 @@
 import React from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from "next/link";
@@ -19,13 +19,6 @@ export const Hero = () => {
       
       <div className="container mx-auto px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center space-y-12">
-          {/* Badge with Floating Animation */}
-          <div className="animate-reveal flex justify-center">
-            <div className="animate-float-delayed inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-bold bg-primary/10 text-primary ring-1 ring-primary/20 backdrop-blur-md shadow-lg">
-              <Sparkles className="h-4 w-4 animate-pulse" />
-              <span>Announcing SIDRA Core v2.0</span>
-            </div>
-          </div>
           
           {/* Main Title with Staggered Entrance and Float */}
           <div className="space-y-6">
