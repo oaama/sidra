@@ -53,24 +53,24 @@ export const Navbar = () => {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto flex h-16 items-center justify-between px-6">
+      <div className="container mx-auto flex h-20 items-center justify-between px-6">
         
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="p-1.5 bg-primary/5 rounded-lg">
-              <TreeDeciduous className="h-6 w-6 text-primary animate-growth" />
+        <div className="flex items-center gap-10">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="p-2 bg-primary/5 rounded-2xl border border-primary/10">
+              <TreeDeciduous className="h-7 w-7 text-primary animate-growth" />
             </div>
-            <span className="font-headline text-xl font-bold tracking-tight text-primary">SIDRA</span>
+            <span className="font-headline text-2xl font-bold tracking-tight text-primary">SIDRA</span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link 
                 key={link.href} 
                 href={link.href} 
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  isActive(link.href) ? "text-primary" : "text-muted-foreground"
+                  "text-sm font-bold uppercase tracking-widest transition-colors hover:text-primary",
+                  isActive(link.href) ? "text-primary" : "text-muted-foreground/70"
                 )}
               >
                 {link.label}
@@ -79,44 +79,44 @@ export const Navbar = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-9 w-9">
-                <Languages className="h-4 w-4" />
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-primary/5">
+                <Languages className="h-5 w-5" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-40 rounded-xl">
+            <DropdownMenuContent align="end" className="w-48 rounded-[1.5rem] p-2 border-primary/10">
               {languages.map((lang) => (
                 <DropdownMenuItem
                   key={lang.key}
                   onClick={() => setLanguage(lang.key as Language)}
-                  className="flex items-center justify-between cursor-pointer"
+                  className="flex items-center justify-between cursor-pointer rounded-xl py-3 px-4"
                 >
-                  <span className="flex items-center gap-2">
-                    <span className="text-lg">{lang.flag}</span>
+                  <span className="flex items-center gap-3 font-medium">
+                    <span className="text-xl">{lang.flag}</span>
                     {lang.name}
                   </span>
-                  {language === lang.key && <Check className="h-3 w-3 text-primary" />}
+                  {language === lang.key && <Check className="h-4 w-4 text-primary" />}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-9 w-9">
-            {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-10 w-10 rounded-xl hover:bg-primary/5">
+            {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
           </Button>
           
-          <div className="hidden sm:flex items-center gap-3 ml-2">
+          <div className="hidden sm:flex items-center gap-4 ml-4">
             {!user ? (
               <Link href="/login">
-                <Button size="sm" className="rounded-full px-6 font-bold">
+                <Button className="rounded-2xl px-8 h-12 font-bold uppercase tracking-widest text-[11px] shadow-lg">
                   {t("nav.login")}
                 </Button>
               </Link>
             ) : (
               <Link href="/dashboard">
-                <Button size="sm" variant="outline" className="rounded-full px-6 font-bold">
+                <Button variant="outline" className="rounded-2xl px-8 h-12 font-bold uppercase tracking-widest text-[11px] border-primary/20 hover:bg-primary hover:text-white">
                   {t("nav.dashboard")}
                 </Button>
               </Link>
@@ -125,29 +125,35 @@ export const Navbar = () => {
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden h-9 w-9">
-                <Menu className="h-5 w-5" />
+              <Button variant="ghost" size="icon" className="lg:hidden h-10 w-10 rounded-xl">
+                <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-72">
-              <div className="flex flex-col gap-6 pt-10">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "text-lg font-bold transition-colors",
-                      isActive(link.href) ? "text-primary" : "text-muted-foreground"
-                    )}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <div className="pt-6 border-t">
-                   <Link href="/login" onClick={() => setIsOpen(false)}>
-                     <Button className="w-full rounded-full font-bold">{t("nav.login")}</Button>
-                   </Link>
+            <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-80 p-0 border-none">
+              <div className="flex flex-col h-full bg-background p-8">
+                <div className="flex items-center gap-3 mb-12">
+                   <TreeDeciduous className="h-8 w-8 text-primary" />
+                   <span className="font-headline text-2xl font-bold text-primary">SIDRA</span>
+                </div>
+                <div className="flex flex-col gap-6">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "text-xl font-bold tracking-tight py-2",
+                        isActive(link.href) ? "text-primary" : "text-foreground"
+                      )}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                  <div className="pt-8 mt-4 border-t border-border">
+                     <Link href="/login" onClick={() => setIsOpen(false)}>
+                       <Button className="w-full h-14 rounded-2xl font-bold uppercase tracking-widest">{t("nav.login")}</Button>
+                     </Link>
+                  </div>
                 </div>
               </div>
             </SheetContent>
