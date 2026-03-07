@@ -1,7 +1,8 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/navigation";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage, languages, Language } from "@/components/providers/LanguageProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
@@ -198,7 +199,7 @@ export const Navbar = () => {
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "text-sm md:text-base font-bold tracking-tight transition-all py-3 border-b border-primary/5 flex items-center justify-between group",
+                        "text-xs md:text-sm font-bold tracking-tight transition-all py-3 border-b border-primary/5 flex items-center justify-between group",
                         isActive(link.href) ? "text-primary translate-x-1 rtl:-translate-x-1" : "text-foreground hover:text-primary"
                       )}
                       onClick={() => setIsOpen(false)}
@@ -208,7 +209,7 @@ export const Navbar = () => {
                         {link.label}
                       </span>
                       <ArrowRight className={cn(
-                        "h-5 w-5 transition-all opacity-0 group-hover:opacity-100",
+                        "h-4 w-4 md:h-5 md:w-5 transition-all opacity-0 group-hover:opacity-100",
                         dir === "rtl" ? "rotate-180 -translate-x-4 group-hover:translate-x-0" : "-translate-x-4 group-hover:translate-x-0"
                       )} />
                     </Link>
