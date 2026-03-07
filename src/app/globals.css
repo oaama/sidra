@@ -4,45 +4,45 @@
 
 @layer base {
   :root {
-    --background: 108 20% 96%; /* #F4F8F3 - Light Sidra Green */
-    --foreground: 106 30% 15%;
+    --background: 110 15% 94%; /* أعمق قليلاً لتقليل السطوع الحاد */
+    --foreground: 106 35% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 106 30% 15%;
+    --card-foreground: 106 35% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 106 30% 15%;
-    --primary: 106 28% 37%; /* #4F7942 - Deep Forest Green */
+    --popover-foreground: 106 35% 12%;
+    --primary: 106 28% 37%; /* #4F7942 - أخضر غابات مطفي */
     --primary-foreground: 108 20% 98%;
-    --secondary: 68 83% 63%; /* #D8ED55 - Silicon Lime */
+    --secondary: 68 83% 63%; /* #D8ED55 - أخضر ليموني نابض */
     --secondary-foreground: 106 30% 15%;
-    --muted: 108 10% 90%;
-    --muted-foreground: 106 10% 40%;
+    --muted: 110 12% 88%; /* تعميق الموتد لتحسين التباين */
+    --muted-foreground: 106 15% 35%;
     --accent: 68 83% 63%;
     --accent-foreground: 106 30% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 106 15% 85%;
-    --input: 106 15% 85%;
+    --border: 106 15% 82%; /* حدود أوضح قليلاً */
+    --input: 106 15% 82%;
     --ring: 106 28% 37%;
     --radius: 1.25rem;
   }
 
   .dark {
-    --background: 106 20% 5%;
+    --background: 106 25% 4%;
     --foreground: 108 10% 95%;
-    --card: 106 20% 8%;
+    --card: 106 20% 7%;
     --card-foreground: 108 10% 95%;
-    --popover: 106 20% 8%;
+    --popover: 106 20% 7%;
     --popover-foreground: 108 10% 95%;
     --primary: 106 28% 45%;
     --primary-foreground: 108 20% 98%;
     --secondary: 68 83% 50%;
     --secondary-foreground: 106 20% 5%;
-    --muted: 106 15% 15%;
-    --muted-foreground: 106 10% 65%;
+    --muted: 106 15% 12%;
+    --muted-foreground: 106 10% 60%;
     --accent: 68 83% 50%;
     --accent-foreground: 106 20% 5%;
-    --border: 106 15% 20%;
-    --input: 106 15% 20%;
+    --border: 106 15% 18%;
+    --input: 106 15% 18%;
     --ring: 106 28% 45%;
   }
 }
@@ -59,7 +59,6 @@
   }
 }
 
-/* Custom Neural Animations */
 @keyframes reveal {
   0% { opacity: 0; transform: translateY(20px); filter: blur(10px); }
   100% { opacity: 1; transform: translateY(0); filter: blur(0); }
