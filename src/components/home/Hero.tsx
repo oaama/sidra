@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -13,13 +13,39 @@ export const Hero = () => {
   const { t, language } = useLanguage();
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
   const subtitle = t("hero.subtitle");
+  
   const [displayText, setDisplayText] = useState("");
+  const [isInView, setIsInView] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // استخدام Intersection Observer لمراقبة ظهور القسم
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // تحديث الحالة عند الدخول أو الخروج من نطاق الرؤية
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.2 } // تشغيل التأثير عندما يظهر 20% من القسم
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    // إعادة تعيين النص عند تغيير اللغة أو النص الأصلي
+    // إذا لم يكن القسم في نطاق الرؤية، قم بتصفير النص ليكون جاهزاً للإعادة
+    if (!isInView) {
+      setDisplayText("");
+      return;
+    }
+
+    // إعادة ضبط وبدء تأثير الكتابة
     setDisplayText("");
     let i = 0;
-    const speed = 40; // سرعة الكتابة بالملي ثانية
+    const speed = 40;
     
     const typingInterval = setInterval(() => {
       if (i < subtitle.length) {
@@ -31,10 +57,10 @@ export const Hero = () => {
     }, speed);
 
     return () => clearInterval(typingInterval);
-  }, [subtitle, language]);
+  }, [subtitle, language, isInView]);
 
   return (
-    <div className="relative overflow-hidden bg-background pt-24 pb-16 sm:pt-32 sm:pb-24">
+    <div ref={containerRef} className="relative overflow-hidden bg-background pt-24 pb-16 sm:pt-32 sm:pb-24">
       {/* Decorative Blur - Dynamic Background Pulse */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-primary/5 blur-[120px] rounded-full -z-10 animate-pulse-soft" />
       
