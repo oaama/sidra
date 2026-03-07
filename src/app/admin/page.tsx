@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -39,7 +40,6 @@ export default function AdminPage() {
   }, [user, loading, router]);
 
   useEffect(() => {
-    // Aggregating real mock data for admin
     const savedTasks = JSON.parse(localStorage.getItem("sidra-tasks") || "[]");
     const savedJobs = JSON.parse(localStorage.getItem("sidra-jobs") || "[]");
     setCounts(prev => ({
@@ -81,11 +81,11 @@ export default function AdminPage() {
           <main className="p-4 md:p-8 space-y-6 md:space-y-8 max-w-7xl mx-auto w-full">
             <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div className="space-y-1">
-                <h1 className="text-3xl md:text-4xl font-headline font-bold text-primary flex items-center gap-3">
-                  <ShieldAlert className="h-7 w-7 md:h-8 md:w-8" />
+                <h1 className="text-2xl md:text-4xl font-headline font-bold text-primary flex items-center gap-3">
+                  <ShieldAlert className="h-6 w-6 md:h-8 md:w-8" />
                   Global Intelligence
                 </h1>
-                <p className="text-sm md:text-base text-muted-foreground">Overseeing the growth of the SIDRA Silicon Ethos.</p>
+                <p className="text-xs md:text-base text-muted-foreground">Overseeing the growth of the SIDRA Silicon Ethos.</p>
               </div>
               <div className="flex flex-wrap gap-2 w-full md:w-auto">
                 <Button variant="outline" size="sm" className="gap-2 flex-1 md:flex-none">
@@ -102,12 +102,12 @@ export default function AdminPage() {
                 <Card key={i} className="shadow-sm border-primary/5 transition-all hover:shadow-md hover:scale-[1.02] bg-background/80 backdrop-blur-sm">
                   <CardContent className="pt-6">
                     <div className="flex items-center gap-4">
-                      <div className={`h-12 w-12 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} shrink-0 shadow-inner`}>
-                        <s.icon size={24} />
+                      <div className={`h-10 w-10 md:h-12 md:w-12 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} shrink-0 shadow-inner`}>
+                        <s.icon size={20} className="md:size-6" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate">{s.label}</p>
-                        <p className="text-xl md:text-2xl font-bold truncate">{s.value}</p>
+                        <p className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate">{s.label}</p>
+                        <p className="text-lg md:text-2xl font-bold truncate">{s.value}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -118,7 +118,7 @@ export default function AdminPage() {
             {/* User Management Table */}
             <Card className="border-none shadow-sm overflow-hidden bg-background/80 backdrop-blur-sm">
               <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b">
-                <CardTitle className="text-xl font-headline">Consciousness Management</CardTitle>
+                <CardTitle className="text-lg md:text-xl font-headline">Consciousness Management</CardTitle>
                 <div className="relative w-full sm:max-w-xs">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input placeholder="Search identity..." className="pl-10 h-9 bg-muted/20 border-none" />
@@ -160,10 +160,10 @@ export default function AdminPage() {
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-1">
-                              <Button variant="ghost" size="icon" className="h-8 w-8 text-green-600 hover:text-green-700 hover:bg-green-50">
+                              <Button variant="ghost" size="icon" className="h-8 w-8 text-green-600">
                                 <UserCheck size={16} />
                               </Button>
-                              <Button variant="ghost" size="icon" className="h-8 w-8 text-red-600 hover:text-red-700 hover:bg-red-50">
+                              <Button variant="ghost" size="icon" className="h-8 w-8 text-red-600">
                                 <UserX size={16} />
                               </Button>
                               <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -184,41 +184,41 @@ export default function AdminPage() {
                 <CardHeader className="border-b">
                   <CardTitle className="text-lg font-headline">Recent Pulse Audit</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3 p-6">
+                <CardContent className="space-y-3 p-4 md:p-6">
                   {[1, 2, 3].map(i => (
                     <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-muted/10 border border-border/50 gap-3 group hover:bg-muted/20 transition-all">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:scale-110 transition-transform">
-                          <Activity size={18} />
+                        <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                          <Activity size={16} className="md:size-[18px]" />
                         </div>
                         <div className="text-sm min-w-0">
                           <p className="font-bold truncate">Neural Node: "Market Synthesis"</p>
                           <p className="text-[10px] text-muted-foreground font-medium uppercase">Awaiting Human Validation</p>
                         </div>
                       </div>
-                      <Button variant="link" size="sm" className="text-primary text-[11px] font-bold uppercase shrink-0 p-0 h-auto hover:no-underline">Validate</Button>
+                      <Button variant="link" size="sm" className="text-primary text-[10px] md:text-[11px] font-bold uppercase shrink-0 p-0 h-auto hover:no-underline">Validate</Button>
                     </div>
                   ))}
                 </CardContent>
               </Card>
 
               <Card className="bg-primary text-primary-foreground shadow-2xl border-none overflow-hidden relative">
-                <CardContent className="pt-8 space-y-4 relative z-10 px-8 pb-10">
+                <CardContent className="pt-6 md:pt-8 space-y-4 relative z-10 px-6 md:px-8 pb-8 md:pb-10">
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-white/20 rounded-lg">
-                      <Activity size={20} className="text-white" />
+                      <Activity size={18} md:size={20} className="text-white" />
                     </div>
-                    <h3 className="text-xl md:text-2xl font-headline font-bold">System Maintenance</h3>
+                    <h3 className="text-lg md:text-2xl font-headline font-bold">System Maintenance</h3>
                   </div>
-                  <p className="text-primary-foreground/80 text-sm leading-relaxed max-w-md font-medium">
-                    Next global synchronization is in 4 days. All neural buffers will be flushed to persistent storage. Ensure all mock environments are stable.
+                  <p className="text-primary-foreground/80 text-xs md:text-sm leading-relaxed max-w-md font-medium">
+                    Next global synchronization is in 4 days. All neural buffers will be flushed to persistent storage.
                   </p>
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    <Button size="sm" className="bg-white text-primary hover:bg-secondary font-bold uppercase tracking-widest text-[10px] px-6">Force Sync</Button>
-                    <Button size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold uppercase tracking-widest text-[10px] px-6">Logs</Button>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <Button size="sm" className="bg-white text-primary hover:bg-secondary font-bold uppercase tracking-widest text-[9px] md:text-[10px] px-4 md:px-6">Force Sync</Button>
+                    <Button size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold uppercase tracking-widest text-[9px] md:text-[10px] px-4 md:px-6">Logs</Button>
                   </div>
                 </CardContent>
-                <div className="absolute top-0 right-0 h-40 w-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
+                <div className="absolute top-0 right-0 h-32 md:h-40 w-32 md:w-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
               </Card>
             </div>
           </main>
