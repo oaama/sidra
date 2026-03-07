@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -24,6 +25,9 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -130,6 +134,10 @@ export const Navbar = () => {
               </Button>
             </SheetTrigger>
             <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-80 p-0 border-none">
+              <SheetHeader className="hidden">
+                <SheetTitle>Navigation Menu</SheetTitle>
+                <SheetDescription>Access SIDRA architectures and narrative.</SheetDescription>
+              </SheetHeader>
               <div className="flex flex-col h-full bg-background p-8">
                 <div className="flex items-center gap-3 mb-12">
                    <TreeDeciduous className="h-8 w-8 text-primary" />
