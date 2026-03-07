@@ -8,9 +8,8 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export const Hero = () => {
-  const { t, language, dir } = useLanguage();
+  const { t, language, subtitle } = useLanguage();
   const title = t("hero.title");
-  const subtitle = t("hero.subtitle");
   
   const [displayText, setDisplayText] = useState("");
   const [isInView, setIsInView] = useState(false);
@@ -59,11 +58,13 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.12),transparent_70%)] animate-pulse-soft" />
       <div className="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/seed/sidra-texture/1920/1080')] opacity-[0.04] pointer-events-none grayscale" />
       
-      <div className="container relative z-10 mx-auto text-center space-y-8 md:space-y-12">
+      <div className="container relative z-10 mx-auto text-center space-y-8 md:space-y-12 overflow-visible">
         <div className="space-y-4 md:space-y-8">
           <div className="animate-reveal">
+            {/* استخدام clamp لضمان بقاء النص في سطر واحد ووضوح تام دون اختفاء أجزاء منه */}
             <h1 className={cn(
-              "font-alexandria text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter leading-none max-w-none mx-auto whitespace-nowrap px-4 mb-4",
+              "font-alexandria font-bold tracking-tighter leading-tight max-w-none mx-auto whitespace-nowrap px-4 mb-4",
+              "text-[clamp(1.5rem,8vw,6rem)]", 
               "text-shimmer-luxury animate-float"
             )}>
               {title}
