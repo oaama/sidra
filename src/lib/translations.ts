@@ -22,7 +22,12 @@ export const translations: any = {
     hero: {
       title: "Welcome to SIDRA",
       subtitle: "SIDRA is a high-velocity AI marketing agency where strategic resilience meets neural precision to redefine human-brand connection.",
-      cta: "Initialize Partnership"
+      cta: "Initialize Partnership",
+      stats: {
+        nodes: "Active Nodes",
+        accuracy: "Neural Accuracy",
+        value: "Value Generated"
+      }
     },
     manifesto: {
       title: "The SIDRA Manifesto",
@@ -196,7 +201,12 @@ export const translations: any = {
     hero: {
       title: "مرحباً في سدرة",
       subtitle: "سدرة هي وكالة تسويق ذكاء اصطناعي عالية السرعة، حيث تلتقي المرونة الاستراتيجية بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة التجارية.",
-      cta: "بدء الشراكة"
+      cta: "بدء الشراكة",
+      stats: {
+        nodes: "عقدة نشطة",
+        accuracy: "دقة عصبية",
+        value: "قيمة محققة"
+      }
     },
     manifesto: {
       title: "بيان سدرة",

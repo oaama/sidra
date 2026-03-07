@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight, Zap, Users, Target, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -68,7 +68,7 @@ export const Hero = () => {
           <div className="animate-reveal">
             <h1 className={cn(
               "font-alexandria font-bold tracking-tighter leading-tight max-w-none mx-auto whitespace-nowrap px-4",
-              "text-[clamp(1.75rem,8vw,5.5rem)]", 
+              "text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] xl:text-[6rem]", 
               "text-shimmer-luxury animate-float"
             )}>
               {title}
@@ -100,11 +100,24 @@ export const Hero = () => {
           </Link>
         </div>
 
-        {/* Dynamic Badge */}
-        <div className="animate-reveal delay-300 pt-8 flex justify-center">
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full neural-glass text-[11px] md:text-xs font-bold uppercase tracking-[0.3em] text-primary/80">
-            <Zap size={14} className="text-primary animate-pulse" />
-            Mainframe Link Active: 99.8% Sync
+        {/* Dynamic Social Proof Statistics */}
+        <div className="animate-reveal delay-300 pt-16 flex justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 p-6 md:p-10 rounded-[2.5rem] neural-glass border-primary/20 shadow-2xl w-full max-w-5xl">
+            {[
+              { icon: Users, value: "500+", label: t("hero.stats.nodes"), color: "text-blue-500" },
+              { icon: Target, value: "99.9%", label: t("hero.stats.accuracy"), color: "text-green-500" },
+              { icon: TrendingUp, value: "$50M+", label: t("hero.stats.value"), color: "text-primary" }
+            ].map((stat, idx) => (
+              <div key={idx} className="flex flex-col items-center gap-3 group">
+                <div className={cn("h-12 w-12 rounded-2xl bg-background/50 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-500", stat.color)}>
+                  <stat.icon size={24} />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-3xl md:text-4xl font-black tracking-tight">{stat.value}</p>
+                  <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground/80">{stat.label}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
