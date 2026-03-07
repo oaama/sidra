@@ -20,7 +20,7 @@ export const translations: any = {
       notifications: "Signals"
     },
     hero: {
-      title: "Algorithmic Roots, Strategic Growth",
+      title: "Synthesizing the Future of Your Brand",
       subtitle: "SIDRA is a high-velocity AI marketing agency where strategic resilience meets neural precision to redefine human-brand connection.",
       cta: "Initialize Partnership"
     },
@@ -194,7 +194,7 @@ export const translations: any = {
       notifications: "الإشارات"
     },
     hero: {
-      title: "جذور خوارزمية، نمو استراتيجي",
+      title: "نُصيغ مستقبل علامتكم التجارية",
       subtitle: "سدرة هي وكالة تسويق ذكاء اصطناعي عالية السرعة، حيث تلتقي المرونة الاستراتيجية بالدقة العصبية لإعادة صياغة العلاقة بين الإنسان والعلامة التجارية.",
       cta: "بدء الشراكة"
     },
@@ -368,7 +368,7 @@ export const translations: any = {
       notifications: "Señales"
     },
     hero: {
-      title: "Raíces Algorítmicas, Crecimiento Estratégico",
+      title: "Sintetizando el futuro de su marca",
       subtitle: "SIDRA es una agencia de marketing de IA de alta velocidad donde la resiliencia estratégica se une a la precisión neural.",
       cta: "Inicializar Asociación"
     },
@@ -407,7 +407,7 @@ export const translations: any = {
       notifications: "Signaux"
     },
     hero: {
-      title: "Racines Algorithmiques, Croissance Stratégique",
+      title: "Synthétiser l'avenir de votre marque",
       subtitle: "SIDRA est une agence de marketing IA à haute vélocité où la résilience stratégique rencontre la précision neurale.",
       cta: "Initialiser le Partenariat"
     },
@@ -422,7 +422,7 @@ export const translations: any = {
       terms: "Conditions de Synthèse",
       cookies: "Buffers de Cookies",
       tagline: "Synthétiser la sagesse biologique avec la précision neurale. Nous construisons des ponts entre l'intelligence humaine et la vitesse des machines.",
-      protocols: "Protocoles"
+      protocols: "Protocole"
     }
   },
   de: {
@@ -446,7 +446,7 @@ export const translations: any = {
       notifications: "Signale"
     },
     hero: {
-      title: "Algorithmische Wurzeln, Strategisches Wachstum",
+      title: "Die Zukunft Ihrer Marke synthetisieren",
       subtitle: "SIDRA ist eine Hochgeschwindigkeits-KI-Marketingagentur, in der strategische Resilienz auf neuronale Präzision trifft.",
       cta: "Partnerschaft Initialisieren"
     },
@@ -485,7 +485,7 @@ export const translations: any = {
       notifications: "信号"
     },
     hero: {
-      title: "算法根基，战略增长",
+      title: "综合您品牌的未来",
       subtitle: "SIDRA 是一家高速人工智能营销机构，战略韧性与神经精准度在此交汇。",
       cta: "初始化合伙关系"
     },
