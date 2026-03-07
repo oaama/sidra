@@ -48,15 +48,24 @@ export const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { href: "/about", label: t("nav.about") },
-    { href: "/services", label: t("nav.services") },
-    { href: "/marketplace", label: t("nav.marketplace") },
-    { href: "/freelance", label: t("nav.freelance") },
+    { href: "/about", label: mounted ? t("nav.about") : "Narrative" },
+    { href: "/services", label: mounted ? t("nav.services") : "Architectures" },
+    { href: "/marketplace", label: mounted ? t("nav.marketplace") : "Asset Store" },
+    { href: "/freelance", label: mounted ? t("nav.freelance") : "Expert Network" },
   ];
 
   const isActive = (path: string) => pathname === path;
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return (
+      <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-3xl">
+        <div className="container mx-auto flex h-16 md:h-24 items-center justify-between px-4 sm:px-6">
+          <div className="font-alexandria text-2xl font-bold text-primary">SIDRA</div>
+          <div className="h-8 w-8 rounded-xl bg-muted animate-pulse" />
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-3xl" dir={dir}>
@@ -65,7 +74,7 @@ export const Navbar = () => {
         {/* Logo Section */}
         <div className="flex items-center gap-4 md:gap-8 lg:gap-12">
           <Link href="/" className="flex items-center group relative overflow-visible shrink-0">
-            <span className="font-alexandria text-[clamp(1.5rem,4vw,3rem)] font-bold tracking-tight text-primary transition-all group-hover:scale-[1.02] leading-tight">
+            <span className="font-alexandria text-[clamp(1.5rem,4vw,3.5rem)] font-bold tracking-tight text-primary transition-all group-hover:scale-[1.02] leading-tight">
               {t("footer.rights")}
             </span>
           </Link>
@@ -156,11 +165,11 @@ export const Navbar = () => {
                 <Menu className="h-5 w-5 text-primary" />
               </Button>
             </SheetTrigger>
-            <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-[85%] sm:max-w-md p-0 border-none shadow-3xl">
+            <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-[85%] sm:max-w-md p-0 border-none shadow-3xl overflow-hidden">
               <div className="flex flex-col h-full bg-background/98 backdrop-blur-3xl">
                 <SheetHeader className="p-8 md:p-12 border-b bg-primary/5 text-left rtl:text-right space-y-4">
                   <div className="flex items-center justify-between">
-                    <SheetTitle className="font-alexandria text-3xl md:text-4xl font-bold text-primary">
+                    <SheetTitle className="font-alexandria text-[clamp(1.5rem,5vw,3rem)] font-bold text-primary">
                       {t("footer.rights")}
                     </SheetTitle>
                     <SheetClose asChild>
@@ -181,7 +190,7 @@ export const Navbar = () => {
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "text-base md:text-xl font-bold tracking-tight transition-all py-3 border-b border-primary/5 flex items-center justify-between group",
+                        "text-sm md:text-base font-bold tracking-tight transition-all py-3 border-b border-primary/5 flex items-center justify-between group",
                         isActive(link.href) ? "text-primary translate-x-1 rtl:-translate-x-1" : "text-foreground hover:text-primary"
                       )}
                       onClick={() => setIsOpen(false)}

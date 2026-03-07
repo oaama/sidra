@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -14,9 +15,11 @@ export const Hero = () => {
   
   const [displayText, setDisplayText] = useState("");
   const [isInView, setIsInView] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMounted(true);
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsInView(entry.isIntersecting);
@@ -32,7 +35,7 @@ export const Hero = () => {
   }, []);
 
   useEffect(() => {
-    if (!isInView || !subtitle) {
+    if (!isInView || !subtitle || !mounted) {
       setDisplayText("");
       return;
     }
@@ -51,7 +54,7 @@ export const Hero = () => {
     }, speed);
 
     return () => clearInterval(typingInterval);
-  }, [subtitle, language, isInView]);
+  }, [subtitle, language, isInView, mounted]);
 
   return (
     <section ref={containerRef} className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-background py-16 px-4 md:px-8">
@@ -66,11 +69,11 @@ export const Hero = () => {
         <div className="space-y-4 md:space-y-6">
           <div className="animate-reveal">
             <h1 className={cn(
-              "font-alexandria font-bold tracking-tighter leading-[1.1]",
-              "text-[clamp(2.5rem,8vw,6.5rem)] md:text-[clamp(4rem,10vw,9rem)]", 
-              "text-shimmer-luxury animate-float px-2"
+              "font-alexandria font-bold tracking-tighter leading-tight",
+              "text-[clamp(2rem,10vw,8rem)] md:text-[clamp(4rem,12vw,11rem)]", 
+              "text-shimmer-luxury animate-float px-4 py-2"
             )}>
-              {title}
+              {mounted ? title : "SIDRA"}
             </h1>
           </div>
           
@@ -86,14 +89,14 @@ export const Hero = () => {
           <Link href="/register" className="w-full sm:w-auto">
             <Button size="lg" className="w-full sm:w-72 h-16 md:h-20 text-lg md:text-xl font-bold rounded-2xl md:rounded-[2.5rem] shadow-2xl hover-lift bg-primary hover:bg-primary/90 group overflow-hidden">
               <span className="relative z-10 flex items-center justify-center gap-3">
-                {t("hero.cta")}
+                {mounted ? t("hero.cta") : "Initialize"}
                 <ArrowRight className="h-5 w-5 md:h-7 md:w-7 transition-transform group-hover:translate-x-3 rtl:rotate-180 rtl:group-hover:-translate-x-3" />
               </span>
             </Button>
           </Link>
           <Link href="/philosophy" className="w-full sm:w-auto">
             <Button variant="outline" size="lg" className="w-full sm:w-72 h-16 md:h-20 text-lg md:text-xl font-bold rounded-2xl md:rounded-[2.5rem] border-primary/20 bg-background/50 backdrop-blur-xl hover:bg-primary/5 hover:border-primary/40 transition-all">
-              {t("nav.philosophy")}
+              {mounted ? t("nav.philosophy") : "Philosophy"}
             </Button>
           </Link>
         </div>
@@ -102,9 +105,9 @@ export const Hero = () => {
         <div className="animate-reveal delay-300 pt-12 flex justify-center">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] neural-glass border-primary/20 shadow-2xl w-full max-w-4xl">
             {[
-              { icon: Users, value: "500+", label: t("hero.stats.nodes"), color: "text-blue-500" },
-              { icon: Target, value: "99.9%", label: t("hero.stats.accuracy"), color: "text-green-500" },
-              { icon: TrendingUp, value: "$50M+", label: t("hero.stats.value"), color: "text-primary" }
+              { icon: Users, value: "500+", label: mounted ? t("hero.stats.nodes") : "Nodes", color: "text-blue-500" },
+              { icon: Target, value: "99.9%", label: mounted ? t("hero.stats.accuracy") : "Accuracy", color: "text-green-500" },
+              { icon: TrendingUp, value: "$50M+", label: mounted ? t("hero.stats.value") : "Value", color: "text-primary" }
             ].map((stat, idx) => (
               <div key={idx} className="flex flex-col items-center gap-2 md:gap-3 group">
                 <div className={cn("h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-background/50 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-500", stat.color)}>
