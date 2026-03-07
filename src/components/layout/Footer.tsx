@@ -31,8 +31,8 @@ export const Footer = () => {
           
           <div className="md:col-span-5 space-y-8">
             <Link href="/" className="flex items-center gap-3 w-fit group">
-              <div className="p-2.5 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm">
-                <TreeDeciduous className="h-7 w-7 transition-transform group-hover:scale-110" />
+              <div className="p-2.5 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm overflow-hidden">
+                <TreeDeciduous className="h-7 w-7 transition-transform group-hover:scale-110 animate-growth" />
               </div>
               <span className="font-headline text-3xl font-bold tracking-tighter text-primary">SIDRA</span>
             </Link>

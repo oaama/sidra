@@ -41,8 +41,8 @@ export default function AboutPage() {
           <div className="container mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="space-y-8">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest">
-                  <TreeDeciduous size={14} />
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest overflow-hidden">
+                  <TreeDeciduous size={14} className="animate-growth" />
                   {t("about.rooted_wisdom")}
                 </div>
                 <h2 className="text-4xl font-headline font-bold">{t("about.story_title")}</h2>

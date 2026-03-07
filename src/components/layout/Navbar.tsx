@@ -87,7 +87,7 @@ export const Navbar = () => {
             <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-[320px] p-0 flex flex-col bg-background">
               <SheetHeader className="p-8 border-b bg-primary/5">
                 <SheetTitle className="flex items-center gap-3 text-primary font-headline text-2xl font-bold">
-                  <TreeDeciduous className="h-8 w-8" />
+                  <TreeDeciduous className="h-8 w-8 animate-growth" />
                   SIDRA
                 </SheetTitle>
               </SheetHeader>
@@ -138,8 +138,8 @@ export const Navbar = () => {
           </Sheet>
 
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="p-2 bg-primary/10 rounded-xl group-hover:bg-primary group-hover:text-white transition-all duration-500">
-              <TreeDeciduous className="h-7 w-7 transition-transform group-hover:scale-110" />
+            <div className="p-2 bg-primary/10 rounded-xl group-hover:bg-primary group-hover:text-white transition-all duration-500 overflow-hidden relative">
+              <TreeDeciduous className="h-7 w-7 transition-transform group-hover:scale-110 animate-growth" />
             </div>
             <span className="font-headline text-2xl font-bold tracking-tighter text-primary">SIDRA</span>
           </Link>
