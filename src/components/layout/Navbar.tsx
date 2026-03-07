@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -14,7 +15,8 @@ import {
   Check, 
   Menu,
   X,
-  LayoutDashboard
+  LayoutDashboard,
+  ArrowRight
 } from "lucide-react";
 import {
   DropdownMenu,
