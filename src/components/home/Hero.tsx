@@ -14,7 +14,7 @@ export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [randomDots, setRandomDots] = useState<{cx: string, cy: string, delay: string, duration: string}[]>([]);
 
-  // نقطة المركز مرتفعة لتكون خلف العنوان الرئيسي مباشرة
+  // نقطة المركز مرتفعة لتكون خلف العنوان الرئيسي مباشرة في الثلث العلوي
   const centerX = 720;
   const centerY = 320; 
 
@@ -129,7 +129,7 @@ export const Hero = () => {
           </div>
           
           <div className="min-h-[3rem] md:min-h-[5rem] max-w-4xl mx-auto px-6">
-            <p className="text-[clamp(0.9rem,2.2vw,1.6rem)] text-foreground/90 leading-relaxed font-bold italic">
+            <p className="text-[clamp(1rem,2.5vw,1.7rem)] text-foreground/90 leading-relaxed font-alexandria font-medium tracking-tight italic">
               {displayText}
               <span className="inline-block w-[3px] md:w-[5px] h-[1.1em] bg-primary/70 mx-1 animate-pulse align-middle" />
             </p>
