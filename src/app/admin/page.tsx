@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -14,7 +13,6 @@ import {
   Users, 
   ShoppingBag, 
   Briefcase, 
-  GraduationCap, 
   Activity, 
   ShieldAlert,
   Search,
@@ -181,7 +179,6 @@ export default function AdminPage() {
               </CardContent>
             </Card>
 
-            {/* Quick Actions / System Health */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
               <Card className="border-primary/10 shadow-sm bg-background/50 backdrop-blur-sm">
                 <CardHeader className="border-b">
@@ -221,9 +218,7 @@ export default function AdminPage() {
                     <Button size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold uppercase tracking-widest text-[10px] px-6">Logs</Button>
                   </div>
                 </CardContent>
-                {/* Decorative Elements */}
                 <div className="absolute top-0 right-0 h-40 w-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
-                <div className="absolute bottom-0 left-0 h-20 w-20 bg-secondary/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-xl" />
               </Card>
             </div>
           </main>

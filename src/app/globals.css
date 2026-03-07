@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --background: 108 20% 96%; /* #F4F8F3 */
+    --background: 108 20% 96%; /* #F4F8F3 - Light Sidra Green */
     --foreground: 106 30% 15%;
     --card: 0 0% 100%;
     --card-foreground: 106 30% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 106 30% 15%;
-    --primary: 106 28% 37%; /* #4F7942 */
+    --primary: 106 28% 37%; /* #4F7942 - Deep Forest Green */
     --primary-foreground: 108 20% 98%;
-    --secondary: 68 83% 63%; /* #D8ED55 */
+    --secondary: 68 83% 63%; /* #D8ED55 - Silicon Lime */
     --secondary-foreground: 106 30% 15%;
     --muted: 108 10% 90%;
     --muted-foreground: 106 10% 40%;
@@ -23,7 +23,7 @@
     --border: 106 15% 85%;
     --input: 106 15% 85%;
     --ring: 106 28% 37%;
-    --radius: 1rem;
+    --radius: 1.25rem;
   }
 
   .dark {
@@ -52,25 +52,21 @@
     @apply border-border transition-all duration-300;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased overflow-x-hidden selection:bg-primary/30;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tight;
   }
 }
 
-/* Custom Animations */
-.animate-reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/* Custom Neural Animations */
+@keyframes reveal {
+  0% { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
-@keyframes reveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.animate-reveal {
+  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .delay-100 { animation-delay: 100ms; }
@@ -79,9 +75,14 @@
 .delay-400 { animation-delay: 400ms; }
 
 .glass-card {
-  @apply bg-white/70 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/5;
+  @apply bg-white/40 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-2xl;
 }
 
 .hover-lift {
   @apply hover:-translate-y-2 hover:shadow-2xl transition-all duration-500;
+}
+
+.neural-grid {
+  background-image: radial-gradient(circle at 2px 2px, hsl(var(--primary) / 0.05) 1px, transparent 0);
+  background-size: 32px 32px;
 }
