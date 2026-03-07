@@ -46,7 +46,13 @@ export const translations: any = {
       mission_title: "Our Mission",
       mission_content: "To empower brands through high-velocity AI architectures that bridge the gap between human intuition and machine velocity, ensuring sustainable growth in an evolving digital landscape.",
       vision_title: "Our Vision",
-      vision_content: "To become the global standard for neural-driven marketing, where every strategy is a perfect synthesis of data integrity and creative brilliance."
+      vision_content: "To become the global standard for neural-driven marketing, where every strategy is a perfect synthesis of data integrity and creative brilliance.",
+      rooted_wisdom: "Rooted Wisdom",
+      quote: "Intelligence is the resolution of uncertainty. Branding is the architecture of trust. We unify both through the SIDRA Matrix.",
+      velocity_title: "Our Velocity",
+      velocity_content: "We operate at the intersection of data integrity and creative speed.",
+      cta_title: "Ready to Synchronize Your Brand?",
+      cta_subtitle: "Join the global network of SIDRA nodes and accelerate your strategic growth today."
     },
     services: {
       title: "Neural Architectures",
@@ -197,7 +203,13 @@ export const translations: any = {
       mission_title: "مهمتنا",
       mission_content: "تمكين العلامات التجارية من خلال معماريات ذكاء اصطناعي عالية السرعة تجسر الفجوة بين الحدس البشري وسرعة الآلة، مما يضمن نمواً مستداماً في المشهد الرقمي المتطور.",
       vision_title: "رؤيتنا",
-      vision_content: "أن نصبح المعيار العالمي للتسويق المدفوع عصبياً، حيث تكون كل استراتيجية توليفاً مثالياً لنزاهة البيانات والبراعة الإبداعية."
+      vision_content: "أن نصبح المعيار العالمي للتسويق المدفوع عصبياً، حيث تكون كل استراتيجية توليفاً مثالياً لنزاهة البيانات والبراعة الإبداعية.",
+      rooted_wisdom: "حكمة متجذرة",
+      quote: "الذكاء هو حل عدم اليقين. العلامة التجارية هي هندسة الثقة. نحن نوحد الاثنين من خلال مصفوفة سدرة.",
+      velocity_title: "سرعتنا الفائقة",
+      velocity_content: "نحن نعمل في نقطة التقاء نزاهة البيانات والسرعة الإبداعية.",
+      cta_title: "هل أنت جاهز لمزامنة علامتك التجارية؟",
+      cta_subtitle: "انضم إلى شبكة سدرة العالمية وعزز نموك الاستراتيجي اليوم."
     },
     services: {
       title: "المعماريات العصبية",
@@ -326,6 +338,11 @@ export const translations: any = {
       subtitle: "SIDRA es una agencia de marketing de IA de alta velocidad donde la resiliencia estratégica se une a la precisión neural.",
       cta: "Inicializar Asociación"
     },
+    about: {
+      title: "Narrativa SIDRA",
+      cta_title: "¿Listo para sincronizar su marca?",
+      cta_subtitle: "Únase a la red global de nodos SIDRA y acelere su crecimiento estratégico hoy."
+    },
     footer: {
       rights: "SIDRA",
       privacy: "Protocolo de Privacidad",
@@ -359,6 +376,11 @@ export const translations: any = {
       title: "Racines Algorithmiques, Croissance Stratégique",
       subtitle: "SIDRA est une agence de marketing IA à haute vélocité où la résilience stratégique rencontre la précision neurale.",
       cta: "Initialiser le Partenariat"
+    },
+    about: {
+      title: "Narrative SIDRA",
+      cta_title: "Prêt à synchroniser votre marque ?",
+      cta_subtitle: "Rejoignez le réseau mondial des nœuds SIDRA et accélérez votre croissance stratégique dès aujourd'hui."
     },
     footer: {
       rights: "SIDRA",
@@ -394,6 +416,11 @@ export const translations: any = {
       subtitle: "SIDRA ist eine Hochgeschwindigkeits-KI-Marketingagentur, in der strategische Resilienz auf neuronale Präzision trifft.",
       cta: "Partnerschaft Initialisieren"
     },
+    about: {
+      title: "SIDRA-Erzählung",
+      cta_title: "Bereit, Ihre Marke zu synchronisieren?",
+      cta_subtitle: "Treten Sie dem globalen Netzwerk der SIDRA-Knoten bei und beschleunigen Sie noch heute Ihr strategisches Wachstum."
+    },
     footer: {
       rights: "SIDRA",
       privacy: "Datenschutzprotokoll",
@@ -427,6 +454,11 @@ export const translations: any = {
       title: "算法根基，战略增长",
       subtitle: "SIDRA 是一家高速人工智能营销机构，战略韧性与神经精准度在此交汇。",
       cta: "初始化合伙关系"
+    },
+    about: {
+      title: "SIDRA 叙述",
+      cta_title: "准备好同步您的品牌了吗？",
+      cta_subtitle: "加入 SIDRA 节点的全球网络，立即加速您的战略增长。"
     },
     footer: {
       rights: "SIDRA",

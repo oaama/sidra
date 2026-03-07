@@ -15,7 +15,7 @@ export default function AboutPage() {
   const values = [
     { icon: Target, title: t("about.mission_title"), content: t("about.mission_content") },
     { icon: Eye, title: t("about.vision_title"), content: t("about.vision_content") },
-    { icon: Zap, title: "Our Velocity", content: "We operate at the intersection of data integrity and creative speed." }
+    { icon: Zap, title: t("about.velocity_title"), content: t("about.velocity_content") }
   ];
 
   return (
@@ -43,7 +43,7 @@ export default function AboutPage() {
               <div className="space-y-8">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest">
                   <TreeDeciduous size={14} />
-                  Rooted Wisdom
+                  {t("about.rooted_wisdom")}
                 </div>
                 <h2 className="text-4xl font-headline font-bold">{t("about.story_title")}</h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
@@ -52,7 +52,7 @@ export default function AboutPage() {
                 <div className="p-8 bg-muted/20 rounded-[2.5rem] border border-primary/5 relative">
                   <Quote className="absolute top-4 left-4 text-primary/10 h-12 w-12" />
                   <p className="italic text-foreground font-medium relative z-10">
-                    "Intelligence is the resolution of uncertainty. Branding is the architecture of trust. We unify both through the SIDRA Matrix."
+                    {t("about.quote")}
                   </p>
                 </div>
               </div>
@@ -81,10 +81,10 @@ export default function AboutPage() {
         <section className="py-24 bg-primary text-primary-foreground">
           <div className="container mx-auto px-6 text-center space-y-8">
             <h2 className="text-4xl md:text-5xl font-headline font-bold max-w-3xl mx-auto">
-              Ready to Synchronize Your Brand?
+              {t("about.cta_title")}
             </h2>
             <p className="text-xl opacity-80 max-w-2xl mx-auto">
-              Join the global network of SIDRA nodes and accelerate your strategic growth today.
+              {t("about.cta_subtitle")}
             </p>
             <div className="pt-4">
               <Link href="/register">
