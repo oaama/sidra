@@ -158,50 +158,54 @@ export const Navbar = () => {
               </Button>
             </SheetTrigger>
             <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-[88%] sm:max-w-md p-0 border-none shadow-3xl">
-              <div className="flex flex-col h-full bg-background/95 backdrop-blur-3xl">
-                <SheetHeader className="p-10 md:p-14 border-b bg-primary/5 text-left rtl:text-right">
+              <div className="flex flex-col h-full bg-background/98 backdrop-blur-3xl">
+                <SheetHeader className="p-10 md:p-16 border-b bg-primary/5 text-left rtl:text-right space-y-4">
                   <div className="flex items-center justify-between">
-                    <SheetTitle className="font-alexandria text-4xl font-bold text-primary">
+                    <SheetTitle className="font-alexandria text-4xl md:text-5xl font-bold text-primary">
                       {t("footer.rights")}
                     </SheetTitle>
                     <SheetClose asChild>
-                      <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl">
+                      <Button variant="ghost" size="icon" className="h-14 w-14 rounded-2xl hover:bg-primary/10">
                         <X className="h-8 w-8 text-primary" />
                       </Button>
                     </SheetClose>
                   </div>
-                  <SheetDescription className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/60 mt-6 leading-relaxed">
+                  <SheetDescription className="text-xs font-medium text-muted-foreground leading-relaxed">
                     {t("footer.tagline")}
                   </SheetDescription>
                 </SheetHeader>
                 
-                <div className="flex flex-col p-10 md:p-14 gap-8 overflow-y-auto">
+                <div className="flex flex-col p-10 md:p-16 gap-4 overflow-y-auto">
+                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary/40 mb-2">Neural Navigation</span>
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "text-3xl font-bold tracking-tighter transition-all py-4 border-b border-primary/5 flex items-center justify-between group",
-                        isActive(link.href) ? "text-primary pl-4 rtl:pr-4" : "text-foreground hover:text-primary"
+                        "text-2xl md:text-4xl font-bold tracking-tighter transition-all py-4 border-b border-primary/5 flex items-center justify-between group",
+                        isActive(link.href) ? "text-primary translate-x-4 rtl:-translate-x-4" : "text-foreground hover:text-primary"
                       )}
                       onClick={() => setIsOpen(false)}
                     >
                       {link.label}
-                      <ArrowRight className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-all -translate-x-4 group-hover:translate-x-0 rtl:rotate-180" />
+                      <ArrowRight className={cn(
+                        "h-6 w-6 transition-all opacity-0 group-hover:opacity-100",
+                        dir === "rtl" ? "rotate-180 -translate-x-4 group-hover:translate-x-0" : "-translate-x-4 group-hover:translate-x-0"
+                      )} />
                     </Link>
                   ))}
                 </div>
 
-                <div className="mt-auto p-10 md:p-14 border-t bg-primary/5 space-y-6">
+                <div className="mt-auto p-10 md:p-16 border-t bg-primary/5 space-y-6">
                   {!user ? (
                     <Link href="/login" onClick={() => setIsOpen(false)} className="block w-full">
-                      <Button className="w-full h-18 md:h-22 rounded-[2rem] font-bold uppercase tracking-[0.2em] text-sm shadow-2xl shadow-primary/10">
+                      <Button className="w-full h-20 md:h-24 rounded-[2.5rem] font-bold uppercase tracking-[0.2em] text-sm md:text-lg shadow-2xl shadow-primary/10 hover:scale-[1.02] transition-transform">
                         {t("nav.login")}
                       </Button>
                     </Link>
                   ) : (
                     <Link href="/dashboard" onClick={() => setIsOpen(false)} className="block w-full">
-                      <Button variant="outline" className="w-full h-18 md:h-22 rounded-[2rem] font-bold uppercase tracking-[0.2em] text-sm border-primary/20 backdrop-blur-md">
+                      <Button variant="outline" className="w-full h-20 md:h-24 rounded-[2.5rem] font-bold uppercase tracking-[0.2em] text-sm md:text-lg border-primary/20 backdrop-blur-md hover:bg-primary/5">
                         {t("nav.dashboard")}
                       </Button>
                     </Link>
