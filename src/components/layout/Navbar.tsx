@@ -1,8 +1,7 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "next/navigation";
 import { usePathname } from "next/navigation";
 import { useLanguage, languages, Language } from "@/components/providers/LanguageProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
@@ -16,7 +15,8 @@ import {
   Menu,
   X,
   LayoutDashboard,
-  ArrowRight
+  ArrowRight,
+  Cpu
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -52,6 +52,8 @@ export const Navbar = () => {
     { href: "/services", label: mounted ? t("nav.services") : "Architectures" },
     { href: "/marketplace", label: mounted ? t("nav.marketplace") : "Asset Store" },
     { href: "/freelance", label: mounted ? t("nav.freelance") : "Expert Network" },
+    { href: "/chatbot", label: mounted ? t("nav.chatbot") : "Sidra Bot", highlight: true },
+    { href: "/contact", label: mounted ? t("nav.contact") : "Sync" },
   ];
 
   const isActive = (path: string) => pathname === path;
@@ -87,15 +89,21 @@ export const Navbar = () => {
                 href={link.href} 
                 className={cn(
                   "text-[10px] xl:text-sm font-bold uppercase tracking-[0.1em] transition-all relative py-2 group whitespace-nowrap",
-                  isActive(link.href) ? "text-primary" : "text-muted-foreground/60 hover:text-primary"
+                  isActive(link.href) ? "text-primary" : "text-muted-foreground/60 hover:text-primary",
+                  link.highlight && "text-primary bg-primary/5 px-4 rounded-full border border-primary/10"
                 )}
               >
-                {link.label}
-                <span className={cn(
-                  "absolute bottom-0 h-[1.5px] bg-primary transition-all duration-300",
-                  isActive(link.href) ? "w-full" : "w-0 group-hover:w-full",
-                  dir === "rtl" ? "right-0" : "left-0"
-                )} />
+                <span className="flex items-center gap-2">
+                  {link.highlight && <Cpu size={14} className="animate-pulse" />}
+                  {link.label}
+                </span>
+                {!link.highlight && (
+                  <span className={cn(
+                    "absolute bottom-0 h-[1.5px] bg-primary transition-all duration-300",
+                    isActive(link.href) ? "w-full" : "w-0 group-hover:w-full",
+                    dir === "rtl" ? "right-0" : "left-0"
+                  )} />
+                )}
               </Link>
             ))}
           </div>
@@ -195,7 +203,10 @@ export const Navbar = () => {
                       )}
                       onClick={() => setIsOpen(false)}
                     >
-                      {link.label}
+                      <span className="flex items-center gap-3">
+                        {link.highlight && <Cpu size={16} className="text-primary animate-pulse" />}
+                        {link.label}
+                      </span>
                       <ArrowRight className={cn(
                         "h-5 w-5 transition-all opacity-0 group-hover:opacity-100",
                         dir === "rtl" ? "rotate-180 -translate-x-4 group-hover:translate-x-0" : "-translate-x-4 group-hover:translate-x-0"

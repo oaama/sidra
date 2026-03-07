@@ -17,7 +17,8 @@ export const translations: any = {
       settings: "Buffer",
       logout: "Terminate",
       admin: "Core Control",
-      notifications: "Signals"
+      notifications: "Signals",
+      chatbot: "Sidra Bot"
     },
     hero: {
       title: "Welcome to SIDRA",
@@ -42,6 +43,24 @@ export const translations: any = {
         velocity: "Velocity",
         velocity_desc: "Real-time synthesis of market signals for immediate brand growth."
       }
+    },
+    chatbot: {
+      title: "Sidra Neural Chatbot",
+      subtitle: "Intelligent conversational agents tuned to local dialects and cultural nuances.",
+      placeholder: "Ask Sidra anything about your campaign...",
+      send: "Transmit",
+      dialect_label: "Target Dialect",
+      role_label: "Assistant Tone",
+      system_msg: "Mainframe Link Established. Awaiting Cultural Input."
+    },
+    contact: {
+      title: "Initialize Sync",
+      subtitle: "Connect your brand to our neural matrix for global expansion.",
+      name: "Identity Identifier",
+      email: "Digital Address",
+      message: "Neural Input / Proposal",
+      send: "Establish Link",
+      success: "Sync Successful. Our operators will pulse back shortly."
     },
     about: {
       title: "The SIDRA Narrative",
@@ -186,7 +205,7 @@ export const translations: any = {
       about: "القصة",
       services: "المعماريات العصبية",
       philosophy: "الفلسفة",
-      contact: "اتصال",
+      contact: "تزامن",
       login: "دخول",
       register: "بدء التزامن",
       dashboard: "اللوحة العصبية",
@@ -198,7 +217,26 @@ export const translations: any = {
       settings: "الإعدادات",
       logout: "إنهاء الجلسة",
       admin: "تحكم النواة",
-      notifications: "الإشارات"
+      notifications: "الإشارات",
+      chatbot: "مساعد سدرة"
+    },
+    chatbot: {
+      title: "مساعد سدرة العصبي",
+      subtitle: "وكلاء محادثة أذكياء مضبوطون على اللهجات المحلية واللمسات الثقافية.",
+      placeholder: "اسأل سدرة أي شيء عن حملتك...",
+      send: "إرسال",
+      dialect_label: "اللهجة المستهدفة",
+      role_label: "نبرة المساعد",
+      system_msg: "تم إنشاء رابط النواة. بانتظار المدخلات الثقافية."
+    },
+    contact: {
+      title: "بدء التزامن",
+      subtitle: "اربط علامتك التجارية بمصفوفتنا العصبية للتوسع العالمي.",
+      name: "معرف الهوية",
+      email: "العنوان الرقمي",
+      message: "المدخلات العصبية / المقترح",
+      send: "إنشاء الرابط",
+      success: "تم التزامن بنجاح. سيقوم مشغلونا بالرد قريباً."
     },
     hero: {
       title: "مرحباً في سدرة",
