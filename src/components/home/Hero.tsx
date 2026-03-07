@@ -1,6 +1,7 @@
+
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -9,8 +10,28 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Link from "next/link";
 
 export const Hero = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
+  const subtitle = t("hero.subtitle");
+  const [displayText, setDisplayText] = useState("");
+
+  useEffect(() => {
+    // إعادة تعيين النص عند تغيير اللغة أو النص الأصلي
+    setDisplayText("");
+    let i = 0;
+    const speed = 40; // سرعة الكتابة بالملي ثانية
+    
+    const typingInterval = setInterval(() => {
+      if (i < subtitle.length) {
+        setDisplayText(subtitle.substring(0, i + 1));
+        i++;
+      } else {
+        clearInterval(typingInterval);
+      }
+    }, speed);
+
+    return () => clearInterval(typingInterval);
+  }, [subtitle, language]);
 
   return (
     <div className="relative overflow-hidden bg-background pt-24 pb-16 sm:pt-32 sm:pb-24">
@@ -26,9 +47,12 @@ export const Hero = () => {
               {t("hero.title")}
             </h1>
             
-            <p className="animate-reveal delay-200 mt-8 text-xl sm:text-2xl leading-relaxed text-muted-foreground max-w-2xl mx-auto font-medium">
-              {t("hero.subtitle")}
-            </p>
+            <div className="min-h-[5rem] flex items-center justify-center">
+              <p className="text-xl sm:text-2xl leading-relaxed text-muted-foreground max-w-2xl mx-auto font-medium relative">
+                {displayText}
+                <span className="inline-block w-0.5 h-6 bg-primary ml-1 animate-pulse align-middle" aria-hidden="true" />
+              </p>
+            </div>
           </div>
           
           {/* CTA Buttons with Lift Effect */}
