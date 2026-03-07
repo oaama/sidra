@@ -96,17 +96,19 @@
   background: linear-gradient(
     90deg,
     hsl(var(--foreground)) 0%,
-    hsl(var(--primary)) 25%,
+    hsl(var(--primary)) 45%,
     hsl(var(--foreground)) 50%,
-    hsl(var(--primary)) 75%,
+    hsl(var(--primary)) 55%,
     hsl(var(--foreground)) 100%
   );
   background-size: 200% auto;
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
-  animation: shine 4s linear infinite;
+  animation: shine 6s linear infinite;
   display: inline-block;
+  /* إضافة ظل خفيف جداً لتحديد نقاط الحروف */
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));
 }
 
 .delay-100 { animation-delay: 100ms; }

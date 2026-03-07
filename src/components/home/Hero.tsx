@@ -63,7 +63,7 @@ export const Hero = () => {
         <div className="space-y-4 md:space-y-8">
           <div className="animate-reveal">
             <h1 className={cn(
-              "font-alexandria text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter leading-tight drop-shadow-sm max-w-none mx-auto whitespace-nowrap px-4 mb-4",
+              "font-alexandria text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter leading-none max-w-none mx-auto whitespace-nowrap px-4 mb-4",
               "text-shimmer-luxury animate-float"
             )}>
               {title}
