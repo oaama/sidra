@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -42,7 +41,7 @@ export default function PhilosophyPage() {
                 <p className="text-lg leading-relaxed text-muted-foreground animate-reveal delay-400">
                   {t("philosophy.tree_desc")}
                 </p>
-                {/* إضافة أنيميشن للصندوق المطلوب */}
+                {/* صندوق الاقتباس مع أنيميشن مفعّل */}
                 <div className="p-6 bg-primary/5 border-l-4 border-primary rounded-r-xl animate-reveal delay-500 shadow-sm">
                   <Quote className="h-8 w-8 text-primary/20 mb-2" />
                   <p className="text-sm italic text-foreground/80 leading-relaxed">
@@ -94,7 +93,7 @@ export default function PhilosophyPage() {
               </div>
             </section>
 
-            <section className="text-center py-16 border-t border-primary/5 animate-reveal">
+            <section className="text-center py-16 border-t border-primary/5 animate-reveal delay-400">
               <div className="max-w-2xl mx-auto space-y-6">
                  <Zap className="h-12 w-12 text-primary mx-auto opacity-50 animate-bounce" />
                  <p className="text-xl font-headline text-muted-foreground leading-relaxed">

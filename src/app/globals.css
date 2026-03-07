@@ -80,8 +80,15 @@
   100% { background-position: 200% 50%; }
 }
 
+@keyframes growth {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
 .animate-reveal {
-  animation: reveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0; /* تأكد من أنها تبدأ غير مرئية */
 }
 
 .animate-float {
@@ -90,6 +97,10 @@
 
 .animate-pulse-soft {
   animation: pulse-soft 8s ease-in-out infinite;
+}
+
+.animate-growth {
+  animation: growth 3s ease-in-out infinite;
 }
 
 .text-shimmer-luxury {
@@ -107,9 +118,8 @@
   -webkit-background-clip: text;
   animation: shine 10s linear infinite;
   display: inline-block;
-  /* تحسين إبراز النقاط والوضوح الكريستالي للحروف */
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.06));
-  padding: 0.1em 0.02em;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  padding: 0.1em 0.05em;
   will-change: transform, opacity;
 }
 
@@ -124,3 +134,7 @@
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
