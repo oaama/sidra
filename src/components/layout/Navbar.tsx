@@ -199,7 +199,7 @@ export const Navbar = () => {
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "text-xs md:text-sm font-bold tracking-tight transition-all py-3 border-b border-primary/5 flex items-center justify-between group",
+                        "text-[11px] md:text-sm font-bold tracking-tight transition-all py-3 border-b border-primary/5 flex items-center justify-between group",
                         isActive(link.href) ? "text-primary translate-x-1 rtl:-translate-x-1" : "text-foreground hover:text-primary"
                       )}
                       onClick={() => setIsOpen(false)}

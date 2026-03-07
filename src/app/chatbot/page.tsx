@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -22,14 +23,20 @@ type Message = {
 
 export default function ChatbotPage() {
   const { t, dir } = useLanguage();
-  const [messages, setMessages] = useState<Message[]>([
-    { id: "1", text: t("chatbot.system_msg"), sender: "bot", timestamp: new Date() }
-  ]);
+  const [mounted, setMounted] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [dialect, setDialect] = useState("Modern Standard");
   const [tone, setTone] = useState("Expert");
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+    setMessages([
+      { id: "1", text: t("chatbot.system_msg"), sender: "bot", timestamp: new Date() }
+    ]);
+  }, [t]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -91,8 +98,12 @@ export default function ChatbotPage() {
             <div className="mx-auto h-20 w-20 rounded-[2rem] bg-primary/10 flex items-center justify-center text-primary shadow-inner border border-primary/5">
               <Brain className="h-10 w-10 animate-pulse" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary">{t("chatbot.title")}</h1>
-            <p className="text-lg text-muted-foreground font-medium">{t("chatbot.subtitle")}</p>
+            <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary">
+              {mounted ? t("chatbot.title") : "Sidra Neural Chatbot"}
+            </h1>
+            <p className="text-lg text-muted-foreground font-medium">
+              {mounted ? t("chatbot.subtitle") : ""}
+            </p>
           </header>
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -106,7 +117,9 @@ export default function ChatbotPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t("chatbot.dialect_label")}</label>
+                  <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    {mounted ? t("chatbot.dialect_label") : "Dialect"}
+                  </label>
                   <Select value={dialect} onValueChange={setDialect}>
                     <SelectTrigger className="bg-muted/10 border-none rounded-xl">
                       <SelectValue />
@@ -117,7 +130,9 @@ export default function ChatbotPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t("chatbot.role_label")}</label>
+                  <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    {mounted ? t("chatbot.role_label") : "Tone"}
+                  </label>
                   <Select value={tone} onValueChange={setTone}>
                     <SelectTrigger className="bg-muted/10 border-none rounded-xl">
                       <SelectValue />
@@ -159,7 +174,7 @@ export default function ChatbotPage() {
                           "text-[9px] mt-2 font-bold opacity-60 uppercase tracking-tighter",
                           m.sender === "user" ? "text-right rtl:text-left" : "text-left rtl:text-right"
                         )}>
-                          {m.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          {mounted ? m.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "--:--"}
                         </div>
                       </div>
                     </div>
@@ -181,7 +196,7 @@ export default function ChatbotPage() {
               <div className="p-6 md:p-8 bg-background/50 border-t border-primary/10">
                 <div className="flex gap-4 items-center">
                   <Input 
-                    placeholder={t("chatbot.placeholder")} 
+                    placeholder={mounted ? t("chatbot.placeholder") : "..."} 
                     className="flex-1 h-14 bg-muted/10 border-none rounded-2xl px-6 font-medium"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
