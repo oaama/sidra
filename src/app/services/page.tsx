@@ -5,16 +5,16 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Search, MessageSquare, Zap, Network } from "lucide-react";
+import { Search, MessageSquare, Zap, Network, ShieldCheck, FileText, Cpu } from "lucide-react";
 
 export default function ServicesPage() {
   const { t, dir } = useLanguage();
 
   const services = [
-    { icon: Search, title: t("services.freelance"), desc: t("services.freelance_desc") },
-    { icon: Network, title: t("services.academy"), desc: t("services.academy_desc") },
-    { icon: Zap, title: t("services.market"), desc: t("services.market_desc") },
-    { icon: MessageSquare, title: t("services.council"), desc: t("services.council_desc") }
+    { icon: ShieldCheck, title: t("services.audit"), desc: t("services.audit_desc") },
+    { icon: Network, title: t("services.hub"), desc: t("services.hub_desc") },
+    { icon: FileText, title: t("services.sponsor"), desc: t("services.sponsor_desc") },
+    { icon: Cpu, title: t("services.chatbot"), desc: t("services.chatbot_desc") }
   ];
 
   return (
@@ -24,7 +24,7 @@ export default function ServicesPage() {
         <div className="container mx-auto px-6">
           <div className="text-center mb-16 space-y-4">
             <div className="inline-block p-2 px-4 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest mb-4">
-              Our Capabilities
+              {dir === "rtl" ? "قدراتنا التقنية" : "Our Technical Capabilities"}
             </div>
             <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary mb-4">{t("services.title")}</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-medium">{t("services.subtitle")}</p>

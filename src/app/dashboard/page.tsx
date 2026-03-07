@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -18,7 +17,9 @@ import {
   ArrowUpRight,
   TrendingUp,
   CreditCard,
-  Network
+  Network,
+  Award,
+  Brain
 } from "lucide-react";
 import { useMockAuth } from "@/components/providers/AuthProvider";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -36,7 +37,9 @@ export default function DashboardPage() {
     completedTasks: 0, 
     totalTasks: 0,
     activeProjects: 0,
-    computeCredits: 1250 
+    computeCredits: 1250,
+    neuralXp: 450,
+    nodeLevel: 4
   });
 
   useEffect(() => {
@@ -55,7 +58,9 @@ export default function DashboardPage() {
         completedTasks: completedCount,
         totalTasks: savedTasks.length,
         activeProjects: savedJobs.length,
-        computeCredits: 1250 
+        computeCredits: 1250,
+        neuralXp: 450 + (completedCount * 50),
+        nodeLevel: 4 + Math.floor(completedCount / 2)
       });
     }
   }, [user]);
@@ -70,6 +75,7 @@ export default function DashboardPage() {
 
   const currentRole = user.role || GlobalRole.FREELANCER;
   const taskProgress = stats.totalTasks > 0 ? (stats.completedTasks / stats.totalTasks) * 100 : 0;
+  const xpProgress = (stats.neuralXp % 1000) / 10;
 
   return (
     <SidebarProvider>
@@ -89,11 +95,14 @@ export default function DashboardPage() {
                 <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary">{t("dashboard.welcome")}, {user.name}</h1>
               </div>
               <div className="flex gap-3">
-                <Button size="sm" variant="outline" className="gap-2 neural-glass px-6">
-                  <Activity size={14} className="text-primary" />
-                  System Pulse
-                </Button>
-                <Button size="sm" className="bg-primary px-6 shadow-xl shadow-primary/10">Sync Node</Button>
+                <div className="flex flex-col items-end gap-1">
+                  <div className="flex items-center gap-2 text-primary font-bold text-sm">
+                    <Award size={18} />
+                    <span>{t("dashboard.level")} {stats.nodeLevel}</span>
+                  </div>
+                  <Progress value={xpProgress} className="w-32 h-1.5" />
+                  <span className="text-[9px] font-bold text-muted-foreground">{stats.neuralXp} {t("dashboard.xp")}</span>
+                </div>
               </div>
             </header>
 
@@ -215,16 +224,16 @@ export default function DashboardPage() {
                 <Card className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 border-primary/10 shadow-2xl overflow-hidden relative rounded-[3rem]">
                   <CardContent className="pt-10 text-center space-y-6 relative z-10 px-8 pb-12">
                     <div className="mx-auto h-20 w-20 rounded-[2rem] bg-primary flex items-center justify-center text-white shadow-2xl rotate-3 hover:rotate-0 transition-transform">
-                      <Users className="h-10 w-10" />
+                      <Brain className="h-10 w-10" />
                     </div>
                     <div className="space-y-3">
-                      <h3 className="font-headline font-black text-2xl text-primary">Global Neural Net</h3>
+                      <h3 className="font-headline font-black text-2xl text-primary">Sidra Hub</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed px-4 font-medium italic">
-                        "Collaborate with specialized intelligence nodes across the global SIDRA architectures."
+                        {dir === "rtl" ? "اتصل بنخبة المواهب والشركات العالمية عبر نظام التقييم الذكي." : "Connect with elite talents and corporations via our smart evaluation hub."}
                       </p>
                     </div>
                     <Button variant="outline" className="w-full neural-glass border-primary/20 hover:bg-primary hover:text-white rounded-[1.5rem] py-8 font-black uppercase tracking-[0.2em] text-[10px]">
-                      Scan Frequencies
+                      {dir === "rtl" ? "دخول المختبر" : "Enter Neural Lab"}
                     </Button>
                   </CardContent>
                   <div className="absolute top-0 right-0 h-48 w-48 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
@@ -236,8 +245,8 @@ export default function DashboardPage() {
                   </CardHeader>
                   <CardContent className="space-y-2 px-6 pb-10">
                      {[
-                       { color: 'bg-primary', label: 'AI Marketing Documentation' },
-                       { color: 'bg-secondary', label: 'Prompt Engineering Guide' },
+                       { color: 'bg-primary', label: 'Cultural Audit AI Guide' },
+                       { color: 'bg-secondary', label: 'Sponsor Kit Methodology' },
                        { color: 'bg-destructive', label: 'Security Audit Protocols' }
                      ].map((res, i) => (
                        <Button key={i} variant="ghost" className="w-full justify-start text-xs font-bold gap-4 h-14 px-6 rounded-2xl hover:bg-primary/5 group">

@@ -62,14 +62,14 @@ export const translations: any = {
     services: {
       title: "Neural Architectures",
       subtitle: "A comprehensive cognitive hub powered by specialized AI tools for global reach and talent incubation.",
-      freelance: "Sidra Cultural AI Audit",
-      freelance_desc: "Analyze and adapt campaigns to fit local cultures and dialects with precision using our advanced Audit AI.",
-      academy: "Sidra Hub",
-      academy_desc: "The connection node between corporations and elite student talents using gamified evaluation systems.",
-      market: "Sidra Sponsor Kit",
-      market_desc: "Automated sponsorship proposal generator and matching system for high-impact events.",
-      council: "Sidra Chatbot",
-      council_desc: "Intelligent conversational agents tuned to local dialects to drive massive sales conversion."
+      audit: "Audit AI Cultural Sidra",
+      audit_desc: "Analyze and adapt campaigns to fit local cultures and dialects with precision using our advanced Audit AI.",
+      hub: "Sidra Hub",
+      hub_desc: "The connection node between corporations and elite student talents using gamified evaluation systems.",
+      sponsor: "Generator Kit Sponsor",
+      sponsor_desc: "Automated sponsorship proposal generator and matching system for high-impact events.",
+      chatbot: "Sidra Chatbot",
+      chatbot_desc: "Intelligent conversational agents tuned to local dialects to drive massive sales conversion."
     },
     philosophy: {
       title: "The Alchemy of Intelligence",
@@ -87,6 +87,8 @@ export const translations: any = {
     dashboard: {
       welcome: "Welcome back, Operator",
       summary: "Neural Overview",
+      xp: "Neural XP",
+      level: "Node Level",
       stats: {
         tasks: "Active Campaigns",
         wallet: "Compute Credits",
@@ -142,7 +144,7 @@ export const translations: any = {
     },
     academy: {
       title: "Neural Lab",
-      subtitle: "Accelerate your cognitive evolution through high-level AI training.",
+      subtitle: "Accelerate your cognitive evolution through high-level AI training via Sidra Hub.",
       enroll: "Initialize Training",
       courses: "Available Modules"
     },
@@ -241,14 +243,14 @@ export const translations: any = {
     services: {
       title: "المعماريات العصبية",
       subtitle: "مركز إدراكي شامل مدعوم بأدوات ذكاء اصطناعي متخصصة للوصول العالمي واحتضان المواهب.",
-      freelance: "Sidra Cultural AI Audit",
-      freelance_desc: "تحليل وتكييف الحملات لتناسب الثقافات واللهجات المحلية بدقة متناهية باستخدام تقنياتنا المتقدمة.",
-      academy: "Sidra Hub",
-      academy_desc: "حلقة الوصل بين الشركات ونخبة المواهب الطلابية باستخدام أنظمة تقييم تفاعلية متطورة.",
-      market: "Sidra Sponsor Kit",
-      market_desc: "أداة ذكية لتوليد مقترحات الرعاية والبحث عن الرعاة المحتملين للفعاليات الكبرى.",
-      council: "Sidra Chatbot",
-      council_desc: "مساعدون أذكياء يتحدثون بلهجة وثقافة العميل لزيادة معدلات التحويل وإتمام المبيعات بفعالية."
+      audit: "Audit AI Cultural Sidra",
+      audit_desc: "تحليل وتكييف الحملات لتناسب الثقافات واللهجات المحلية بدقة متناهية باستخدام تقنياتنا المتقدمة.",
+      hub: "Sidra Hub",
+      hub_desc: "حلقة الوصل بين الشركات ونخبة المواهب الطلابية باستخدام أنظمة تقييم تفاعلية متطورة.",
+      sponsor: "Generator Kit Sponsor",
+      sponsor_desc: "أداة ذكية لتوليد مقترحات الرعاية والبحث عن الرعاة المحتملين للفعاليات الكبرى.",
+      chatbot: "Sidra Chatbot",
+      chatbot_desc: "مساعدون أذكياء يتحدثون بلهجة وثقافة العميل لزيادة معدلات التحويل وإتمام المبيعات بفعالية."
     },
     philosophy: {
       title: "خيمياء الذكاء",
@@ -266,6 +268,8 @@ export const translations: any = {
     dashboard: {
       welcome: "مرحباً بك مجدداً أيها المشغل",
       summary: "نظرة عامة عصبية",
+      xp: "الخبرة العصبية",
+      level: "مستوى العقدة",
       stats: {
         tasks: "الحملات النشطة",
         wallet: "رصيد الحوسبة",
@@ -321,7 +325,7 @@ export const translations: any = {
     },
     academy: {
       title: "المختبر العصبي",
-      subtitle: "سرّع تطورك الإدراكي من خلال تدريب رفيع المستوى في الذكاء الاصطناعي.",
+      subtitle: "سرّع تطورك الإدراكي من خلال تدريب رفيع المستوى في الذكاء الاصطناعي عبر Sidra Hub.",
       enroll: "بدء التدريب",
       courses: "الوحدات المتاحة"
     },
