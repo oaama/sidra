@@ -6,7 +6,7 @@ import { TreeDeciduous, Github, Twitter, Linkedin, Mail, ArrowUpRight } from "lu
 import Link from "next/link";
 
 export const Footer = () => {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
 
   const footerLinks = [
     { label: t("footer.privacy"), href: "/privacy" },
@@ -22,7 +22,7 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="bg-background border-t pt-20 pb-12 relative overflow-hidden">
+    <footer className="bg-background border-t pt-20 pb-12 relative overflow-hidden" dir={dir}>
       <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-primary/5 blur-[120px] rounded-full -z-10 -translate-x-1/2 translate-y-1/2" />
       <div className="absolute top-0 right-0 w-[30vw] h-[30vw] bg-secondary/5 blur-[120px] rounded-full -z-10 translate-x-1/4 -translate-y-1/2" />
       
@@ -82,7 +82,7 @@ export const Footer = () => {
 
           <div className="md:col-span-4 space-y-8">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary/60 border-b border-primary/10 pb-2 w-fit">
-              Protocols
+              {t("footer.protocols")}
             </h4>
             <ul className="space-y-4">
               {footerLinks.map((link, i) => (
@@ -96,7 +96,7 @@ export const Footer = () => {
             <div className="pt-4">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-green-500/5 border border-green-500/10 text-[10px] font-bold text-green-600/70 uppercase tracking-widest shadow-sm">
                 <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                Mainframe Online
+                Agency Mainframe Online
               </div>
             </div>
           </div>

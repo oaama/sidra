@@ -26,7 +26,17 @@ export const translations: any = {
     },
     manifesto: {
       title: "The SIDRA Manifesto",
-      content: "We believe marketing is a living intelligence. Like the Sidra tree, our architectures provide a protective canopy for brands to flourish amidst digital noise."
+      content: "We believe marketing is a living intelligence. Like the Sidra tree, our architectures provide a protective canopy for brands to flourish amidst digital noise.",
+      values: {
+        resilience: "Resilience",
+        resilience_desc: "Rooted in biological intelligence to withstand digital entropy.",
+        efficiency: "Efficiency",
+        efficiency_desc: "Algorithmic precision optimized for maximum neural throughput.",
+        integrity: "Integrity",
+        integrity_desc: "Absolute transparency in data ethics and decentralized governance.",
+        velocity: "Velocity",
+        velocity_desc: "Real-time synthesis of market signals for immediate brand growth."
+      }
     },
     about: {
       title: "The SIDRA Narrative",
@@ -130,7 +140,8 @@ export const translations: any = {
       privacy: "Privacy Protocol",
       terms: "Terms of Synthesis",
       cookies: "Cookie Buffers",
-      tagline: "Synthesizing biological wisdom with neural precision. We build bridges between human intelligence and machine velocity."
+      tagline: "Synthesizing biological wisdom with neural precision. We build bridges between human intelligence and machine velocity.",
+      protocols: "Protocols"
     },
     legal: {
       last_updated: "Last synchronization",
@@ -166,7 +177,17 @@ export const translations: any = {
     },
     manifesto: {
       title: "بيان سدرة",
-      content: "نؤمن أن التسويق هو ذكاء حي متجدد. تماماً كشجرة السدرة، توفر معمارياتنا مظلة واقية للعلامات التجارية لتزدهر وسط الضجيج الرقمي."
+      content: "نؤمن أن التسويق هو ذكاء حي متجدد. تماماً كشجرة السدرة، توفر معمارياتنا مظلة واقية للعلامات التجارية لتزدهر وسط الضجيج الرقمي.",
+      values: {
+        resilience: "الصمود",
+        resilience_desc: "متجذر في الذكاء البيولوجي لمقاومة فوضى النظم الرقمية.",
+        efficiency: "الكفاءة",
+        efficiency_desc: "دقة خوارزمية محسنة لأقصى قدر من التدفق العصبي.",
+        integrity: "النزاهة",
+        integrity_desc: "شفافية مطلقة في أخلاقيات البيانات والحوكمة اللامركزية.",
+        velocity: "السرعة",
+        velocity_desc: "توليف فوري لإشارات السوق لنمو العلامة التجارية بشكل فوري."
+      }
     },
     about: {
       title: "قصة سدرة",
@@ -270,7 +291,8 @@ export const translations: any = {
       privacy: "بروتوكول الخصوصية",
       terms: "شروط التوليف",
       cookies: "حواجز الكوكيز",
-      tagline: "توليف الحكمة البيولوجية بالدقة العصبية الفائقة. نحن نبني الجسور بين الذكاء البشري وسرعة الآلة."
+      tagline: "توليف الحكمة البيولوجية بالدقة العصبية الفائقة. نحن نبني الجسور بين الذكاء البشري وسرعة الآلة.",
+      protocols: "البروتوكولات"
     },
     legal: {
       last_updated: "آخر مزامنة",
@@ -309,7 +331,8 @@ export const translations: any = {
       privacy: "Protocolo de Privacidad",
       terms: "Términos de Síntesis",
       cookies: "Búfer de Cookies",
-      tagline: "Sintetizando sabiduría biológica con precisión neural."
+      tagline: "Sintetizando sabiduría biológica con precisión neural. Construimos puentes entre la inteligencia humana y la velocidad de la máquina.",
+      protocols: "Protocolos"
     }
   },
   fr: {
@@ -342,7 +365,8 @@ export const translations: any = {
       privacy: "Protocole de Confidentialité",
       terms: "Conditions de Synthèse",
       cookies: "Buffers de Cookies",
-      tagline: "Synthétiser la sagesse biologique avec la précision neurale."
+      tagline: "Synthétiser la sagesse biologique avec la précision neurale. Nous construisons des ponts entre l'intelligence humaine et la vitesse des machines.",
+      protocols: "Protocoles"
     }
   },
   de: {
@@ -375,7 +399,8 @@ export const translations: any = {
       privacy: "Datenschutzprotokoll",
       terms: "Synthesebedingungen",
       cookies: "Cookie-Puffer",
-      tagline: "Biologische Weisheit mit neuronaler Präzision synthetisieren."
+      tagline: "Biologische Weisheit mit neuronaler Präzision synthetisieren. Wir bauen Brücken zwischen menschlicher Intelligenz und Maschinengeschwindigkeit.",
+      protocols: "Protokolle"
     }
   },
   zh: {
@@ -408,7 +433,8 @@ export const translations: any = {
       privacy: "隐私协议",
       terms: "综合条款",
       cookies: "Cookie 缓冲",
-      tagline: "将生物智慧与神经精准度相结合。"
+      tagline: "将生物智慧与神经精准度相结合。我们在人类智能与机器速度之间架起桥梁。",
+      protocols: "协议"
     }
   }
 };
