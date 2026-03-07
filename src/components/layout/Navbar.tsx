@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -29,7 +30,6 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetDescription,
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet";
@@ -75,7 +75,7 @@ export const Navbar = () => {
         
         {/* Logo Section */}
         <div className="flex items-center gap-4 lg:gap-10">
-          <Link href="/" className="flex items-center group relative shrink-0">
+          <Link href="/" className="flex items-center group relative overflow-visible shrink-0">
             <span className="font-alexandria text-[clamp(1.2rem,4vw,2.2rem)] font-bold tracking-tight text-primary transition-all group-hover:scale-[1.02] leading-none">
               {t("footer.rights")}
             </span>
@@ -185,7 +185,7 @@ export const Navbar = () => {
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "text-[11px] font-bold uppercase tracking-widest py-3 border-b border-primary/5 flex items-center justify-between group",
+                        "text-[10px] font-bold uppercase tracking-widest py-4 border-b border-primary/5 flex items-center justify-between group",
                         isActive(link.href) ? "text-primary" : "text-foreground hover:text-primary"
                       )}
                       onClick={() => setIsOpen(false)}

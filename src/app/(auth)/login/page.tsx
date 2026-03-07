@@ -87,11 +87,6 @@ export default function LoginPage() {
                 Log In
               </Button>
             </form>
-            
-            <div className="mt-6 p-3 bg-secondary/10 rounded-lg border border-secondary/20 text-[10px] text-center text-muted-foreground">
-              <p className="font-bold mb-1">💡 Admin Demo Credentials:</p>
-              <p>Email: admin@sidra.com | Pass: admin123</p>
-            </div>
           </CardContent>
         </Card>
       </div>
