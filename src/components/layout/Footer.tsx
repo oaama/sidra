@@ -68,17 +68,30 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-16 mt-16 border-t flex flex-col items-center text-center gap-8">
-          <div className="flex flex-col items-center gap-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-muted-foreground/50">© {new Date().getFullYear()} {t("footer.rights")} GLOBAL</p>
-            <div className="flex items-center justify-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest animate-reveal">
-              <Code2 size={14} className="text-primary/70" />
-              {t("footer.developer")}
+        {/* Bottom Section - Beautifully Coordinated */}
+        <div className="pt-12 mt-16 border-t border-primary/5">
+          <div className="flex flex-col items-center justify-center space-y-8">
+            
+            {/* Developer Tag - Elevated Luxury Design */}
+            <div className="flex items-center justify-center gap-3 px-6 py-3 rounded-2xl bg-primary/5 border border-primary/10 shadow-inner group hover:bg-primary/10 transition-all duration-500 animate-reveal">
+              <Code2 size={16} className="text-primary animate-pulse" />
+              <span className="text-[11px] font-black uppercase tracking-[0.3em] text-primary">
+                {t("footer.developer")}
+              </span>
             </div>
-          </div>
-          <div className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.4em] text-muted-foreground/50">
-             <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-             <p>Mainframe Neural Link Active</p>
+
+            {/* Copyright and System Status */}
+            <div className="flex flex-col md:flex-row items-center gap-4 md:gap-12 text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground/40 animate-reveal delay-200">
+              <p>© {new Date().getFullYear()} {t("footer.rights")} GLOBAL</p>
+              
+              <div className="hidden md:block h-1 w-1 rounded-full bg-muted-foreground/20" />
+              
+              <div className="flex items-center gap-3">
+                 <div className="h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] animate-pulse" />
+                 <p className="tracking-[0.2em]">Mainframe Neural Link Active</p>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
