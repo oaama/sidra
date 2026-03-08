@@ -191,7 +191,8 @@ export const translations: any = {
       terms: "Terms of Synthesis",
       cookies: "Cookie Buffers",
       tagline: "Integrated Digital Agency bridging culture and market. Rooted in wisdom, driven by AI.",
-      protocols: "Protocols"
+      protocols: "Protocols",
+      developer: "Developed by Eng - Anglous Rezq"
     },
     legal: {
       last_updated: "Last synchronization",
@@ -391,7 +392,8 @@ export const translations: any = {
       terms: "شروط التوليف",
       cookies: "حواجز الكوكيز",
       tagline: "وكالة رقمية متكاملة تجسر الفجوة بين الثقافة والسوق. حكمة متجذرة، يقودها الذكاء الاصطناعي.",
-      protocols: "البروتوكولات"
+      protocols: "البروتوكولات",
+      developer: "الموقع ديفلوبد Eng - Anglous Rezq"
     },
     legal: {
       last_updated: "آخر مزامنة",

@@ -3,7 +3,7 @@
 
 import React from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { Github, Twitter, Linkedin, Mail } from "lucide-react";
+import { Github, Twitter, Linkedin, Mail, Code2 } from "lucide-react";
 import Link from "next/link";
 
 export const Footer = () => {
@@ -68,9 +68,15 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-16 mt-16 border-t flex flex-col md:flex-row justify-between items-center gap-6 text-[11px] font-bold uppercase tracking-[0.4em] text-muted-foreground/50">
-          <p>© {new Date().getFullYear()} {t("footer.rights")} GLOBAL</p>
-          <div className="flex items-center gap-4">
+        <div className="pt-16 mt-16 border-t flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex flex-col gap-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-muted-foreground/50">© {new Date().getFullYear()} {t("footer.rights")} GLOBAL</p>
+            <div className="flex items-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest animate-reveal">
+              <Code2 size={14} className="text-primary/70" />
+              {t("footer.developer")}
+            </div>
+          </div>
+          <div className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.4em] text-muted-foreground/50">
              <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
              <p>Mainframe Neural Link Active</p>
           </div>
