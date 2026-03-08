@@ -68,10 +68,10 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-16 mt-16 border-t flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex flex-col gap-2">
+        <div className="pt-16 mt-16 border-t flex flex-col items-center text-center gap-8">
+          <div className="flex flex-col items-center gap-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-muted-foreground/50">© {new Date().getFullYear()} {t("footer.rights")} GLOBAL</p>
-            <div className="flex items-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest animate-reveal">
+            <div className="flex items-center justify-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest animate-reveal">
               <Code2 size={14} className="text-primary/70" />
               {t("footer.developer")}
             </div>
